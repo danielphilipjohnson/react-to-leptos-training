@@ -99,14 +99,17 @@ def generate(react_src: str) -> str:
     inputs = tokenizer.apply_chat_template(
         messages, add_generation_prompt=True, return_tensors="pt"
     ).to(model.device)
+    gen_kwargs = {
+        "max_new_tokens": 1024,
+        "pad_token_id": tokenizer.eos_token_id,
+    }
+    if TEMPERATURE > 0:
+        gen_kwargs["do_sample"] = True
+        gen_kwargs["temperature"] = TEMPERATURE
+    else:
+        gen_kwargs["do_sample"] = False
     with torch.no_grad():
-        out = model.generate(
-            inputs,
-            max_new_tokens=1024,
-            do_sample=False,          # temperature 0 == greedy
-            temperature=TEMPERATURE if TEMPERATURE > 0 else None,
-            pad_token_id=tokenizer.eos_token_id,
-        )
+        out = model.generate(inputs, **gen_kwargs)
     return tokenizer.decode(out[0][inputs.shape[1]:], skip_special_tokens=True)
 
 for path in sorted(glob.glob(os.path.join(EVAL_DIR, "*.tsx"))):

@@ -15,6 +15,21 @@ RUN_ID = sys.argv[1] if len(sys.argv) > 1 else "run-001-baseline-gptoss20b"
 OUT_DIR = os.path.join(DATA, "results", RUN_ID)
 os.makedirs(OUT_DIR, exist_ok=True)
 
+MANIFEST = os.path.join(DATA, "runs", f"{RUN_ID}.json")
+
+
+def set_manifest_status(status):
+    if not os.path.exists(MANIFEST):
+        return
+    with open(MANIFEST) as f:
+        manifest = json.load(f)
+    manifest["status"] = status
+    with open(MANIFEST, "w") as f:
+        json.dump(manifest, f, indent=2)
+
+
+set_manifest_status("running")
+
 heldout = [
     json.load(open(p))["id"]
     for p in glob.glob(os.path.join(DATA, "pairs", "*", "pair.json"))
@@ -44,4 +59,5 @@ for cid in sorted(heldout):
     open(out_path, "w").write(answer)
     print(cid, "done")
 
+set_manifest_status("done")
 print(f"{len(heldout)} held-out outputs in {OUT_DIR}")
