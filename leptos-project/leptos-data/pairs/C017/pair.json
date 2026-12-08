@@ -1,0 +1,15 @@
+{
+  "id": "C017",
+  "tier": "T1",
+  "title": "LoginGate",
+  "tags": ["signal", "conditional", "event"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C017/App.tsx",
+  "leptos_golden": "pairs/C017/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 21,
+  "notes": "Ternary with both branches -> <Show when=... fallback=move || view!{...}>; && form -> <Show when=...> with no fallback."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "C016",
+  "tier": "T1",
+  "title": "ProfileForm",
+  "tags": ["signal", "form", "input"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C016/App.tsx",
+  "leptos_golden": "pairs/C016/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 26,
+  "notes": "onSubmit preventDefault -> on:submit=move |ev| ev.prevent_default(). Two controlled inputs; [a, b].filter(Boolean).join(' ') -> format! + trim + empty check in a closure child."
+}

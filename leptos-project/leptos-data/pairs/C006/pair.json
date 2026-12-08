@@ -1,0 +1,15 @@
+{
+  "id": "C006",
+  "tier": "T1",
+  "title": "Greeting",
+  "tags": ["props"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C006/App.tsx",
+  "leptos_golden": "pairs/C006/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 3,
+  "notes": "React props ({ name }) -> plain component parameters (name: String); rendered inline as {name}."
+}

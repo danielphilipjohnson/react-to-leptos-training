@@ -1,0 +1,15 @@
+{
+  "id": "C014",
+  "tier": "T1",
+  "title": "RemoveTodo",
+  "tags": ["signal", "list", "event"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C014/App.tsx",
+  "leptos_golden": "pairs/C014/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 26,
+  "notes": "ts.filter(x => x.id !== t.id) -> set_todos.update(|v| v.retain(|t| t.0 != id)); id captured by the For children closure."
+}

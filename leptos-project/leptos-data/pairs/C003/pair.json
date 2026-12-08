@@ -1,0 +1,15 @@
+{
+  "id": "C003",
+  "tier": "T1",
+  "title": "NameInput",
+  "tags": ["signal", "input", "controlled"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C003/App.tsx",
+  "leptos_golden": "pairs/C003/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 17,
+  "notes": "Controlled input: value={name} + onChange -> prop:value=move || name.get() + on:input with event_target_value(&ev). name || 'stranger' -> closure returning String."
+}
