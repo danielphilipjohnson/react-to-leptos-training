@@ -1,0 +1,60 @@
+# React → Leptos Translator — QLoRA Fine-Tuning Project
+
+A measured fine-tuning project: teach an open 7B coding model to translate **React (TSX) components into Leptos (Rust/WASM) components**, scored objectively by a compiler-gated evaluation rig.
+
+- **Task:** single-component translation, React/JSX → Leptos `0.9.0-rc2` (CSR)
+- **Grading:** every model output is dropped into a pinned grading crate and must pass `cargo check` — compile rate is the primary metric, with per-tier breakdowns and a categorized failure list
+- **Comparison:** frozen held-out set, identical pinned prompt, temperature 0, for every run — rows in `scoreboard.csv` are directly comparable
+
+## Repository layout
+
+```
+leptos-project/
+├── leptos-grade/            # grading crate (leptos 0.9.0-rc2); each output lands in src/graded.rs -> cargo check
+├── leptos-data/
+│   ├── golden_version.txt   # pinned golden-set version
+│   ├── scoreboard.csv       # append-only, one row per (pair, run)
+│   ├── prompts/translate-v1.txt   # pinned prompt — identical for all runs
+│   ├── pairs/C001..C100/    # 100 pairs: App.tsx + lib.rs + pair.json (80 train / 20 held-out, frozen)
+│   ├── runs/                # one manifest per run (written before generation)
+│   └── results/             # model outputs + per-run summary.json
+├── run_baseline.py          # local baseline generation (Ollama)
+├── grade_run.py             # cargo-check grading -> scoreboard + summary
+└── colab/
+    ├── baseline_colab.py    # Colab baseline runner (HF/unsloth, greedy)
+    └── train_qlora_colab.py # Colab QLoRA training + tuned eval (run-003)
+```
+
+## Corpus
+
+100 handwritten pairs (`pairs/C001`–`C100`), each with a React source, a gate-verified Leptos golden, and a manifest (`pair.json`: tier, tags, split, behaviour-test spec, translation notes). The 20 held-out pairs (frozen 2026-12-08, tiers T1–T5) are the referee; the 80 train pairs are never evaluated on. All 100 goldens pass `cargo check` against leptos `0.9.0-rc2`.
+
+## Quickstart
+
+```bash
+# 1. Verify the goldens pass the gate (100/100)
+cd leptos-project/leptos-grade
+for d in ../leptos-data/pairs/*/; do cp "$d/lib.rs" src/graded.rs; cargo check --quiet || echo "FAIL $d"; done
+
+# 2. Baseline run-001: gpt-oss:20b via local Ollama
+python3 leptos-project/run_baseline.py run-001-baseline-gptoss20b
+python3 leptos-project/grade_run.py run-001-baseline-gptoss20b
+
+# 3. Baseline run-002: untuned Qwen2.5-Coder-7B in Colab
+#    upload leptos-project/ to MyDrive, run colab/baseline_colab.py cell by cell
+
+# 4. Tuned run-003: QLoRA on the 80 train pairs (Colab)
+#    colab/train_qlora_colab.py  (set HF_TOKEN secret + HF repo placeholders)
+```
+
+## Scoreboard
+
+`leptos-data/scoreboard.csv` is append-only: one row per `(pair_id, run_id)` with compile status; each run also gets `results/<run_id>/summary.json` with overall and per-tier compile rates plus the failure list. Run manifests in `leptos-data/runs/` record model, prompt version, temperature, and golden-set version at run start.
+
+## Status
+
+Corpus and harness are complete and gate-verified; baselines and the first tuned run are the remaining execution steps (see open issues). Planned next phases: behaviour-test harness, synthetic pair amplification (1k–5k pairs), and a shipped GGUF demo with a model card.
+
+## License
+
+Code and dataset are provided for evaluation/training of this project; model artifacts pushed to HuggingFace follow the base model's license (Qwen2.5-Coder: Apache-2.0).
