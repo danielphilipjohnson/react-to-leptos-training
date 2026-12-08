@@ -48,9 +48,9 @@ with open(manifest_path, "w") as f:
 print("manifest:", manifest_path)
 
 heldout = sorted(
-    json.loads(open(p))["id"]
+    json.load(open(p))["id"]
     for p in glob.glob(os.path.join(DATA, "pairs", "*", "pair.json"))
-    if json.loads(open(p))["split"] == SPLIT
+    if json.load(open(p))["split"] == SPLIT
 )
 print(f"{len(heldout)} held-out pairs:", heldout)
 
@@ -134,14 +134,26 @@ if shutil.which("cargo") is None:
 
 GRADED = os.path.join(GRADE, "src", "graded.rs")
 SCOREBOARD = os.path.join(DATA, "scoreboard.csv")
+GOLDEN = os.path.join(DATA, "pairs", "C001", "lib.rs")
+
+existing = set()
+if os.path.exists(SCOREBOARD):
+    with open(SCOREBOARD, newline="") as f:
+        for row in csv.reader(f):
+            if row and row[0] != "pair_id":
+                existing.add((row[0], row[1]))
 
 per_tier = {}
+failures = []
 for cid in heldout:
     out_path = os.path.join(OUT_DIR, f"{cid}.rs")
     if not os.path.exists(out_path):
         print(cid, "SKIP (no output)")
         continue
-    meta = json.loads(open(os.path.join(DATA, "pairs", cid, "pair.json")))
+    if (cid, RUN_ID) in existing:
+        print(cid, "skip (already in scoreboard)")
+        continue
+    meta = json.load(open(os.path.join(DATA, "pairs", cid, "pair.json")))
     open(GRADED, "w").write(open(out_path).read())
     proc = subprocess.run(
         ["cargo", "check", "--quiet"], cwd=GRADE, capture_output=True
@@ -152,18 +164,40 @@ for cid in heldout:
     per_tier[tier][1] += 1
     if ok:
         per_tier[tier][0] += 1
+    else:
+        err = proc.stderr.decode(errors="replace").strip().splitlines()
+        failures.append({"pair_id": cid, "tier": tier,
+                         "error": next((l for l in err if l.startswith("error")), "")})
     with open(SCOREBOARD, "a", newline="") as f:
         csv.writer(f).writerow([cid, RUN_ID, "pass" if ok else "fail", "", 1 if ok else 0, ""])
     print(cid, tier, "pass" if ok else "FAIL")
 
-total_ok = sum(v[0] for v in per_tier.values())
-total = sum(v[1] for v in per_tier.values())
-print(f"overall: {total_ok}/{total} ({100.0 * total_ok / max(total, 1):.1f}%)")
-for tier in sorted(per_tier):
-    ok, n = per_tier[tier]
-    print(f"  {tier}: {ok}/{n} ({100.0 * ok / n:.1f}%)")
+graded_any = any((cid, RUN_ID) not in existing and os.path.exists(os.path.join(OUT_DIR, f"{cid}.rs")) for cid in heldout)
+open(GRADED, "w").write(open(GOLDEN).read())
 
-manifest["status"] = "done"
-with open(manifest_path, "w") as f:
-    json.dump(manifest, f, indent=2)
-print("scoreboard rows appended to", SCOREBOARD)
+if not graded_any:
+    print("nothing new to grade; scoreboard and summary unchanged")
+else:
+    total_ok = sum(v[0] for v in per_tier.values())
+    total = sum(v[1] for v in per_tier.values())
+    summary = {
+        "run_id": RUN_ID,
+        "overall": f"{total_ok}/{total}",
+        "compile_pct": round(100.0 * total_ok / max(total, 1), 1),
+        "per_tier": {t: {"pass": ok, "total": n, "pct": round(100.0 * ok / n, 1)}
+                     for t, (ok, n) in sorted(per_tier.items())},
+        "failures": failures,
+    }
+    with open(os.path.join(OUT_DIR, "summary.json"), "w") as f:
+        json.dump(summary, f, indent=2)
+
+    print(f"overall: {total_ok}/{total} ({summary['compile_pct']}%)")
+    for tier in sorted(per_tier):
+        ok, n = per_tier[tier]
+        print(f"  {tier}: {ok}/{n} ({100.0 * ok / n:.1f}%)")
+
+    manifest["status"] = "done"
+    manifest["summary"] = summary
+    with open(manifest_path, "w") as f:
+        json.dump(manifest, f, indent=2)
+    print("scoreboard rows appended to", SCOREBOARD)
