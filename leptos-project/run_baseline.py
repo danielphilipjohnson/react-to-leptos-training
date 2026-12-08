@@ -16,9 +16,9 @@ OUT_DIR = os.path.join(DATA, "results", RUN_ID)
 os.makedirs(OUT_DIR, exist_ok=True)
 
 heldout = [
-    json.loads(open(p))["id"]
+    json.load(open(p))["id"]
     for p in glob.glob(os.path.join(DATA, "pairs", "*", "pair.json"))
-    if json.loads(open(p))["split"] == "heldout"
+    if json.load(open(p))["split"] == "heldout"
 ]
 
 for cid in sorted(heldout):
