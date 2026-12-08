@@ -1,0 +1,15 @@
+{
+  "id": "C001",
+  "tier": "T1",
+  "title": "Counter",
+  "tags": ["signal", "event"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C001/App.tsx",
+  "leptos_golden": "pairs/C001/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 14,
+  "notes": "useState pair -> signal() tuple (ReadSignal, WriteSignal) in 0.9.0-rc2, destructured as (count, set_count); verified by cargo check. Functional updater setCount(c => c+1) -> set_count.update(|n| *n += 1). ReadSignal renders directly as {count}. Tailwind string kept verbatim; className -> class."
+}

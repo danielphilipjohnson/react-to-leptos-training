@@ -1,0 +1,15 @@
+{
+  "id": "C011",
+  "tier": "T1",
+  "title": "SelectColor",
+  "tags": ["signal", "select", "input"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C011/App.tsx",
+  "leptos_golden": "pairs/C011/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 20,
+  "notes": "Controlled select: value + onChange -> prop:value + on:change=set_color.set(event_target_value(&ev)); <option value=...> unchanged."
+}

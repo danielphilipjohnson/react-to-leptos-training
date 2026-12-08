@@ -1,0 +1,15 @@
+{
+  "id": "C013",
+  "tier": "T1",
+  "title": "Parent",
+  "tags": ["props", "callback", "event"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C013/App.tsx",
+  "leptos_golden": "pairs/C013/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 23,
+  "notes": "Child callback prop onClick: () => void -> on_click: Callback<()>; invoked with on_click.run(()). Parent passes Callback::new(move |_| set_count.update(...))."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "C004",
+  "tier": "T1",
+  "title": "AddTodo",
+  "tags": ["signal", "list", "input", "event"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C004/App.tsx",
+  "leptos_golden": "pairs/C004/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 37,
+  "notes": "List state as signal(Vec<(id, text)>) with a separate id counter; React key={t.id} -> <For each key children>. setTodos(t => [...t, x]) -> set_todos.update(|v| v.push(...)). Guard clause for empty input kept."
+}

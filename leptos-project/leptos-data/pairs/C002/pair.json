@@ -1,0 +1,15 @@
+{
+  "id": "C002",
+  "tier": "T1",
+  "title": "Toggle",
+  "tags": ["signal", "conditional", "event"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C002/App.tsx",
+  "leptos_golden": "pairs/C002/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 17,
+  "notes": "Boolean useState -> signal(true); toggle via update(|s| *s = !*s). Conditional {show && ...} -> <Show when=move || show.get()>. Dynamic label -> closure child {move || if ... }."
+}

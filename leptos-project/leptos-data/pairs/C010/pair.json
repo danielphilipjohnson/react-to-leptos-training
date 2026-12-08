@@ -1,0 +1,15 @@
+{
+  "id": "C010",
+  "tier": "T1",
+  "title": "ThemeToggle",
+  "tags": ["signal", "class", "event"],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C010/App.tsx",
+  "leptos_golden": "pairs/C010/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 16,
+  "notes": "Dynamic className ternary -> class=move || if dark.get() { ... } else { ... }. Label swap via closure child."
+}
