@@ -1,0 +1,19 @@
+{
+  "id": "C065",
+  "tier": "T2",
+  "title": "StepDots",
+  "tags": [
+    "signal",
+    "list",
+    "disabled"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C065/App.tsx",
+  "leptos_golden": "pairs/C065/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 26,
+  "notes": "i <= step highlights dots; disabled at last step."
+}

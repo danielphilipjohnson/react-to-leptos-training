@@ -2,13 +2,17 @@
   "id": "C012",
   "tier": "T1",
   "title": "DoubleCount",
-  "tags": ["signal", "memo", "derived"],
+  "tags": [
+    "signal",
+    "memo",
+    "derived"
+  ],
   "golden_set_version": "v1",
   "react_source": "pairs/C012/App.tsx",
   "leptos_golden": "pairs/C012/lib.rs",
   "compile_status": "pass",
-  "behaviour_test": null,
-  "split": "train",
+  "behaviour_test": "click +1 once -> '4 x 2 = 8' (was '3 x 2 = 6')",
+  "split": "heldout",
   "source": "handwritten",
   "react_loc": 20,
   "notes": "Derived value count * 2 -> Memo::new(move |_| count.get() * 2); Memo renders directly as {double}."

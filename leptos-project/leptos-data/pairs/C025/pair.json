@@ -1,0 +1,20 @@
+{
+  "id": "C025",
+  "tier": "T2",
+  "title": "Tabs",
+  "tags": [
+    "signal",
+    "list",
+    "conditional",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C025/App.tsx",
+  "leptos_golden": "pairs/C025/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 26,
+  "notes": "Active index state; per-tab panel via three <Show when=active==i>; active tab class via closure. Index carried through For items as (i, label) tuples."
+}

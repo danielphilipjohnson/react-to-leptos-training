@@ -1,0 +1,18 @@
+{
+  "id": "C056",
+  "tier": "T1",
+  "title": "Breadcrumb",
+  "tags": [
+    "props",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C056/App.tsx",
+  "leptos_golden": "pairs/C056/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 12,
+  "notes": "Vec<String> prop; precompute (idx, crumb) pairs before view! (closures in each= attr do not parse)."
+}

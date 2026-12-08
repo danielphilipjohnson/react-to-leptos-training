@@ -1,0 +1,18 @@
+{
+  "id": "C091",
+  "tier": "T2",
+  "title": "ConfirmDialog",
+  "tags": [
+    "signal",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C091/App.tsx",
+  "leptos_golden": "pairs/C091/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 34,
+  "notes": "two-step delete with confirm/cancel."
+}

@@ -1,0 +1,13 @@
+{
+  "run_id": "run-002-baseline-qwen7b-untuned",
+  "status": "planned",
+  "model": "unsloth/Qwen2.5-Coder-7B-Instruct (4-bit, inference only)",
+  "provider": "huggingface-colab",
+  "prompt_file": "leptos-data/prompts/translate-v1.txt",
+  "temperature": 0,
+  "split": "heldout",
+  "grader": "leptos-grade cargo check, leptos 0.9.0-rc2",
+  "golden_set_version": "v1",
+  "created": "2026-12-08",
+  "notes": "Untuned fine-tune-target baseline on the held-out 20 (Colab). The before/after headline is this row vs the tuned Qwen2.5-Coder-7B row; gpt-oss:20b (run-001) is the strong-untuned reference."
+}

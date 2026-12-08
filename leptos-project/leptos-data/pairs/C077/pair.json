@@ -1,0 +1,20 @@
+{
+  "id": "C077",
+  "tier": "T3",
+  "title": "EditableTable",
+  "tags": [
+    "signal",
+    "list",
+    "input",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C077/App.tsx",
+  "leptos_golden": "pairs/C077/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 40,
+  "notes": "editing Option<id>; input value reads from rows signal (rows.with) to stay Fn."
+}

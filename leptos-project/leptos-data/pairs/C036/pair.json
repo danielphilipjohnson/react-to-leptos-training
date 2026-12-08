@@ -1,0 +1,18 @@
+{
+  "id": "C036",
+  "tier": "T2",
+  "title": "Carousel",
+  "tags": [
+    "signal",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C036/App.tsx",
+  "leptos_golden": "pairs/C036/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 19,
+  "notes": "Index wrap-around with modulo; (i-1+len)%len and (i+1)%len; current slide via closure reading index."
+}

@@ -2,7 +2,11 @@
   "id": "C015",
   "tier": "T1",
   "title": "PasswordToggle",
-  "tags": ["signal", "attr", "event"],
+  "tags": [
+    "signal",
+    "attr",
+    "event"
+  ],
   "golden_set_version": "v1",
   "react_source": "pairs/C015/App.tsx",
   "leptos_golden": "pairs/C015/lib.rs",

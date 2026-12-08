@@ -1,0 +1,19 @@
+{
+  "id": "C087",
+  "tier": "T3",
+  "title": "PriceRangeFilter",
+  "tags": [
+    "signal",
+    "memo",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C087/App.tsx",
+  "leptos_golden": "pairs/C087/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 27,
+  "notes": "range input filters products by price <= max."
+}

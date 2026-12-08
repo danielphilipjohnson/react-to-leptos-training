@@ -1,0 +1,20 @@
+{
+  "id": "C085",
+  "tier": "T4",
+  "title": "FilterSortCount",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C085/App.tsx",
+  "leptos_golden": "pairs/C085/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "filter 'a' -> 2 of 4 shown; A-Z/Z-A toggles order",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 34,
+  "notes": "filter+sort+count composed in Memos; capture items.len() before the moving closure."
+}

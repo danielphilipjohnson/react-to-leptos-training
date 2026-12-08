@@ -1,0 +1,19 @@
+{
+  "id": "C095",
+  "tier": "T3",
+  "title": "SessionClock",
+  "tags": [
+    "signal",
+    "effect",
+    "timer"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C095/App.tsx",
+  "leptos_golden": "pairs/C095/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 15,
+  "notes": "mm:ss format from seconds; interval on mount with cleanup."
+}

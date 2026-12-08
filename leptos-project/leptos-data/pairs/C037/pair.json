@@ -1,0 +1,19 @@
+{
+  "id": "C037",
+  "tier": "T2",
+  "title": "NavBar",
+  "tags": [
+    "signal",
+    "list",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C037/App.tsx",
+  "leptos_golden": "pairs/C037/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "click 'About' -> About button gets active underline class",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 21,
+  "notes": "Active link string; className conditional -> class closure; For over links."
+}

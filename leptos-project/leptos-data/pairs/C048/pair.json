@@ -1,0 +1,17 @@
+{
+  "id": "C048",
+  "tier": "T1",
+  "title": "TimeGreeting",
+  "tags": [
+    "props"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C048/App.tsx",
+  "leptos_golden": "pairs/C048/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 5,
+  "notes": "numeric prop selects message; plain value, no signal needed."
+}

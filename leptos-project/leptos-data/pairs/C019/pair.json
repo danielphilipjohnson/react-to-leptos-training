@@ -2,7 +2,10 @@
   "id": "C019",
   "tier": "T1",
   "title": "ProgressBar",
-  "tags": ["props", "style"],
+  "tags": [
+    "props",
+    "style"
+  ],
   "golden_set_version": "v1",
   "react_source": "pairs/C019/App.tsx",
   "leptos_golden": "pairs/C019/lib.rs",

@@ -1,0 +1,22 @@
+{
+  "id": "C096",
+  "tier": "T5",
+  "title": "MiniTodo",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "event",
+    "input",
+    "checkbox"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C096/App.tsx",
+  "leptos_golden": "pairs/C096/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "add two todos -> filter active/done switches list; check one -> done filter shows it",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 72,
+  "notes": "full CRUD + filter: add/toggle/remove + visible Memo filtering by all/active/done."
+}

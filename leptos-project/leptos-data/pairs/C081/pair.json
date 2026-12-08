@@ -1,0 +1,19 @@
+{
+  "id": "C081",
+  "tier": "T2",
+  "title": "GalleryLightbox",
+  "tags": [
+    "signal",
+    "conditional",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C081/App.tsx",
+  "leptos_golden": "pairs/C081/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 22,
+  "notes": "selected color string; lightbox overlay click dismisses."
+}

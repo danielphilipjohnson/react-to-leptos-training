@@ -1,0 +1,18 @@
+{
+  "id": "C033",
+  "tier": "T1",
+  "title": "ReadMore",
+  "tags": [
+    "signal",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C033/App.tsx",
+  "leptos_golden": "pairs/C033/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 19,
+  "notes": "slice(0,60)+'...' -> &long[..60] + format!; toggle via update(|e| *e = !*e)."
+}

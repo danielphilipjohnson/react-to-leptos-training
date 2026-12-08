@@ -1,0 +1,18 @@
+{
+  "id": "C083",
+  "tier": "T3",
+  "title": "LangSwitcher",
+  "tags": [
+    "context",
+    "signal"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C083/App.tsx",
+  "leptos_golden": "pairs/C083/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 23,
+  "notes": "provide_context(ReadSignal<String>); use_context in child."
+}

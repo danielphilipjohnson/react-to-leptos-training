@@ -1,0 +1,19 @@
+{
+  "id": "C090",
+  "tier": "T1",
+  "title": "CustomStepper",
+  "tags": [
+    "props",
+    "signal",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C090/App.tsx",
+  "leptos_golden": "pairs/C090/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 17,
+  "notes": "step size as prop."
+}

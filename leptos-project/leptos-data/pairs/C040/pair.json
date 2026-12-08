@@ -1,0 +1,19 @@
+{
+  "id": "C040",
+  "tier": "T2",
+  "title": "NoteSaver",
+  "tags": [
+    "signal",
+    "input",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C040/App.tsx",
+  "leptos_golden": "pairs/C040/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "type draft, click Save -> 'Saved: <draft>' appears",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 24,
+  "notes": "Two signals (draft, saved); save copies draft -> saved; {saved && ...} -> Show when non-empty."
+}

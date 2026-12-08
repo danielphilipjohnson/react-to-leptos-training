@@ -2,7 +2,9 @@
   "id": "C005",
   "tier": "T1",
   "title": "FruitList",
-  "tags": ["list"],
+  "tags": [
+    "list"
+  ],
   "golden_set_version": "v1",
   "react_source": "pairs/C005/App.tsx",
   "leptos_golden": "pairs/C005/lib.rs",

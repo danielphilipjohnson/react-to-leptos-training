@@ -1,0 +1,19 @@
+{
+  "id": "C072",
+  "tier": "T4",
+  "title": "ThemeProvider",
+  "tags": [
+    "context",
+    "props",
+    "signal"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C072/App.tsx",
+  "leptos_golden": "pairs/C072/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "click toggle -> container flips dark/light classes, label swaps",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 27,
+  "notes": "createContext/useContext -> provide_context((ReadSignal, WriteSignal)) + use_context::<...>().unwrap(); tuple of signals is Copy."
+}

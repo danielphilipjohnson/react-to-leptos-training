@@ -1,0 +1,20 @@
+{
+  "id": "C049",
+  "tier": "T3",
+  "title": "EditableList",
+  "tags": [
+    "signal",
+    "list",
+    "conditional",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C049/App.tsx",
+  "leptos_golden": "pairs/C049/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "click Edit on 'Alpha' -> input appears; change + Save -> text updated",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 51,
+  "notes": "editing: number|null -> Option<u32>; Show with fallback swaps text for input+Save."
+}
