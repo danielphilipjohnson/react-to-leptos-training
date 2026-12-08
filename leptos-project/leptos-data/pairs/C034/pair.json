@@ -1,0 +1,19 @@
+{
+  "id": "C034",
+  "tier": "T2",
+  "title": "DoneList",
+  "tags": [
+    "signal",
+    "list",
+    "checkbox"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C034/App.tsx",
+  "leptos_golden": "pairs/C034/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 27,
+  "notes": "Per-item toggle: ts.map(x => ...) -> update with iter_mut flipping t.2 by id; line-through class via closure."
+}

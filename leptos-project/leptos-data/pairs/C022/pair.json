@@ -1,0 +1,19 @@
+{
+  "id": "C022",
+  "tier": "T1",
+  "title": "TempConverter",
+  "tags": [
+    "signal",
+    "memo",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C022/App.tsx",
+  "leptos_golden": "pairs/C022/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 20,
+  "notes": "Numeric string input parsed in Memo; parseFloat -> parse().unwrap_or(0.0); Math.round -> .round() as i64."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "C023",
+  "tier": "T1",
+  "title": "RadioColor",
+  "tags": [
+    "signal",
+    "radio",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C023/App.tsx",
+  "leptos_golden": "pairs/C023/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 24,
+  "notes": "Radio group: checked={color===c} -> prop:checked=move || color.get() == c; onChange -> set value. For over static options."
+}

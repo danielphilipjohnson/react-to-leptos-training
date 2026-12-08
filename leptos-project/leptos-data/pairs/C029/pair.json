@@ -1,0 +1,18 @@
+{
+  "id": "C029",
+  "tier": "T1",
+  "title": "CounterReset",
+  "tags": [
+    "signal",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C029/App.tsx",
+  "leptos_golden": "pairs/C029/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 22,
+  "notes": "setCount(0) direct value -> set_count.set(0) alongside update(); label embeds count: 'Count: ' {count}."
+}

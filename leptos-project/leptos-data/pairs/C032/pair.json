@@ -1,0 +1,18 @@
+{
+  "id": "C032",
+  "tier": "T1",
+  "title": "CopyButton",
+  "tags": [
+    "signal",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C032/App.tsx",
+  "leptos_golden": "pairs/C032/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 14,
+  "notes": "One-way copied flag; label swap via closure child."
+}

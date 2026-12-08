@@ -1,0 +1,20 @@
+{
+  "id": "C030",
+  "tier": "T1",
+  "title": "EmailCheck",
+  "tags": [
+    "signal",
+    "memo",
+    "input",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C030/App.tsx",
+  "leptos_golden": "pairs/C030/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 24,
+  "notes": "validity derived in Memo (contains @ and .); nested Show: outer gates non-empty, inner Show with fallback picks message."
+}

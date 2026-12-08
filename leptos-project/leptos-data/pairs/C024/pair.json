@@ -1,0 +1,19 @@
+{
+  "id": "C024",
+  "tier": "T2",
+  "title": "Accordion",
+  "tags": [
+    "signal",
+    "list",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C024/App.tsx",
+  "leptos_golden": "pairs/C024/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 26,
+  "notes": "open: number|null -> signal(Some(0usize)) (Option<usize>); toggle -> update(|o| *o = if *o == Some(idx) { None } else { Some(idx) })."
+}

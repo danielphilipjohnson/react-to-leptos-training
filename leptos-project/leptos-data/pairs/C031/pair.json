@@ -1,0 +1,20 @@
+{
+  "id": "C031",
+  "tier": "T2",
+  "title": "Calc",
+  "tags": [
+    "signal",
+    "memo",
+    "input",
+    "select"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C031/App.tsx",
+  "leptos_golden": "pairs/C031/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 25,
+  "notes": "Three signals (a, b, op); ternary chain -> match on op; division by zero -> f64::NAN guard."
+}

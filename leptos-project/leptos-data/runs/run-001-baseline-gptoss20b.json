@@ -1,0 +1,14 @@
+{
+  "run_id": "run-001-baseline-gptoss20b",
+  "status": "planned",
+  "model": "gpt-oss:20b",
+  "provider": "ollama-local",
+  "endpoint": "http://localhost:11434/api/chat",
+  "prompt_file": "leptos-data/prompts/translate-v1.txt",
+  "temperature": 0,
+  "split": "heldout",
+  "grader": "leptos-grade cargo check, leptos 0.9.0-rc2",
+  "golden_set_version": "v1",
+  "created": "2026-12-08",
+  "notes": "Day-one baseline: strong untuned general model on the held-out 20. Written before any generation; flip status to running/done as the run progresses."
+}

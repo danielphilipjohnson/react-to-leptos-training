@@ -1,0 +1,19 @@
+{
+  "id": "C027",
+  "tier": "T1",
+  "title": "StarRating",
+  "tags": [
+    "signal",
+    "list",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C027/App.tsx",
+  "leptos_golden": "pairs/C027/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 15,
+  "notes": "[1..5].map -> For over 1..=5; star glyph swap via closure child; setRating(s) -> set_rating.set(s)."
+}

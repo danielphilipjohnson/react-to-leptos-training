@@ -1,0 +1,19 @@
+{
+  "id": "C021",
+  "tier": "T1",
+  "title": "CharCount",
+  "tags": [
+    "signal",
+    "memo",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C021/App.tsx",
+  "leptos_golden": "pairs/C021/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 17,
+  "notes": "Controlled textarea + derived length: text.length -> Memo::new(move |_| text.get().len())."
+}

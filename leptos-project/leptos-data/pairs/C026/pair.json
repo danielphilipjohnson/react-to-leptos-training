@@ -1,0 +1,20 @@
+{
+  "id": "C026",
+  "tier": "T2",
+  "title": "SearchFilter",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C026/App.tsx",
+  "leptos_golden": "pairs/C026/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 25,
+  "notes": "filter+includes -> Memo producing filtered Vec, rendered with For. Case-insensitive via to_lowercase."
+}
