@@ -1,0 +1,28 @@
+use leptos::prelude::*;
+use std::time::Duration;
+
+#[component]
+pub fn Stopwatch() -> impl IntoView {
+    let (seconds, set_seconds) = signal(0u32);
+    let (running, set_running) = signal(false);
+
+    Effect::new(move |_| {
+        if running.get() {
+            if let Ok(handle) =
+                set_interval(move || set_seconds.update(|s| *s += 1), Duration::from_secs(1))
+            {
+                on_cleanup(move || handle.clear());
+            }
+        }
+    });
+
+    view! {
+        <div class="flex items-center gap-2">
+            <span class="w-16 font-mono text-slate-900">{seconds}"s"</span>
+            <button class="rounded bg-slate-900 px-3 py-1.5 text-white"
+                    on:click=move |_| set_running.update(|r| *r = !*r)>
+                {move || if running.get() { "Pause" } else { "Start" }}
+            </button>
+        </div>
+    }
+}

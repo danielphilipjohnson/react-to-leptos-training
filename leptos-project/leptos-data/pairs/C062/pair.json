@@ -1,0 +1,18 @@
+{
+  "id": "C062",
+  "tier": "T2",
+  "title": "CollapsibleSidebar",
+  "tags": [
+    "signal",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C062/App.tsx",
+  "leptos_golden": "pairs/C062/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 16,
+  "notes": "width class toggle 40<->0."
+}

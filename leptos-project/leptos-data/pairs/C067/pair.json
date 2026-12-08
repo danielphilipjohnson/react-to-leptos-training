@@ -1,0 +1,19 @@
+{
+  "id": "C067",
+  "tier": "T1",
+  "title": "PasswordMatch",
+  "tags": [
+    "signal",
+    "memo",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C067/App.tsx",
+  "leptos_golden": "pairs/C067/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 18,
+  "notes": "label+ok Memos drive message and color."
+}

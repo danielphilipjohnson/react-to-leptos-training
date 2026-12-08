@@ -1,0 +1,18 @@
+{
+  "id": "C058",
+  "tier": "T2",
+  "title": "DropdownMenu",
+  "tags": [
+    "signal",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C058/App.tsx",
+  "leptos_golden": "pairs/C058/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 23,
+  "notes": "open bool toggles absolutely-positioned menu."
+}

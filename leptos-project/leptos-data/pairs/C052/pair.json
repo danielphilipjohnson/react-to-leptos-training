@@ -1,0 +1,19 @@
+{
+  "id": "C052",
+  "tier": "T2",
+  "title": "SortPeople",
+  "tags": [
+    "signal",
+    "memo",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C052/App.tsx",
+  "leptos_golden": "pairs/C052/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 28,
+  "notes": "toggle sort key in Memo (sort_by_key / sort_by cmp)."
+}

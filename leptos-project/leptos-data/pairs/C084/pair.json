@@ -1,0 +1,19 @@
+{
+  "id": "C084",
+  "tier": "T4",
+  "title": "ResourceError",
+  "tags": [
+    "async",
+    "resource",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C084/App.tsx",
+  "leptos_golden": "pairs/C084/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 34,
+  "notes": "AsyncDerived returning Result; loading = get().is_none(); match on Ok/Err in Shows."
+}

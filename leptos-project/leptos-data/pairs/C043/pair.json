@@ -1,0 +1,20 @@
+{
+  "id": "C043",
+  "tier": "T1",
+  "title": "TextLimit",
+  "tags": [
+    "signal",
+    "memo",
+    "input",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C043/App.tsx",
+  "leptos_golden": "pairs/C043/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 20,
+  "notes": "over-limit flag in Memo flips text color via class closure."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "C070",
+  "tier": "T3",
+  "title": "SortableTable",
+  "tags": [
+    "signal",
+    "memo",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C070/App.tsx",
+  "leptos_golden": "pairs/C070/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 35,
+  "notes": "sortable <table>; arrow glyph via closure."
+}

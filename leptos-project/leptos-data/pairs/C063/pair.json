@@ -1,0 +1,19 @@
+{
+  "id": "C063",
+  "tier": "T1",
+  "title": "FaceRating",
+  "tags": [
+    "signal",
+    "list",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C063/App.tsx",
+  "leptos_golden": "pairs/C063/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 21,
+  "notes": "enumerate precomputed; active ring class."
+}

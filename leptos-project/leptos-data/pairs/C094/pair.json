@@ -1,0 +1,19 @@
+{
+  "id": "C094",
+  "tier": "T2",
+  "title": "InlineRename",
+  "tags": [
+    "signal",
+    "conditional",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C094/App.tsx",
+  "leptos_golden": "pairs/C094/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 43,
+  "notes": "editing bool swaps label for input+save."
+}
