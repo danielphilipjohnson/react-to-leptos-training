@@ -1,0 +1,19 @@
+{
+  "id": "C059",
+  "tier": "T3",
+  "title": "StatsBar",
+  "tags": [
+    "signal",
+    "memo",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C059/App.tsx",
+  "leptos_golden": "pairs/C059/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "add 6 -> 'n=3 sum=12 avg=4.0'",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 31,
+  "notes": "aggregate derived in Memo: n/sum/avg tuple; parseInt guard -> parse::<i64>() ok-check."
+}

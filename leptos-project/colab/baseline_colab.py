@@ -10,7 +10,7 @@
 from google.colab import drive
 drive.mount("/content/drive")
 
-import os
+import os, shutil
 ROOT = "/content/drive/MyDrive/leptos-project"
 DATA = os.path.join(ROOT, "leptos-data")
 GRADE = os.path.join(ROOT, "leptos-grade")
@@ -23,7 +23,7 @@ assert os.path.isdir(DATA), f"leptos-data not found under {ROOT} — upload lept
 import json, glob
 
 RUN_ID = "run-002-baseline-qwen7b-untuned"   # e.g. run-001-baseline-gptoss20b, run-003-baseline-qwen7b-tuned
-MODEL_ID = "Qwen/Qwen2.5-Coder-7B"            # or "openai/gpt-oss-20b" if you have the VRAM
+MODEL_ID = "unsloth/Qwen2.5-Coder-7B-Instruct"  # 4-bit inference; untuned baseline only
 SPLIT = "heldout"
 TEMPERATURE = 0.0
 
@@ -55,23 +55,37 @@ heldout = sorted(
 print(f"{len(heldout)} held-out pairs:", heldout)
 
 # %% [markdown]
-# ## Install deps and load the model (bf16, greedy).
+# ## Export the frozen held-out 20 to the flat eval_set20/ folder the Task 1
+# ## cell layout expects (eval_set20/<ID>.tsx), then load the model.
+
+# %%
+EVAL_DIR = os.path.join(DATA, "eval_set20")
+os.makedirs(EVAL_DIR, exist_ok=True)
+for cid in heldout:
+    src = os.path.join(DATA, "pairs", cid, "App.tsx")
+    dst = os.path.join(EVAL_DIR, f"{cid}.tsx")
+    if not os.path.exists(dst):
+        shutil.copyfile(src, dst)
+print(f"eval_set20 ready: {len(os.listdir(EVAL_DIR))} tsx files")
+
+# %% [markdown]
+# ## Install deps and load the BASE model, 4-bit, NO LoRA attached (untuned baseline).
 
 # %%
 import subprocess, sys
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--upgrade",
-                "transformers", "accelerate", "torch"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "unsloth"], check=True)
+from huggingface_hub import login
+login()
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from unsloth import FastLanguageModel
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-model = AutoModelForCausalLM.from_pretrained(
-    MODEL_ID,
-    torch_dtype=torch.bfloat16,
-    device_map="auto",
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name=MODEL_ID,
+    max_seq_length=4096,
+    load_in_4bit=True,
 )
-model.eval()
+FastLanguageModel.for_inference(model)
 
 # %% [markdown]
 # ## Generate — resume-safe: existing outputs are skipped.
@@ -95,20 +109,21 @@ def generate(react_src: str) -> str:
         )
     return tokenizer.decode(out[0][inputs.shape[1]:], skip_special_tokens=True)
 
-for cid in heldout:
-    out_path = os.path.join(OUT_DIR, f"{cid}.rs")
+for path in sorted(glob.glob(os.path.join(EVAL_DIR, "*.tsx"))):
+    name = os.path.splitext(os.path.basename(path))[0]
+    out_path = os.path.join(OUT_DIR, f"{name}.rs")
     if os.path.exists(out_path):
         continue
-    react = open(os.path.join(DATA, "pairs", cid, "App.tsx")).read()
+    react = open(path).read()
     answer = generate(react)
     open(out_path, "w").write(answer)
-    print(cid, "done", len(answer), "chars")
+    print(name, "done", len(answer), "chars")
 
 # %% [markdown]
 # ## Grade — install Rust once, then `cargo check` each output in leptos-grade.
 
 # %%
-import shutil, subprocess
+import csv, subprocess
 
 if shutil.which("cargo") is None:
     subprocess.run(
@@ -138,7 +153,6 @@ for cid in heldout:
     if ok:
         per_tier[tier][0] += 1
     with open(SCOREBOARD, "a", newline="") as f:
-        import csv
         csv.writer(f).writerow([cid, RUN_ID, "pass" if ok else "fail", "", 1 if ok else 0, ""])
     print(cid, tier, "pass" if ok else "FAIL")
 

@@ -1,0 +1,18 @@
+{
+  "id": "C054",
+  "tier": "T3",
+  "title": "EffectDeps",
+  "tags": [
+    "signal",
+    "effect"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C054/App.tsx",
+  "leptos_golden": "pairs/C054/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "click count -> 'Last doubled' tracks count*2",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 22,
+  "notes": "useEffect(fn, [count]) -> Effect::new(move |_| { ... }) reading count inside (tracked dep)."
+}

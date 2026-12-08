@@ -13,7 +13,7 @@
   "leptos_golden": "pairs/C030/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 24,
   "notes": "validity derived in Memo (contains @ and .); nested Show: outer gates non-empty, inner Show with fallback picks message."

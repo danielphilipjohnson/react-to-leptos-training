@@ -11,7 +11,7 @@
   "leptos_golden": "pairs/C033/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 19,
   "notes": "slice(0,60)+'...' -> &long[..60] + format!; toggle via update(|e| *e = !*e)."

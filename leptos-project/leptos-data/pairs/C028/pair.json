@@ -12,7 +12,7 @@
   "leptos_golden": "pairs/C028/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 29,
   "notes": "open && -> <Show when=open>; backdrop fixed overlay kept verbatim."

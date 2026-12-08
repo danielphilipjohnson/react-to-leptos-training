@@ -12,7 +12,7 @@
   "leptos_golden": "pairs/C034/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 27,
   "notes": "Per-item toggle: ts.map(x => ...) -> update with iter_mut flipping t.2 by id; line-through class via closure."

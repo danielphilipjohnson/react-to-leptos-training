@@ -13,7 +13,7 @@
   "leptos_golden": "pairs/C025/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 26,
   "notes": "Active index state; per-tab panel via three <Show when=active==i>; active tab class via closure. Index carried through For items as (i, label) tuples."

@@ -12,7 +12,7 @@
   "leptos_golden": "pairs/C022/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 20,
   "notes": "Numeric string input parsed in Memo; parseFloat -> parse().unwrap_or(0.0); Math.round -> .round() as i64."

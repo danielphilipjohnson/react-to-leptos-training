@@ -1,0 +1,18 @@
+{
+  "id": "C042",
+  "tier": "T2",
+  "title": "SortToggle",
+  "tags": [
+    "signal",
+    "memo"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C042/App.tsx",
+  "leptos_golden": "pairs/C042/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "click sort -> '1, 3, 4, 7' becomes '7, 4, 3, 1'",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 20,
+  "notes": "[...nums].sort -> Memo that clones, sort(), reverse() when desc."
+}

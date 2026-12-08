@@ -13,7 +13,7 @@
   "leptos_golden": "pairs/C031/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 25,
   "notes": "Three signals (a, b, op); ternary chain -> match on op; division by zero -> f64::NAN guard."

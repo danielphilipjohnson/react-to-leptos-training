@@ -1,0 +1,21 @@
+{
+  "id": "C093",
+  "tier": "T5",
+  "title": "Wizard",
+  "tags": [
+    "signal",
+    "memo",
+    "conditional",
+    "input",
+    "disabled"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C093/App.tsx",
+  "leptos_golden": "pairs/C093/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "Next disabled until valid email, then until name>=2 chars, then Done panel",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 58,
+  "notes": "3 steps, per-step Memo validation gating disabled Next."
+}

@@ -2,7 +2,10 @@
   "id": "C001",
   "tier": "T1",
   "title": "Counter",
-  "tags": ["signal", "event"],
+  "tags": [
+    "signal",
+    "event"
+  ],
   "golden_set_version": "v1",
   "react_source": "pairs/C001/App.tsx",
   "leptos_golden": "pairs/C001/lib.rs",

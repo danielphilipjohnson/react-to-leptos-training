@@ -1,0 +1,19 @@
+{
+  "id": "C041",
+  "tier": "T2",
+  "title": "ChipToggle",
+  "tags": [
+    "signal",
+    "list",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C041/App.tsx",
+  "leptos_golden": "pairs/C041/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "click 'wasm' -> chip gets dark class; click again -> reverts",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 28,
+  "notes": "toggle membership in Vec<String>; includes/filter -> contains + retain/push in update(); chip class via closure."
+}

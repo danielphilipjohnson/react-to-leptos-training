@@ -1,7 +1,7 @@
 {
   "run_id": "run-002-baseline-qwen7b-untuned",
   "status": "planned",
-  "model": "Qwen/Qwen2.5-Coder-7B",
+  "model": "unsloth/Qwen2.5-Coder-7B-Instruct (4-bit, inference only)",
   "provider": "huggingface-colab",
   "prompt_file": "leptos-data/prompts/translate-v1.txt",
   "temperature": 0,

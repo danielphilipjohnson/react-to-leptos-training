@@ -1,6 +1,6 @@
 {
   "id": "C040",
-  "tier": "T1",
+  "tier": "T2",
   "title": "NoteSaver",
   "tags": [
     "signal",
@@ -11,7 +11,7 @@
   "react_source": "pairs/C040/App.tsx",
   "leptos_golden": "pairs/C040/lib.rs",
   "compile_status": "pass",
-  "behaviour_test": null,
+  "behaviour_test": "type draft, click Save -> 'Saved: <draft>' appears",
   "split": "heldout",
   "source": "handwritten",
   "react_loc": 24,

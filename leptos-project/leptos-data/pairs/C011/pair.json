@@ -2,7 +2,11 @@
   "id": "C011",
   "tier": "T1",
   "title": "SelectColor",
-  "tags": ["signal", "select", "input"],
+  "tags": [
+    "signal",
+    "select",
+    "input"
+  ],
   "golden_set_version": "v1",
   "react_source": "pairs/C011/App.tsx",
   "leptos_golden": "pairs/C011/lib.rs",

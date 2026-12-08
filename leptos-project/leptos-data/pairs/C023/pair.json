@@ -12,7 +12,7 @@
   "leptos_golden": "pairs/C023/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 24,
   "notes": "Radio group: checked={color===c} -> prop:checked=move || color.get() == c; onChange -> set value. For over static options."

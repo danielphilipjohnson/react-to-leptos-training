@@ -11,7 +11,7 @@
   "leptos_golden": "pairs/C039/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 20,
   "notes": "Range input: Number(e.target.value) -> event_target_value(&ev).parse().unwrap_or(0); prop:value needs String -> to_string()."

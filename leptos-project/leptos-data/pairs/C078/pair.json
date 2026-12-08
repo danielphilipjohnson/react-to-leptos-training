@@ -1,0 +1,19 @@
+{
+  "id": "C078",
+  "tier": "T4",
+  "title": "IntervalTimer",
+  "tags": [
+    "signal",
+    "effect",
+    "timer"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C078/App.tsx",
+  "leptos_golden": "pairs/C078/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "Start -> seconds increment each second; Stop halts; Reset -> 0s",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 27,
+  "notes": "setInterval/clearInterval -> prelude set_interval(cb, Duration) -> IntervalHandle, handle.clear() in on_cleanup (0.9.0-rc2 API)."
+}

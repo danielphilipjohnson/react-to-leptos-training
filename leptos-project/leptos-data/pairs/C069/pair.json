@@ -1,0 +1,20 @@
+{
+  "id": "C069",
+  "tier": "T4",
+  "title": "ResourceFetch",
+  "tags": [
+    "async",
+    "resource",
+    "input",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C069/App.tsx",
+  "leptos_golden": "pairs/C069/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": "type in search -> Loading... then 3 results for query",
+  "split": "heldout",
+  "source": "handwritten",
+  "react_loc": 39,
+  "notes": "fetch in useEffect -> AsyncDerived::new_unsync(move || { let q = query.get(); async move {...} }) (0.9.0-rc2: create_resource is gone); loading = results.get().is_none()."
+}

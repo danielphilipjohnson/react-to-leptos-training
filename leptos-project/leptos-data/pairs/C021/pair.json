@@ -12,7 +12,7 @@
   "leptos_golden": "pairs/C021/lib.rs",
   "compile_status": "pass",
   "behaviour_test": null,
-  "split": "heldout",
+  "split": "train",
   "source": "handwritten",
   "react_loc": 17,
   "notes": "Controlled textarea + derived length: text.length -> Memo::new(move |_| text.get().len())."

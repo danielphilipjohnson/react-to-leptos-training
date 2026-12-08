@@ -2,13 +2,15 @@
   "id": "C020",
   "tier": "T1",
   "title": "Card",
-  "tags": ["props"],
+  "tags": [
+    "props"
+  ],
   "golden_set_version": "v1",
   "react_source": "pairs/C020/App.tsx",
   "leptos_golden": "pairs/C020/lib.rs",
   "compile_status": "pass",
-  "behaviour_test": null,
-  "split": "train",
+  "behaviour_test": "renders title and body props verbatim",
+  "split": "heldout",
   "source": "handwritten",
   "react_loc": 8,
   "notes": "Multiple string props -> (title: String, body: String) parameters, rendered as {title} {body}."
