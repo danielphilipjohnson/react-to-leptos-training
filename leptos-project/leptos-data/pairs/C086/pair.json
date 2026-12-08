@@ -1,0 +1,19 @@
+{
+  "id": "C086",
+  "tier": "T3",
+  "title": "DynamicFormRows",
+  "tags": [
+    "signal",
+    "list",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C086/App.tsx",
+  "leptos_golden": "pairs/C086/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 33,
+  "notes": "add/remove rows; per-row input updates by id."
+}

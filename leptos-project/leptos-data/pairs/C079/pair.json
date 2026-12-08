@@ -1,0 +1,19 @@
+{
+  "id": "C079",
+  "tier": "T2",
+  "title": "ChatBubbles",
+  "tags": [
+    "signal",
+    "list",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C079/App.tsx",
+  "leptos_golden": "pairs/C079/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 31,
+  "notes": "append-only message list."
+}

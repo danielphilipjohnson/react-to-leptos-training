@@ -1,0 +1,19 @@
+{
+  "id": "C076",
+  "tier": "T2",
+  "title": "MultiOpenAccordion",
+  "tags": [
+    "signal",
+    "list",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C076/App.tsx",
+  "leptos_golden": "pairs/C076/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 23,
+  "notes": "open set Vec<usize>; toggle contains/retain/push."
+}

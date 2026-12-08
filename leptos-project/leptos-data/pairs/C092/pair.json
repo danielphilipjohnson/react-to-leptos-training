@@ -1,0 +1,18 @@
+{
+  "id": "C092",
+  "tier": "T1",
+  "title": "Toast",
+  "tags": [
+    "signal",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C092/App.tsx",
+  "leptos_golden": "pairs/C092/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 16,
+  "notes": "one-way toast on save."
+}

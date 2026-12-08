@@ -1,0 +1,19 @@
+{
+  "id": "C057",
+  "tier": "T1",
+  "title": "PriceFormat",
+  "tags": [
+    "signal",
+    "memo",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C057/App.tsx",
+  "leptos_golden": "pairs/C057/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 20,
+  "notes": "cents -> dollars via format!(\"{:.2}\")."
+}

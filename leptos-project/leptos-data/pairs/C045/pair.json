@@ -1,0 +1,19 @@
+{
+  "id": "C045",
+  "tier": "T1",
+  "title": "NotifyPrefs",
+  "tags": [
+    "signal",
+    "checkbox",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C045/App.tsx",
+  "leptos_golden": "pairs/C045/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 22,
+  "notes": "multi-checkbox set in signal(Vec<String>); count via closure."
+}

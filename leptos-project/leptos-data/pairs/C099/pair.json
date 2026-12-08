@@ -1,0 +1,20 @@
+{
+  "id": "C099",
+  "tier": "T3",
+  "title": "TodoStats",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "checkbox"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C099/App.tsx",
+  "leptos_golden": "pairs/C099/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 46,
+  "notes": "add/toggle + (total, done) stats Memo."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "C097",
+  "tier": "T4",
+  "title": "ThemePersist",
+  "tags": [
+    "signal",
+    "effect",
+    "storage"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C097/App.tsx",
+  "leptos_golden": "pairs/C097/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 18,
+  "notes": "localStorage read on init + write in Effect (needs web-sys Storage feature in grader)."
+}

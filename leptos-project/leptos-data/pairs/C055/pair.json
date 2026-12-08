@@ -1,0 +1,18 @@
+{
+  "id": "C055",
+  "tier": "T1",
+  "title": "DismissableAlert",
+  "tags": [
+    "signal",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C055/App.tsx",
+  "leptos_golden": "pairs/C055/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 23,
+  "notes": "two complementary Shows (alert / show-again)."
+}

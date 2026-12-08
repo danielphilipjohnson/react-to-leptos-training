@@ -1,0 +1,19 @@
+{
+  "id": "C080",
+  "tier": "T3",
+  "title": "Stopwatch",
+  "tags": [
+    "signal",
+    "effect",
+    "timer"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C080/App.tsx",
+  "leptos_golden": "pairs/C080/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 21,
+  "notes": "interval only while running; set_interval + IntervalHandle::clear."
+}

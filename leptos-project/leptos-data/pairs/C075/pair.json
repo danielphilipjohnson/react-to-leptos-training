@@ -1,0 +1,19 @@
+{
+  "id": "C075",
+  "tier": "T3",
+  "title": "AutosaveIndicator",
+  "tags": [
+    "signal",
+    "effect",
+    "timer"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C075/App.tsx",
+  "leptos_golden": "pairs/C075/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 25,
+  "notes": "setTimeout -> prelude set_timeout(cb, Duration) + handle.clear() in on_cleanup."
+}

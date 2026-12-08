@@ -1,0 +1,18 @@
+{
+  "id": "C061",
+  "tier": "T1",
+  "title": "OnlineStatus",
+  "tags": [
+    "signal",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C061/App.tsx",
+  "leptos_golden": "pairs/C061/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 12,
+  "notes": "dot + label swap via closures."
+}

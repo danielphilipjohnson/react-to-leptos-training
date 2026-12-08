@@ -1,0 +1,19 @@
+{
+  "id": "C050",
+  "tier": "T1",
+  "title": "FileName",
+  "tags": [
+    "signal",
+    "input",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C050/App.tsx",
+  "leptos_golden": "pairs/C050/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 16,
+  "notes": "file input value -> fakepath split via rsplit; Show when non-empty."
+}

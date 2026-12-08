@@ -1,0 +1,20 @@
+{
+  "id": "C051",
+  "tier": "T2",
+  "title": "PaginatedList",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "disabled"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C051/App.tsx",
+  "leptos_golden": "pairs/C051/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 31,
+  "notes": "page index + slice in Memo; div_ceil for page count."
+}
