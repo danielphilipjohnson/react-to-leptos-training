@@ -14,7 +14,11 @@ for pkg in ["unsloth", "trl", "datasets", "accelerate", "bitsandbytes"]:
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", pkg], check=True)
 
 from huggingface_hub import login
-login(token=os.environ.get("HF_TOKEN"))
+
+_hf_token = os.environ.get("HF_TOKEN")
+if not _hf_token:
+    raise RuntimeError("Set HF_TOKEN in Colab secrets (or env) before running this notebook")
+login(token=_hf_token)
 
 # %% [markdown]
 # ## 2 — Mount Drive; everything durable lives under MyDrive/leptos-project.
@@ -122,30 +126,34 @@ model = FastLanguageModel.get_peft_model(
 # ## so a dead session resumes from the latest checkpoint-*.
 
 # %%
+import inspect
 from datasets import load_dataset
 from trl import SFTTrainer, SFTConfig
 
 dataset = load_dataset("json", data_files=jsonl_path, split="train")
 
-trainer = SFTTrainer(
-    model=model,
-    train_dataset=dataset,
-    processing_class=tokenizer,
-    args=SFTConfig(
-        per_device_train_batch_size=2,
-        gradient_accumulation_steps=8,
-        num_train_epochs=EPOCHS,
-        learning_rate=LR,
-        lr_scheduler_type="cosine",
-        warmup_ratio=0.03,
-        logging_steps=10,
-        save_steps=50,
-        output_dir=DRIVE_OUT,
-        fp16=True,
-        report_to="none",
-    ),
+if "processing_class" in inspect.signature(SFTTrainer.__init__).parameters:
+    trainer_kwargs["processing_class"] = tokenizer
+else:
+    trainer_kwargs["tokenizer"] = tokenizer
+
+trainer_kwargs["args"] = SFTConfig(
+    per_device_train_batch_size=2,
+    gradient_accumulation_steps=8,
+    num_train_epochs=EPOCHS,
+    learning_rate=LR,
+    lr_scheduler_type="cosine",
+    warmup_ratio=0.03,
+    logging_steps=10,
+    save_steps=50,
+    output_dir=DRIVE_OUT,
+    fp16=True,
+    report_to="none",
 )
-trainer.train()
+trainer = SFTTrainer(**trainer_kwargs)
+
+checkpoints = glob.glob(os.path.join(DRIVE_OUT, "checkpoint-*"))
+trainer.train(resume_from_checkpoint=bool(checkpoints))
 
 # %% [markdown]
 # ## 8 — Smoke test BEFORE pushing anything: translate the C001 counter.
@@ -175,7 +183,7 @@ tokenizer.save_pretrained(adapter_dir)
 model.push_to_hub(HF_ADAPTER_REPO, tokenizer=tokenizer)
 model.push_to_hub_gguf(HF_GGUF_REPO, tokenizer, quantization_method="q4_k_m")
 
-manifest["status"] = "done"
+manifest["status"] = "trained"
 with open(manifest_path, "w") as f:
     json.dump(manifest, f, indent=2)
 
@@ -220,4 +228,7 @@ for path in sorted(glob.glob(os.path.join(EVAL_DIR, "*.tsx"))):
     print(name, "done")
 
 # %%
+manifest["status"] = "done"
+with open(manifest_path, "w") as f:
+    json.dump(manifest, f, indent=2)
 print("grade with: python3 leptos-project/grade_run.py", RUN_ID)
