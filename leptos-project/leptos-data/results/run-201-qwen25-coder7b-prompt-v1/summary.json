@@ -1,0 +1,134 @@
+{
+  "run_id": "run-201-qwen25-coder7b-prompt-v1",
+  "overall": "0/20",
+  "compile_pct": 0.0,
+  "per_tier": {
+    "T1": {
+      "pass": 0,
+      "total": 4,
+      "pct": 0.0
+    },
+    "T2": {
+      "pass": 0,
+      "total": 5,
+      "pct": 0.0
+    },
+    "T3": {
+      "pass": 0,
+      "total": 4,
+      "pct": 0.0
+    },
+    "T4": {
+      "pass": 0,
+      "total": 4,
+      "pct": 0.0
+    },
+    "T5": {
+      "pass": 0,
+      "total": 3,
+      "pct": 0.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C012",
+      "tier": "T1",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C013",
+      "tier": "T1",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C016",
+      "tier": "T1",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C020",
+      "tier": "T1",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C040",
+      "tier": "T2",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C042",
+      "tier": "T2",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C047",
+      "tier": "T3",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C054",
+      "tier": "T3",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C059",
+      "tier": "T3",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C078",
+      "tier": "T4",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C093",
+      "tier": "T5",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error: unknown start of token: `"
+    }
+  ]
+}

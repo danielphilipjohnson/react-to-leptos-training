@@ -1,0 +1,222 @@
+{
+  "C012": {
+    "latency_seconds": 11.786,
+    "input_tokens": 209,
+    "output_tokens": 159,
+    "output_chars": 571,
+    "done_reason": "stop",
+    "total_duration_ns": 11784357462,
+    "load_duration_ns": 6400203999,
+    "prompt_eval_duration_ns": 983374000,
+    "eval_duration_ns": 4398863000
+  },
+  "C013": {
+    "latency_seconds": 5.167,
+    "input_tokens": 219,
+    "output_tokens": 162,
+    "output_chars": 566,
+    "done_reason": "stop",
+    "total_duration_ns": 5165370009,
+    "load_duration_ns": 512281,
+    "prompt_eval_duration_ns": 714148000,
+    "eval_duration_ns": 4435133000
+  },
+  "C016": {
+    "latency_seconds": 8.521,
+    "input_tokens": 285,
+    "output_tokens": 276,
+    "output_chars": 1074,
+    "done_reason": "stop",
+    "total_duration_ns": 8519447779,
+    "load_duration_ns": 553599,
+    "prompt_eval_duration_ns": 993002000,
+    "eval_duration_ns": 7509404000
+  },
+  "C020": {
+    "latency_seconds": 3.336,
+    "input_tokens": 171,
+    "output_tokens": 102,
+    "output_chars": 331,
+    "done_reason": "stop",
+    "total_duration_ns": 3334545908,
+    "load_duration_ns": 576463,
+    "prompt_eval_duration_ns": 530525999,
+    "eval_duration_ns": 2780904000
+  },
+  "C035": {
+    "latency_seconds": 3.321,
+    "input_tokens": 160,
+    "output_tokens": 102,
+    "output_chars": 331,
+    "done_reason": "stop",
+    "total_duration_ns": 3319778667,
+    "load_duration_ns": 552898,
+    "prompt_eval_duration_ns": 522784000,
+    "eval_duration_ns": 2784615000
+  },
+  "C037": {
+    "latency_seconds": 5.623,
+    "input_tokens": 215,
+    "output_tokens": 179,
+    "output_chars": 734,
+    "done_reason": "stop",
+    "total_duration_ns": 5622336390,
+    "load_duration_ns": 578006,
+    "prompt_eval_duration_ns": 729487000,
+    "eval_duration_ns": 4879438000
+  },
+  "C040": {
+    "latency_seconds": 7.548,
+    "input_tokens": 251,
+    "output_tokens": 249,
+    "output_chars": 1055,
+    "done_reason": "stop",
+    "total_duration_ns": 7546659502,
+    "load_duration_ns": 516479,
+    "prompt_eval_duration_ns": 744003000,
+    "eval_duration_ns": 6785940000
+  },
+  "C041": {
+    "latency_seconds": 8.124,
+    "input_tokens": 282,
+    "output_tokens": 261,
+    "output_chars": 1130,
+    "done_reason": "stop",
+    "total_duration_ns": 8122897608,
+    "load_duration_ns": 409267,
+    "prompt_eval_duration_ns": 991509000,
+    "eval_duration_ns": 7112440000
+  },
+  "C042": {
+    "latency_seconds": 6.813,
+    "input_tokens": 244,
+    "output_tokens": 222,
+    "output_chars": 733,
+    "done_reason": "stop",
+    "total_duration_ns": 6812407252,
+    "load_duration_ns": 852627,
+    "prompt_eval_duration_ns": 738831000,
+    "eval_duration_ns": 6051612000
+  },
+  "C047": {
+    "latency_seconds": 9.737,
+    "input_tokens": 328,
+    "output_tokens": 319,
+    "output_chars": 1523,
+    "done_reason": "stop",
+    "total_duration_ns": 9736170686,
+    "load_duration_ns": 491823,
+    "prompt_eval_duration_ns": 1019852000,
+    "eval_duration_ns": 8697341000
+  },
+  "C049": {
+    "latency_seconds": 13.737,
+    "input_tokens": 420,
+    "output_tokens": 448,
+    "output_chars": 2312,
+    "done_reason": "stop",
+    "total_duration_ns": 13735678691,
+    "load_duration_ns": 473408,
+    "prompt_eval_duration_ns": 1479804000,
+    "eval_duration_ns": 12232397000
+  },
+  "C054": {
+    "latency_seconds": 6.036,
+    "input_tokens": 244,
+    "output_tokens": 193,
+    "output_chars": 648,
+    "done_reason": "stop",
+    "total_duration_ns": 6034752031,
+    "load_duration_ns": 435786,
+    "prompt_eval_duration_ns": 740028000,
+    "eval_duration_ns": 5257020000
+  },
+  "C059": {
+    "latency_seconds": 10.082,
+    "input_tokens": 336,
+    "output_tokens": 325,
+    "output_chars": 1160,
+    "done_reason": "stop",
+    "total_duration_ns": 10080537995,
+    "load_duration_ns": 418563,
+    "prompt_eval_duration_ns": 1216306000,
+    "eval_duration_ns": 8847213000
+  },
+  "C069": {
+    "latency_seconds": 11.65,
+    "input_tokens": 342,
+    "output_tokens": 382,
+    "output_chars": 1662,
+    "done_reason": "stop",
+    "total_duration_ns": 11648822350,
+    "load_duration_ns": 383597,
+    "prompt_eval_duration_ns": 1213440000,
+    "eval_duration_ns": 10411026000
+  },
+  "C072": {
+    "latency_seconds": 9.347,
+    "input_tokens": 284,
+    "output_tokens": 298,
+    "output_chars": 1077,
+    "done_reason": "stop",
+    "total_duration_ns": 9345598607,
+    "load_duration_ns": 410819,
+    "prompt_eval_duration_ns": 998735000,
+    "eval_duration_ns": 8320573000
+  },
+  "C078": {
+    "latency_seconds": 9.042,
+    "input_tokens": 306,
+    "output_tokens": 287,
+    "output_chars": 1134,
+    "done_reason": "stop",
+    "total_duration_ns": 9041214078,
+    "load_duration_ns": 1015366,
+    "prompt_eval_duration_ns": 1005881000,
+    "eval_duration_ns": 8012994000
+  },
+  "C085": {
+    "latency_seconds": 13.049,
+    "input_tokens": 380,
+    "output_tokens": 428,
+    "output_chars": 1701,
+    "done_reason": "stop",
+    "total_duration_ns": 13048327918,
+    "load_duration_ns": 481433,
+    "prompt_eval_duration_ns": 1243135000,
+    "eval_duration_ns": 11781722000
+  },
+  "C089": {
+    "latency_seconds": 15.789,
+    "input_tokens": 416,
+    "output_tokens": 521,
+    "output_chars": 2311,
+    "done_reason": "stop",
+    "total_duration_ns": 15787830524,
+    "load_duration_ns": 449212,
+    "prompt_eval_duration_ns": 1484075000,
+    "eval_duration_ns": 14275813000
+  },
+  "C093": {
+    "latency_seconds": 15.301,
+    "input_tokens": 491,
+    "output_tokens": 494,
+    "output_chars": 2428,
+    "done_reason": "stop",
+    "total_duration_ns": 15300098817,
+    "load_duration_ns": 538020,
+    "prompt_eval_duration_ns": 1719969000,
+    "eval_duration_ns": 13547477000
+  },
+  "C096": {
+    "latency_seconds": 24.503,
+    "input_tokens": 658,
+    "output_tokens": 794,
+    "output_chars": 3925,
+    "done_reason": "stop",
+    "total_duration_ns": 24502149720,
+    "load_duration_ns": 497583,
+    "prompt_eval_duration_ns": 2336251000,
+    "eval_duration_ns": 22127575000
+  }
+}

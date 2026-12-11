@@ -1,0 +1,21 @@
+pair_id,title,tier,tags,compile_status,behaviour_status,failure_category,first_error,latency_seconds,input_tokens,output_tokens,output_chars,output_file
+C012,DoubleCount,T1,signal;memo;derived,fail,,format/prose/markdown,error: unknown start of token: `,11.786,209,159,571,C012.rs
+C013,Parent,T1,props;callback;event,fail,,format/prose/markdown,error: unknown start of token: `,5.167,219,162,566,C013.rs
+C016,ProfileForm,T1,signal;form;input,fail,,format/prose/markdown,error: unknown start of token: `,8.521,285,276,1074,C016.rs
+C020,Card,T1,props,fail,,format/prose/markdown,error: unknown start of token: `,3.336,171,102,331,C020.rs
+C035,TitleGreeting,T2,props;conditional,fail,,format/prose/markdown,error: unknown start of token: `,3.321,160,102,331,C035.rs
+C037,NavBar,T2,signal;list;class,fail,,format/prose/markdown,error: unknown start of token: `,5.623,215,179,734,C037.rs
+C040,NoteSaver,T2,signal;input;conditional,fail,,format/prose/markdown,error: unknown start of token: `,7.548,251,249,1055,C040.rs
+C041,ChipToggle,T2,signal;list;class,fail,,format/prose/markdown,error: unknown start of token: `,8.124,282,261,1130,C041.rs
+C042,SortToggle,T2,signal;memo,fail,,format/prose/markdown,error: unknown start of token: `,6.813,244,222,733,C042.rs
+C047,StepForm,T3,signal;conditional;input;disabled,fail,,format/prose/markdown,error: unknown start of token: `,9.737,328,319,1523,C047.rs
+C049,EditableList,T3,signal;list;conditional;input,fail,,format/prose/markdown,error: unknown start of token: `,13.737,420,448,2312,C049.rs
+C054,EffectDeps,T3,signal;effect,fail,,format/prose/markdown,error: unknown start of token: `,6.036,244,193,648,C054.rs
+C059,StatsBar,T3,signal;memo;input,fail,,format/prose/markdown,error: unknown start of token: `,10.082,336,325,1160,C059.rs
+C069,ResourceFetch,T4,async;resource;input;conditional,fail,,format/prose/markdown,error: unknown start of token: `,11.65,342,382,1662,C069.rs
+C072,ThemeProvider,T4,context;props;signal,fail,,format/prose/markdown,error: unknown start of token: `,9.347,284,298,1077,C072.rs
+C078,IntervalTimer,T4,signal;effect;timer,fail,,format/prose/markdown,error: unknown start of token: `,9.042,306,287,1134,C078.rs
+C085,FilterSortCount,T4,signal;memo;list;input,fail,,format/prose/markdown,error: unknown start of token: `,13.049,380,428,1701,C085.rs
+C089,SearchResults,T5,async;resource;memo;conditional;list,fail,,format/prose/markdown,error: unknown start of token: `,15.789,416,521,2311,C089.rs
+C093,Wizard,T5,signal;memo;conditional;input;disabled,fail,,format/prose/markdown,error: unknown start of token: `,15.301,491,494,2428,C093.rs
+C096,MiniTodo,T5,signal;memo;list;event;input;checkbox,fail,,format/prose/markdown,error: unknown start of token: `,24.503,658,794,3925,C096.rs
