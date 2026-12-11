@@ -53,6 +53,8 @@ def main() -> int:
     parser.add_argument("--num-ctx", type=int, default=4096)
     parser.add_argument("--num-predict", type=int, default=1024)
     parser.add_argument("--prompt", default="translate-v1.txt", help="Prompt filename under leptos-data/prompts/")
+    parser.add_argument("--think", action="store_true",
+                        help="Enable thinking mode (default off, for comparability with non-thinking models)")
     args = parser.parse_args()
 
     prompt_path = os.path.join(DATA, "prompts", args.prompt)
@@ -105,6 +107,7 @@ def main() -> int:
         "seed": args.seed,
         "num_ctx": args.num_ctx,
         "num_predict": args.num_predict,
+        "think": args.think,
         "split": "train-smoke" if args.smoke else "heldout",
         "pair_ids": [m["id"] for m in pairs],
         "grader": "leptos-grade cargo check, leptos 0.9.0-rc2",
@@ -139,6 +142,7 @@ def main() -> int:
                     {"role": "user", "content": react},
                 ],
                 "stream": False,
+                "think": args.think,
                 "options": {
                     "temperature": args.temperature,
                     "seed": args.seed,
@@ -150,17 +154,16 @@ def main() -> int:
         )
         resp.raise_for_status()
         payload = resp.json()
-        answer = payload["message"]["content"]
+        answer = payload["message"].get("content") or ""
+        thinking = payload["message"].get("thinking") or ""
         latency = time.time() - started
-
-        with open(out_path, "w") as f:
-            f.write(answer)
 
         generation_metadata[cid] = {
             "latency_seconds": round(latency, 3),
             "input_tokens": payload.get("prompt_eval_count"),
             "output_tokens": payload.get("eval_count"),
             "output_chars": len(answer),
+            "thinking_chars": len(thinking),
             "done_reason": payload.get("done_reason"),
             "total_duration_ns": payload.get("total_duration"),
             "load_duration_ns": payload.get("load_duration"),
@@ -169,6 +172,22 @@ def main() -> int:
         }
         with open(metadata_path, "w") as f:
             json.dump(generation_metadata, f, indent=2)
+
+        if not answer.strip():
+            print(
+                f"{cid} EMPTY OUTPUT: thinking_chars={len(thinking)} "
+                f"output_tokens={payload.get('eval_count')} done_reason={payload.get('done_reason')}",
+                file=sys.stderr,
+            )
+            print("Stopping: empty output usually means thinking consumed the token budget or think=false was ignored.", file=sys.stderr)
+            manifest["status"] = "failed-empty-output"
+            manifest["failed_component"] = cid
+            with open(manifest_path, "w") as f:
+                json.dump(manifest, f, indent=2)
+            return 2
+
+        with open(out_path, "w") as f:
+            f.write(answer)
 
         print(cid, meta.get("tier"), meta.get("title"), "done", len(answer), "chars", round(latency, 1), "s")
 
