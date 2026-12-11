@@ -1,0 +1,21 @@
+pair_id,title,tier,tags,compile_status,behaviour_status,failure_category,first_error,latency_seconds,input_tokens,output_tokens,output_chars,output_file
+C012,DoubleCount,T1,signal;memo;derived,fail,,signal read/write,"error: expected one of `(`, `[`, or `{`, found `;`",16.437,227,155,494,C012.rs
+C013,Parent,T1,props;callback;event,fail,,signal read/write,"error: expected one of `(`, `[`, or `{`, found `;`",23.586,239,219,710,C013.rs
+C016,ProfileForm,T1,signal;form;input,fail,,signal read/write,"error: expected one of `(`, `[`, or `{`, found `;`",34.152,309,299,1168,C016.rs
+C020,Card,T1,props,fail,,view! syntax,error: cannot find attribute `component` in this scope,12.446,181,101,299,C020.rs
+C035,TitleGreeting,T2,props;conditional,fail,,signal read/write,"error: expected item, found `import`",17.194,169,146,511,C035.rs
+C037,NavBar,T2,signal;list;class,fail,,effect/timer/lifecycle,error: mismatched closing delimiter: `}`,24.662,235,224,912,C037.rs
+C040,NoteSaver,T2,signal;input;conditional,fail,,signal read/write,"error: expected one of `,`, `::`, `as`, or `}`, found `!`",29.061,272,282,1117,C040.rs
+C041,ChipToggle,T2,signal;list;class,fail,,signal read/write,"error[E0432]: unresolved imports `create_signal`, `create_memo`, `move_fn`",35.759,308,333,1316,C041.rs
+C042,SortToggle,T2,signal;memo,fail,,ownership/clone/closure,"error[E0432]: unresolved imports `create_signal`, `create_memo`",29.303,262,266,869,C042.rs
+C047,StepForm,T3,signal;conditional;input;disabled,fail,,signal read/write,"error[E0432]: unresolved imports `create_signal`, `create_memo_signal`, `show_if_some`, `view`, `input`, `button`, `text`, `div`, `p`",39.176,362,381,1532,C047.rs
+C049,EditableList,T3,signal;list;conditional;input,fail,,effect/timer/lifecycle,"error: expected `!`, found `::`",60.292,467,586,2833,C049.rs
+C054,EffectDeps,T3,signal;effect,fail,,effect/timer/lifecycle,error: cannot find macro `use_effective_pathname` in this scope,22.946,264,219,740,C054.rs
+C059,StatsBar,T3,signal;memo;input,fail,,effect/timer/lifecycle,"error[E0432]: unresolved imports `create_signal`, `create_memo`, `create_effect`, `show_if_some`, `view`, `input`, `button`, `div`, `p`",43.796,363,409,1487,C059.rs
+C069,ResourceFetch,T4,async;resource;input;conditional,fail,,async/resource,error: this file contains an unclosed delimiter,40.509,381,378,1829,C069.rs
+C072,ThemeProvider,T4,context;props;signal,fail,,signal read/write,"error: expected identifier, found `:`",29.669,310,272,893,C072.rs
+C078,IntervalTimer,T4,signal;effect;timer,fail,,effect/timer/lifecycle,error: cannot find macro `use_effective_pathname` in this scope,43.165,330,395,1505,C078.rs
+C085,FilterSortCount,T4,signal;memo;list;input,fail,,effect/timer/lifecycle,"error: expected one of `.`, `;`, `?`, `}`, or an operator, found `,`",46.119,411,432,1608,C085.rs
+C089,SearchResults,T5,async;resource;memo;conditional;list,fail,,effect/timer/lifecycle,"error: expected one of `!` or `::`, found `;`",75.515,463,711,3022,C089.rs
+C093,Wizard,T5,signal;memo;conditional;input;disabled,fail,,signal read/write,"error[E0432]: unresolved imports `create_signal`, `create_memo`",61.578,545,569,2667,C093.rs
+C096,MiniTodo,T5,signal;memo;list;event;input;checkbox,fail,,signal read/write,"error: expected identifier, found `:`",104.039,724,990,4144,C096.rs
