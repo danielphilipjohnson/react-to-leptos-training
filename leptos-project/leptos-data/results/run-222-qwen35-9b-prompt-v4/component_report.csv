@@ -1,0 +1,21 @@
+pair_id,title,tier,tags,compile_status,behaviour_status,failure_category,first_error,latency_seconds,input_tokens,output_tokens,output_chars,output_file
+C012,DoubleCount,T1,signal;memo;derived,pass,,,,17.842,1009,169,544,C012.rs
+C013,Parent,T1,props;callback;event,fail,,signal read/write,error[E0308]: mismatched types,8.958,1021,195,624,C013.rs
+C016,ProfileForm,T1,signal;form;input,pass,,,,13.193,1091,312,1104,C016.rs
+C020,Card,T1,props,pass,,,,5.43,963,111,328,C020.rs
+C035,TitleGreeting,T2,props;conditional,fail,,view! syntax,"error[E0599]: the method `get` exists for type `bool`, but its trait bounds were not satisfied",6.403,951,140,422,C035.rs
+C037,NavBar,T2,signal;list;class,fail,,ownership/clone/closure,error: missing type for `const` item,9.557,1017,221,935,C037.rs
+C040,NoteSaver,T2,signal;input;conditional,fail,,signal read/write,error[E0308]: mismatched types,10.25,1054,238,840,C040.rs
+C041,ChipToggle,T2,signal;list;class,fail,,ownership/clone/closure,error: unexpected closing delimiter: `}`,13.105,1090,318,1346,C041.rs
+C042,SortToggle,T2,signal;memo,fail,,ownership/clone/closure,error[E0308]: mismatched types,9.962,1044,231,696,C042.rs
+C047,StepForm,T3,signal;conditional;input;disabled,pass,,,,15.165,1144,370,1436,C047.rs
+C049,EditableList,T3,signal;list;conditional;input,fail,,ownership/clone/closure,error[E0308]: mismatched types,20.203,1249,516,2738,C049.rs
+C054,EffectDeps,T3,signal;effect,pass,,,,8.062,1046,195,598,C054.rs
+C059,StatsBar,T3,signal;memo;input,fail,,signal read/write,error: unexpected closing delimiter: `}`,14.885,1145,381,1313,C059.rs
+C069,ResourceFetch,T4,async;resource;input;conditional,fail,,async/resource,error[E0433]: cannot find module or crate `tokio` in this scope,23.054,1163,617,2828,C069.rs
+C072,ThemeProvider,T4,context;props;signal,fail,,context,error[E0423]: cannot find value `ThemeContext` in this scope,14.043,1092,355,1218,C072.rs
+C078,IntervalTimer,T4,signal;effect;timer,fail,,effect/timer/lifecycle,error[E0425]: cannot find function `setInterval` in this scope,11.703,1112,289,951,C078.rs
+C085,FilterSortCount,T4,signal;memo;list;input,fail,,signal read/write,error[E0425]: cannot find function `read` in this scope,17.463,1193,452,1645,C085.rs
+C089,SearchResults,T5,async;resource;memo;conditional;list,fail,,effect/timer/lifecycle,error: struct literal body without path,18.931,1245,496,1861,C089.rs
+C093,Wizard,T5,signal;memo;conditional;input;disabled,fail,,signal read/write,error[E0599]: no method named `includes` found for struct `std::string::String` in the current scope,22.71,1327,590,2389,C093.rs
+C096,MiniTodo,T5,signal;memo;list;event;input;checkbox,fail,,signal read/write,"error: expected `{`, found `}`",33.099,1506,874,4120,C096.rs

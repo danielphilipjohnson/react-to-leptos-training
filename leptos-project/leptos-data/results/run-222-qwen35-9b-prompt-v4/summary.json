@@ -1,0 +1,109 @@
+{
+  "run_id": "run-222-qwen35-9b-prompt-v4",
+  "overall": "5/20",
+  "compile_pct": 25.0,
+  "per_tier": {
+    "T1": {
+      "pass": 3,
+      "total": 4,
+      "pct": 75.0
+    },
+    "T2": {
+      "pass": 0,
+      "total": 5,
+      "pct": 0.0
+    },
+    "T3": {
+      "pass": 2,
+      "total": 4,
+      "pct": 50.0
+    },
+    "T4": {
+      "pass": 0,
+      "total": 4,
+      "pct": 0.0
+    },
+    "T5": {
+      "pass": 0,
+      "total": 3,
+      "pct": 0.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C013",
+      "tier": "T1",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error[E0599]: the method `get` exists for type `bool`, but its trait bounds were not satisfied"
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "error": "error: missing type for `const` item"
+    },
+    {
+      "pair_id": "C040",
+      "tier": "T2",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error: unexpected closing delimiter: `}`"
+    },
+    {
+      "pair_id": "C042",
+      "tier": "T2",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C059",
+      "tier": "T3",
+      "error": "error: unexpected closing delimiter: `}`"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error[E0433]: cannot find module or crate `tokio` in this scope"
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error[E0423]: cannot find value `ThemeContext` in this scope"
+    },
+    {
+      "pair_id": "C078",
+      "tier": "T4",
+      "error": "error[E0425]: cannot find function `setInterval` in this scope"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error[E0425]: cannot find function `read` in this scope"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error: struct literal body without path"
+    },
+    {
+      "pair_id": "C093",
+      "tier": "T5",
+      "error": "error[E0599]: no method named `includes` found for struct `std::string::String` in the current scope"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error: expected `{`, found `}`"
+    }
+  ]
+}
