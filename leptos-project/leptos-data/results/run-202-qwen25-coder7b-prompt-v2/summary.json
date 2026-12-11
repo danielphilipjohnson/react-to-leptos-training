@@ -1,0 +1,119 @@
+{
+  "run_id": "run-202-qwen25-coder7b-prompt-v2",
+  "overall": "3/20",
+  "compile_pct": 15.0,
+  "per_tier": {
+    "T1": {
+      "pass": 2,
+      "total": 4,
+      "pct": 50.0
+    },
+    "T2": {
+      "pass": 0,
+      "total": 5,
+      "pct": 0.0
+    },
+    "T3": {
+      "pass": 1,
+      "total": 4,
+      "pct": 25.0
+    },
+    "T4": {
+      "pass": 0,
+      "total": 4,
+      "pct": 0.0
+    },
+    "T5": {
+      "pass": 0,
+      "total": 3,
+      "pct": 0.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C013",
+      "tier": "T1",
+      "error": "error[E0277]: expected an `FnMut(MouseEvent)` closure, found `leptos::prelude::Callback<()>`"
+    },
+    {
+      "pair_id": "C016",
+      "tier": "T1",
+      "error": "error[E0615]: attempted to take value of method `target` on type `Event`"
+    },
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error: expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `class`"
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "error": "error[E0425]: cannot find value `links` in this scope"
+    },
+    {
+      "pair_id": "C040",
+      "tier": "T2",
+      "error": "error[E0599]: no method named `value` found for struct `HtmlElement<Textarea, (Class<&str>, Attr<_, _>), ()>` in the current scope"
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error: expected item, found keyword `let`"
+    },
+    {
+      "pair_id": "C042",
+      "tier": "T2",
+      "error": "error[E0600]: cannot apply unary operator `!` to type `&mut bool`"
+    },
+    {
+      "pair_id": "C047",
+      "tier": "T3",
+      "error": "error[E0425]: cannot find type `HtmlInputElement` in this scope"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error[E0599]: the method `get` exists for struct `leptos::prelude::ReadSignal<Vec<Item>>`, but its trait bounds were not satisfied"
+    },
+    {
+      "pair_id": "C059",
+      "tier": "T3",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error: this file contains an unclosed delimiter"
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error[E0425]: cannot find value `ThemeContext` in module `::leptos::tachys::html::element`"
+    },
+    {
+      "pair_id": "C078",
+      "tier": "T4",
+      "error": "error[E0425]: cannot find function `setInterval` in this scope"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error: expected item, found keyword `let`"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error: struct literal body without path"
+    },
+    {
+      "pair_id": "C093",
+      "tier": "T5",
+      "error": "error[E0599]: no method named `target_value` found for struct `Event` in the current scope"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error[E0425]: cannot find type `AtomicU32` in this scope"
+    }
+  ]
+}

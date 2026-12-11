@@ -1,0 +1,21 @@
+pair_id,title,tier,tags,compile_status,behaviour_status,failure_category,first_error,latency_seconds,input_tokens,output_tokens,output_chars,output_file
+C012,DoubleCount,T1,signal;memo;derived,pass,,,,5.69,455,146,442,C012.rs
+C013,Parent,T1,props;callback;event,fail,,ownership/clone/closure,"error[E0277]: expected an `FnMut(MouseEvent)` closure, found `leptos::prelude::Callback<()>`",5.191,465,162,503,C013.rs
+C016,ProfileForm,T1,signal;form;input,fail,,ownership/clone/closure,error[E0615]: attempted to take value of method `target` on type `Event`,8.076,531,257,867,C016.rs
+C020,Card,T1,props,pass,,,,3.314,417,101,304,C020.rs
+C035,TitleGreeting,T2,props;conditional,fail,,view! syntax,"error: expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `class`",3.14,406,94,282,C035.rs
+C037,NavBar,T2,signal;list;class,fail,,signal read/write,error[E0425]: cannot find value `links` in this scope,5.07,461,157,535,C037.rs
+C040,NoteSaver,T2,signal;input;conditional,fail,,signal read/write,"error[E0599]: no method named `value` found for struct `HtmlElement<Textarea, (Class<&str>, Attr<_, _>), ()>` in the current scope",7.301,497,240,827,C040.rs
+C041,ChipToggle,T2,signal;list;class,fail,,signal read/write,"error: expected item, found keyword `let`",8.309,528,267,937,C041.rs
+C042,SortToggle,T2,signal;memo,fail,,signal read/write,error[E0600]: cannot apply unary operator `!` to type `&mut bool`,6.482,490,209,619,C042.rs
+C047,StepForm,T3,signal;conditional;input;disabled,fail,,signal read/write,error[E0425]: cannot find type `HtmlInputElement` in this scope,9.747,574,318,1194,C047.rs
+C049,EditableList,T3,signal;list;conditional;input,fail,,ownership/clone/closure,"error[E0599]: the method `get` exists for struct `leptos::prelude::ReadSignal<Vec<Item>>`, but its trait bounds were not satisfied",12.846,666,413,1657,C049.rs
+C054,EffectDeps,T3,signal;effect,pass,,,,6.116,490,194,586,C054.rs
+C059,StatsBar,T3,signal;memo;input,fail,,signal read/write,error[E0308]: mismatched types,9.309,582,300,902,C059.rs
+C069,ResourceFetch,T4,async;resource;input;conditional,fail,,async/resource,error: this file contains an unclosed delimiter,29.735,588,1024,3862,C069.rs
+C072,ThemeProvider,T4,context;props;signal,fail,,context,error[E0425]: cannot find value `ThemeContext` in module `::leptos::tachys::html::element`,8.424,530,265,1043,C072.rs
+C078,IntervalTimer,T4,signal;effect;timer,fail,,effect/timer/lifecycle,error[E0425]: cannot find function `setInterval` in this scope,8.273,552,258,834,C078.rs
+C085,FilterSortCount,T4,signal;memo;list;input,fail,,ownership/clone/closure,"error: expected item, found keyword `let`",12.499,626,403,1347,C085.rs
+C089,SearchResults,T5,async;resource;memo;conditional;list,fail,,effect/timer/lifecycle,error: struct literal body without path,14.319,662,465,1749,C089.rs
+C093,Wizard,T5,signal;memo;conditional;input;disabled,fail,,signal read/write,error[E0599]: no method named `target_value` found for struct `Event` in the current scope,15.054,737,479,1807,C093.rs
+C096,MiniTodo,T5,signal;memo;list;event;input;checkbox,fail,,signal read/write,error[E0425]: cannot find type `AtomicU32` in this scope,22.079,904,714,2681,C096.rs
