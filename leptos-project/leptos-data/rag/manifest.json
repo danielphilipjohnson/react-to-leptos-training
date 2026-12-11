@@ -1,0 +1,26 @@
+{
+  "index": "index-v0.json",
+  "index_version": "v0",
+  "leptos_target": "0.9.0-rc2",
+  "golden_set_version": "v1",
+  "doc_count": 398,
+  "book_chunks": 157,
+  "guard_chunks": 1,
+  "train_pairs": 80,
+  "pair_chunks": 240,
+  "book_files": [
+    "async_resources.md",
+    "reactivity_effects.md",
+    "reactivity_functions.md",
+    "reactivity_working_with_signals.md",
+    "view_01_basic_component.md",
+    "view_02_dynamic_attributes.md",
+    "view_03_components.md",
+    "view_04_iteration.md",
+    "view_04b_iteration_complex.md",
+    "view_05_forms.md",
+    "view_06_control_flow.md",
+    "view_08_parent_child.md",
+    "view_09_component_children.md"
+  ]
+}

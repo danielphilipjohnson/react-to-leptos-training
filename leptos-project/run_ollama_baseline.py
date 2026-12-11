@@ -26,10 +26,12 @@ import time
 
 import requests
 
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "leptos-data")
 ENDPOINT = "http://localhost:11434/api/chat"
 TAGS_ENDPOINT = "http://localhost:11434/api/tags"
+sys.path.insert(0, os.path.join(ROOT, "rag"))
 
 
 def load_pairs(split: str):
@@ -55,6 +57,12 @@ def main() -> int:
     parser.add_argument("--prompt", default="translate-v1.txt", help="Prompt filename under leptos-data/prompts/")
     parser.add_argument("--think", action="store_true",
                         help="Enable thinking mode (default off, for comparability with non-thinking models)")
+    parser.add_argument("--think-level", choices=["low", "medium", "high"], default=None,
+                        help="Reasoning level for models such as gpt-oss that ignore boolean think")
+    parser.add_argument("--rag-k", type=int, default=0,
+                        help="Retrieve top-k RAG chunks per component (0 disables RAG)")
+    parser.add_argument("--rag-index", default=os.path.join(DATA, "rag", "index-v0.json"),
+                        help="Path to RAG index JSON")
     args = parser.parse_args()
 
     prompt_path = os.path.join(DATA, "prompts", args.prompt)
@@ -72,6 +80,12 @@ def main() -> int:
     print(f"model: {args.model}")
     print(f"pairs: {len(pairs)} ({', '.join(m['id'] for m in pairs)})")
     print(f"prompt: {prompt_path} sha256={prompt_hash}")
+    print(f"rag_k: {args.rag_k}")
+    rag_index = None
+    if args.rag_k > 0:
+        from retrieve import load_index
+        rag_index = load_index(args.rag_index)
+        print(f"rag_index: {rag_index['_path']} sha256={rag_index['_sha256']}")
 
     if args.dry_run:
         print("dry run only; no Ollama calls made")
@@ -107,7 +121,14 @@ def main() -> int:
         "seed": args.seed,
         "num_ctx": args.num_ctx,
         "num_predict": args.num_predict,
-        "think": args.think,
+        "think": args.think_level or args.think,
+        "rag": {
+            "enabled": args.rag_k > 0,
+            "k": args.rag_k,
+            "index_path": rag_index["_path"] if rag_index else None,
+            "index_sha256": rag_index["_sha256"] if rag_index else None,
+            "index_version": rag_index.get("index_version") if rag_index else None,
+        },
         "split": "train-smoke" if args.smoke else "heldout",
         "pair_ids": [m["id"] for m in pairs],
         "grader": "leptos-grade cargo check, leptos 0.9.0-rc2",
@@ -132,17 +153,37 @@ def main() -> int:
             continue
 
         react = open(os.path.join(DATA, "pairs", cid, "App.tsx")).read()
+        system_prompt = prompt
+        retrieved = []
+        if rag_index is not None:
+            from retrieve import retrieve_context
+            context, chunks = retrieve_context(
+                rag_index, react, k=args.rag_k, exclude_pair_id=cid
+            )
+            system_prompt = f"{prompt}\n\n{context}"
+            retrieved = [
+                {"id": c["id"], "score": c["score"], "source": c["source"],
+                 "kind": c.get("kind"), "pair_id": c.get("pair_id")}
+                for c in chunks
+            ]
         started = time.time()
         resp = requests.post(
             ENDPOINT,
             json={
                 "model": args.model,
                 "messages": [
-                    {"role": "system", "content": prompt},
+                    {"role": "system", "content": system_prompt},
                     {"role": "user", "content": react},
                 ],
                 "stream": False,
-                "think": args.think,
+                "think": args.think_level or args.think,
+        "rag": {
+            "enabled": args.rag_k > 0,
+            "k": args.rag_k,
+            "index_path": rag_index["_path"] if rag_index else None,
+            "index_sha256": rag_index["_sha256"] if rag_index else None,
+            "index_version": rag_index.get("index_version") if rag_index else None,
+        },
                 "options": {
                     "temperature": args.temperature,
                     "seed": args.seed,
@@ -169,6 +210,7 @@ def main() -> int:
             "load_duration_ns": payload.get("load_duration"),
             "prompt_eval_duration_ns": payload.get("prompt_eval_duration"),
             "eval_duration_ns": payload.get("eval_duration"),
+            "rag_retrieved": retrieved,
         }
         with open(metadata_path, "w") as f:
             json.dump(generation_metadata, f, indent=2)
