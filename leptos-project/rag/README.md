@@ -16,6 +16,9 @@ train-pair chunk in the index is a `cargo check`-verified 0.9.0-rc2 golden.
 - `leptos-data/pairs/C*/` — the 80 train pairs only (held-out 20 are never
   indexed; verified: 0 held-out pairs in the index). Each pair contributes
   3 chunks: `golden` (lib.rs), `react` (App.tsx), `meta` (pair.json notes/tags).
+- 1 `syntax-guard` chunk: banned Leptos <= 0.7 APIs observed in the run
+  outputs (run-201: 34x `create_signal`, 19x `view! { cx`, 11x `Scope`) mapped
+  to their 0.9.0-rc2 replacements. `--augment` always prepends it.
 
 ## Build
 

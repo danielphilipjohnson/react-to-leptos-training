@@ -3,8 +3,9 @@
   "index_version": "v0",
   "leptos_target": "0.9.0-rc2",
   "golden_set_version": "v1",
-  "doc_count": 397,
+  "doc_count": 398,
   "book_chunks": 157,
+  "guard_chunks": 1,
   "train_pairs": 80,
   "pair_chunks": 240,
   "book_files": [

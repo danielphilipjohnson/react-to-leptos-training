@@ -69,6 +69,29 @@ def split_long(text, max_len, overlap):
     return [p for p in pieces if p]
 
 
+SYNTAX_GUARD_TEXT = """Leptos 0.9.0-rc2 syntax guard (CSR). Outputs using Leptos <= 0.7 APIs fail cargo check.
+
+Banned (observed in run-201/run-203 outputs, 18-19 of 25 files) and their replacements:
+- create_signal(v) -> let (s, set_s) = signal(v);  never create_signal::<T>
+- RwSignal::new(v) / RwSignal(v) -> signal(v)
+- create_memo(...) -> Memo::new(move |_| ...)
+- create_effect(...) -> Effect::new(move |_| { ... })
+- create_resource(...) -> Resource::new(...)
+- Scope, cx, view! { cx, ... } -> view! { ... } with no scope argument; there is no cx in 0.9
+- provide_context(cx, v) / use_context::<T>(cx) -> provide_context(v) / use_context::<T>()
+- on:click=move |_, cx| ... -> on:click=move |_| ...
+- ev.target.value / target_value / ev.value() -> event_target_value(&ev); checkbox -> event_target_checked(&ev)
+- use_signal / readable_signal / Element -> never; use signal()/Memo/Effect from leptos::prelude::*
+
+Always start with: use leptos::prelude::*;  #[component]  pub fn Name(...) -> impl IntoView."""
+
+
+def guard_doc():
+    return [{"source": "syntax-guard", "kind": "guard", "pair_id": None,
+             "title": "Leptos 0.9.0-rc2 banned-API guard", "tier": None,
+             "tags": ["guard", "syntax"], "text": SYNTAX_GUARD_TEXT}]
+
+
 def pair_docs(pair_dir):
     meta = json.loads((pair_dir / "pair.json").read_text())
     if meta.get("split") != "train":
@@ -123,6 +146,7 @@ def main():
     args = ap.parse_args()
 
     docs = []
+    docs.extend(guard_doc())
     for md in sorted(BOOK_DIR.glob("*.md")):
         docs.extend(chunk_book_markdown(md.read_text(), md.name))
     pair_dirs = sorted(p for p in PAIRS_DIR.iterdir() if p.is_dir())
@@ -147,7 +171,7 @@ def main():
     }
     for d, v in zip(docs, vectors):
         index["docs"].append({
-            "id": f"{d['source']}:{d.get('pair_id', d.get('source_file'))}:{d.get('kind', d.get('heading', ''))}:{len(index['docs'])}",
+            "id": f"{d['source']}:{d.get('pair_id') or d.get('source_file') or d.get('heading', '')}:{d.get('kind') or d.get('heading', '')}:{len(index['docs'])}", 
             "source": d["source"],
             "kind": d.get("kind", "book-chunk"),
             "pair_id": d.get("pair_id"),
@@ -169,6 +193,7 @@ def main():
         "golden_set_version": golden_version,
         "doc_count": len(docs),
         "book_chunks": sum(1 for d in docs if d["source"] == "book"),
+        "guard_chunks": sum(1 for d in docs if d["source"] == "syntax-guard"),
         "train_pairs": n_pairs,
         "pair_chunks": sum(1 for d in docs if d["source"] == "train-pair"),
         "book_files": sorted(p.name for p in BOOK_DIR.glob("*.md")),

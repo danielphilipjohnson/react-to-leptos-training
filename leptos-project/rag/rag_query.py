@@ -71,7 +71,10 @@ def main():
         return
 
     if args.augment:
-        print("## Retrieved examples (Leptos 0.9.0-rc2, gate-verified goldens + book)")
+        for d in index["docs"]:
+            if d.get("kind") == "guard":
+                print(f"## Syntax guard (always applies)\n\n{d['text']}")
+        print("\n## Retrieved examples (Leptos 0.9.0-rc2, gate-verified goldens + book)")
         for s, d in top:
             label = d.get("pair_id") or d.get("source_file") or ""
             print(f"\n### [{d['source']}/{d.get('kind')}] {label} {d.get('title') or ''} (score {s:.3f})")
