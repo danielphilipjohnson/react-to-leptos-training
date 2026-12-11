@@ -1,0 +1,21 @@
+pair_id,title,tier,tags,compile_status,behaviour_status,failure_category,first_error,latency_seconds,input_tokens,output_tokens,output_chars,output_file
+C012,DoubleCount,T1,signal;memo;derived,fail,,signal read/write,error[E0308]: mismatched types,7.54,478,161,428,C012.rs
+C013,Parent,T1,props;callback;event,fail,,signal read/write,"error[E0599]: no method named `call` found for struct `leptos::prelude::Callback<In, Out>` in the current scope",8.986,490,199,552,C013.rs
+C016,ProfileForm,T1,signal;form;input,fail,,signal read/write,error[E0599]: no method named `value` found for struct `Event` in the current scope,12.936,560,304,925,C016.rs
+C020,Card,T1,props,pass,,,,5.476,432,111,304,C020.rs
+C035,TitleGreeting,T2,props;conditional,fail,,view! syntax,"error[E0599]: no method named `child` found for struct `leptos::html::HtmlElement<E, At, Ch>` in the current scope",6.722,420,152,470,C035.rs
+C037,NavBar,T2,signal;list;class,fail,,signal read/write,error: missing type for `const` item,9.276,486,216,710,C037.rs
+C040,NoteSaver,T2,signal;input;conditional,fail,,signal read/write,"error[E0599]: no method named `value` found for struct `HtmlElement<Textarea, (Class<&str>, _), ()>` in the current scope",10.931,523,257,815,C040.rs
+C041,ChipToggle,T2,signal;list;class,fail,,ownership/clone/closure,error[E0277]: can't compare `&std::string::String` with `std::string::String`,14.252,559,347,1389,C041.rs
+C042,SortToggle,T2,signal;memo,fail,,signal read/write,error[E0308]: mismatched types,10.391,513,234,630,C042.rs
+C047,StepForm,T3,signal;conditional;input;disabled,fail,,signal read/write,error[E0614]: type `{integer}` cannot be dereferenced,14.681,613,345,1129,C047.rs
+C049,EditableList,T3,signal;list;conditional;input,fail,,signal read/write,"error: expected type, found `{`",22.981,718,588,2097,C049.rs
+C054,EffectDeps,T3,signal;effect,fail,,effect/timer/lifecycle,"error[E0599]: the method `get` exists for tuple `(ReadSignal<{integer}>, WriteSignal<{integer}>)`, but its trait bounds were not satisfied",10.64,515,256,791,C054.rs
+C059,StatsBar,T3,signal;memo;input,fail,,signal read/write,"error: expected one of `.`, `;`, `?`, `}`, or an operator, found `=>`",15.768,614,373,1066,C059.rs
+C069,ResourceFetch,T4,async;resource;input;conditional,fail,,async/resource,error: Self-closing elements like <input> cannot have children.,21.772,632,576,2079,C069.rs
+C072,ThemeProvider,T4,context;props;signal,fail,,context,"error: expected `{`, found `(`",15.023,561,379,1136,C072.rs
+C078,IntervalTimer,T4,signal;effect;timer,fail,,effect/timer/lifecycle,error[E0308]: mismatched types,11.329,581,274,788,C078.rs
+C085,FilterSortCount,T4,signal;memo;list;input,fail,,signal read/write,error: missing `in` in `for` loop,19.144,662,476,1486,C085.rs
+C089,SearchResults,T5,async;resource;memo;conditional;list,fail,,effect/timer/lifecycle,error: struct literal body without path,19.537,714,500,1637,C089.rs
+C093,Wizard,T5,signal;memo;conditional;input;disabled,fail,,signal read/write,error[E0609]: no field `value` on type `Event`,23.199,796,578,2020,C093.rs
+C096,MiniTodo,T5,signal;memo;list;event;input;checkbox,fail,,signal read/write,error[E0425]: cannot find function `readable_signal` in this scope,34.606,975,893,3179,C096.rs

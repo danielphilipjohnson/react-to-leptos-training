@@ -1,0 +1,129 @@
+{
+  "run_id": "run-204-qwen35-9b-prompt-v2",
+  "overall": "1/20",
+  "compile_pct": 5.0,
+  "per_tier": {
+    "T1": {
+      "pass": 1,
+      "total": 4,
+      "pct": 25.0
+    },
+    "T2": {
+      "pass": 0,
+      "total": 5,
+      "pct": 0.0
+    },
+    "T3": {
+      "pass": 0,
+      "total": 4,
+      "pct": 0.0
+    },
+    "T4": {
+      "pass": 0,
+      "total": 4,
+      "pct": 0.0
+    },
+    "T5": {
+      "pass": 0,
+      "total": 3,
+      "pct": 0.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C012",
+      "tier": "T1",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C013",
+      "tier": "T1",
+      "error": "error[E0599]: no method named `call` found for struct `leptos::prelude::Callback<In, Out>` in the current scope"
+    },
+    {
+      "pair_id": "C016",
+      "tier": "T1",
+      "error": "error[E0599]: no method named `value` found for struct `Event` in the current scope"
+    },
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error[E0599]: no method named `child` found for struct `leptos::html::HtmlElement<E, At, Ch>` in the current scope"
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "error": "error: missing type for `const` item"
+    },
+    {
+      "pair_id": "C040",
+      "tier": "T2",
+      "error": "error[E0599]: no method named `value` found for struct `HtmlElement<Textarea, (Class<&str>, _), ()>` in the current scope"
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error[E0277]: can't compare `&std::string::String` with `std::string::String`"
+    },
+    {
+      "pair_id": "C042",
+      "tier": "T2",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C047",
+      "tier": "T3",
+      "error": "error[E0614]: type `{integer}` cannot be dereferenced"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error: expected type, found `{`"
+    },
+    {
+      "pair_id": "C054",
+      "tier": "T3",
+      "error": "error[E0599]: the method `get` exists for tuple `(ReadSignal<{integer}>, WriteSignal<{integer}>)`, but its trait bounds were not satisfied"
+    },
+    {
+      "pair_id": "C059",
+      "tier": "T3",
+      "error": "error: expected one of `.`, `;`, `?`, `}`, or an operator, found `=>`"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error: Self-closing elements like <input> cannot have children."
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error: expected `{`, found `(`"
+    },
+    {
+      "pair_id": "C078",
+      "tier": "T4",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error: missing `in` in `for` loop"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error: struct literal body without path"
+    },
+    {
+      "pair_id": "C093",
+      "tier": "T5",
+      "error": "error[E0609]: no field `value` on type `Event`"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error[E0425]: cannot find function `readable_signal` in this scope"
+    }
+  ]
+}
