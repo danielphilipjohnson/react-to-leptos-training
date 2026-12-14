@@ -20,6 +20,8 @@ leptos-project/
 │   └── results/             # model outputs + per-run summary.json
 ├── run_baseline.py          # local baseline generation (Ollama)
 ├── grade_run.py             # cargo-check grading -> scoreboard + summary
+├── rag/                     # RAG v0: build_rag_index.py + rag_query.py over book chunks + 80 train pairs
+│   └── leptos-data/rag/     # index-v0.json, manifest.json, book/ (vendored Leptos book chapters)
 └── colab/
     ├── baseline_colab.py    # Colab baseline runner (HF/unsloth, greedy)
     └── train_qlora_colab.py # Colab QLoRA training + tuned eval (run-003)
