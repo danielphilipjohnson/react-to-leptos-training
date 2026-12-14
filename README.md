@@ -20,6 +20,7 @@ leptos-project/
 │   └── results/             # model outputs + per-run summary.json
 ├── run_baseline.py          # local baseline generation (Ollama)
 ├── grade_run.py             # cargo-check grading -> scoreboard + summary
+├── verify_goldens.py        # cargo-check all 100 golden lib.rs files
 ├── rag/                     # RAG v0: build_rag_index.py + rag_query.py over book chunks + 80 train pairs
 │   └── leptos-data/rag/     # index-v0.json, manifest.json, book/ (vendored Leptos book chapters)
 └── colab/
@@ -34,9 +35,9 @@ leptos-project/
 ## Quickstart
 
 ```bash
-# 1. Verify the goldens pass the gate (100/100)
-cd leptos-project/leptos-grade
-for d in ../leptos-data/pairs/*/; do cp "$d/lib.rs" src/graded.rs; cargo check --quiet || echo "FAIL $d"; done
+# 1. Verify the goldens pass the gate (expected 100/100)
+python3 leptos-project/verify_goldens.py
+cat leptos-project/leptos-data/results/golden-v1-verify/summary.json
 
 # 2. Baseline run-001: gpt-oss:20b via local Ollama
 python3 leptos-project/run_baseline.py run-001-baseline-gptoss20b
