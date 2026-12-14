@@ -1,0 +1,89 @@
+{
+  "run_id": "run-504-gptoss20b-prompt-v5-think-low",
+  "overall": "9/20",
+  "compile_pct": 45.0,
+  "per_tier": {
+    "T1": {
+      "pass": 4,
+      "total": 4,
+      "pct": 100.0
+    },
+    "T2": {
+      "pass": 1,
+      "total": 5,
+      "pct": 20.0
+    },
+    "T3": {
+      "pass": 3,
+      "total": 4,
+      "pct": 75.0
+    },
+    "T4": {
+      "pass": 0,
+      "total": 4,
+      "pct": 0.0
+    },
+    "T5": {
+      "pass": 1,
+      "total": 3,
+      "pct": 33.3
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error: expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `class`"
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "error": "error[E0382]: use of moved value: `l_clone`"
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error: expected identifier, found keyword `move`"
+    },
+    {
+      "pair_id": "C042",
+      "tier": "T2",
+      "error": "error[E0599]: the method `join` exists for struct `Vec<{integer}>`, but its trait bounds were not satisfied"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error: this file contains an unclosed delimiter"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error[E0599]: no method named `is_none` found for struct `leptos::prelude::Resource<Vec<std::string::String>>` in the current scope"
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error[E0277]: the trait bound `ThemeContext: Clone` is not satisfied"
+    },
+    {
+      "pair_id": "C078",
+      "tier": "T4",
+      "error": "error[E0599]: no method named `clear` found for enum `Result<T, E>` in the current scope"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error[E0382]: use of moved value: `items`"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error[E0425]: cannot find function `spawn_local` in this scope"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error: this file contains an unclosed delimiter"
+    }
+  ]
+}
