@@ -120,6 +120,26 @@ python3 leptos-project/rag/audit_rag.py --run run-503-gptoss20b-prompt-v5-rag-v1
   --baselines run-225-gptoss20b-prompt-v4-think-low,run-501-gptoss20b-prompt-v4-rag-v0-think-low,run-502-gptoss20b-prompt-v4-rag-v1-think-low
 ```
 
+## RAG v2 — ownership exemplars (issue #34)
+
+`build_rag_index_v2.py` = v1 + 3 `exemplar` docs, each cargo-check verified
+against leptos 0.9.0-rc2, targeting run-503's E0382/E0525 failures:
+`ex-for-row-multi-closure` (For row value in class + on:click + label),
+`ex-memo-vec-len` (Vec moved into Memo, len hoisted), `ex-update-no-shadow`
+(update() param must not shadow). `retrieve_v1.py` attaches feature-matching
+exemplars alongside the guards and boosts them in reranking. Rerun:
+
+```bash
+python3 leptos-project/run_ollama_baseline.py --model gpt-oss:20b \
+  --run-id run-701-gptoss20b-prompt-v5-rag-v2-think-low \
+  --prompt translate-v5-hard-rules.txt --think-level low \
+  --num-ctx 8192 --rag-k 4 --rag-index leptos-project/leptos-data/rag/index-v2.json \
+  --user-reminder "Constraints: only \`use leptos::prelude::*;\` (+ \`std::time::Duration\` for timers). Clone any value used in more than one move closure. if/else branches must return the same type. Do not shadow outer variables. Output raw Rust only."
+python3 leptos-project/grade_run.py run-701-gptoss20b-prompt-v5-rag-v2-think-low
+python3 leptos-project/rag/audit_rag.py --run run-701-gptoss20b-prompt-v5-rag-v2-think-low \
+  --baselines run-503-gptoss20b-prompt-v5-rag-v1-think-low,run-504-gptoss20b-prompt-v5-think-low
+```
+
 ## Ablations (issue #35)
 
 run-503 changed two variables at once (prompt v5 + RAG v1). To attribute the

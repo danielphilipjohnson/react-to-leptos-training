@@ -8,6 +8,7 @@
   "external_crate_chunks": 2,
   "guard_chunks": 6,
   "error_guard_chunks": 5,
+  "exemplar_chunks": 0,
   "train_pairs": 80,
   "pair_chunks": 240,
   "heldout_pairs_indexed": 0,

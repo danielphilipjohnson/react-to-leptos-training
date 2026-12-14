@@ -1,0 +1,79 @@
+{
+  "run_id": "run-701-gptoss20b-prompt-v5-rag-v2-think-low",
+  "overall": "11/20",
+  "compile_pct": 55.0,
+  "per_tier": {
+    "T1": {
+      "pass": 2,
+      "total": 4,
+      "pct": 50.0
+    },
+    "T2": {
+      "pass": 4,
+      "total": 5,
+      "pct": 80.0
+    },
+    "T3": {
+      "pass": 3,
+      "total": 4,
+      "pct": 75.0
+    },
+    "T4": {
+      "pass": 1,
+      "total": 4,
+      "pct": 25.0
+    },
+    "T5": {
+      "pass": 1,
+      "total": 3,
+      "pct": 33.3
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C013",
+      "tier": "T1",
+      "error": "error[E0593]: closure is expected to take 1 argument, but it takes 0 arguments"
+    },
+    {
+      "pair_id": "C016",
+      "tier": "T1",
+      "error": "error[E0308]: `if` and `else` have incompatible types"
+    },
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error[E0308]: `if` and `else` have incompatible types"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error[E0525]: expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error[E0308]: `match` arms have incompatible types"
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error[E0282]: type annotations needed"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error[E0382]: borrow of moved value: `items`"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error[E0425]: cannot find function `spawn_local` in this scope"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error[E0599]: no method named `key` found for struct `leptos::html::HtmlElement<E, At, Ch>` in the current scope"
+    }
+  ]
+}

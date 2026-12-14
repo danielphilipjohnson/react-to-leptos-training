@@ -238,11 +238,7 @@ def pair_docs_v1(pair_dir):
     return docs
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(OUT))
-    args = ap.parse_args()
-
+def collect_docs():
     docs = []
     for g in guard_doc():
         g["tags"] = ["guard", "syntax"]
@@ -264,15 +260,17 @@ def main():
         if pd_docs:
             n_pairs += 1
         docs.extend(pd_docs)
+    return docs, heldout, n_pairs
 
-    leaked = sorted({d["pair_id"] for d in docs if d.get("pair_id") in heldout})
+
+def write_index(docs, version, out, heldout, n_pairs, manifest_extra=None):
+    leaked = sorted({d["pair_id"] for d in docs if d.get("pair_id") and d["pair_id"] in heldout})
     if leaked:
         raise SystemExit(f"HELD-OUT LEAKAGE in index: {leaked}")
-
     vectors = build_vectors(docs)
     golden_version = (DATA / "golden_version.txt").read_text().strip()
     index = {
-        "index_version": "v1",
+        "index_version": version,
         "embedder": "hashed-tfidf-unigram",
         "dim": 1 << 16,
         "golden_set_version": golden_version,
@@ -296,13 +294,12 @@ def main():
             "text": d["text"],
             "vector": v,
         })
-
-    out = Path(args.out)
+    out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(index))
     manifest = {
         "index": out.name,
-        "index_version": "v1",
+        "index_version": version,
         "leptos_target": "0.9.0-rc2",
         "golden_set_version": golden_version,
         "doc_count": len(docs),
@@ -310,14 +307,26 @@ def main():
         "external_crate_chunks": sum(1 for d in docs if "external-crate" in d.get("tags", [])),
         "guard_chunks": sum(1 for d in docs if d.get("kind") == "guard"),
         "error_guard_chunks": sum(1 for d in docs if d["source"] == "error-guard"),
+        "exemplar_chunks": sum(1 for d in docs if d["source"] == "exemplar"),
         "train_pairs": n_pairs,
         "pair_chunks": sum(1 for d in docs if d["source"] == "train-pair"),
         "heldout_pairs_indexed": 0,
         "book_files": sorted(p.name for p in BOOK_DIR.glob("*.md")),
     }
-    (out.parent / "manifest-v1.json").write_text(json.dumps(manifest, indent=2))
+    if manifest_extra:
+        manifest.update(manifest_extra)
+    (out.parent / f"manifest-{version}.json").write_text(json.dumps(manifest, indent=2))
     print(f"wrote {out} ({out.stat().st_size} bytes)")
     print(json.dumps(manifest, indent=2))
+    return index
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(OUT))
+    args = ap.parse_args()
+    docs, heldout, n_pairs = collect_docs()
+    write_index(docs, "v1", args.out, heldout, n_pairs)
 
 
 if __name__ == "__main__":

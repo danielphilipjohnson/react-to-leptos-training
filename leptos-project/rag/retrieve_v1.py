@@ -33,6 +33,7 @@ FEATURE_PATTERNS = [
 FEATURE_BOOST = 0.15
 DISCRIMINATIVE_BOOST = 0.30
 DISCRIMINATIVE_FEATURES = {"async/resource", "context", "timer", "checkbox"}
+EXEMPLAR_BOOST = 0.35
 EXTERNAL_CRATE_PENALTY = 0.5
 
 
@@ -73,6 +74,8 @@ def rerank(index, query_text, k=4, exclude_pair_id=None):
             DISCRIMINATIVE_BOOST if f in DISCRIMINATIVE_FEATURES else FEATURE_BOOST
             for f in matched
         )
+        if doc.get("source") == "exemplar" and matched:
+            score += EXEMPLAR_BOOST
         if "external-crate" in (doc.get("tags") or []):
             score -= EXTERNAL_CRATE_PENALTY
         scored.append((score, base, doc))
@@ -109,11 +112,26 @@ def select_guards(index, features):
     return syntax + error_guards
 
 
+def select_exemplars(index, features):
+    out = []
+    for doc in index["docs"]:
+        if doc.get("source") != "exemplar":
+            continue
+        if not features or (set(doc.get("tags") or []) & features):
+            out.append(doc)
+    return out
+
+
 def format_context_v1(index, chunks, features):
     parts = []
     for doc in select_guards(index, features):
         label = doc.get("guard_id") or "syntax-guard"
         parts.append(f"## Guard [{label}] (always applies)\n\n{doc['text']}")
+    exemplars = select_exemplars(index, features)
+    if exemplars:
+        parts.append("\n## Verified exemplars (cargo-check passed vs leptos 0.9.0-rc2)")
+        for doc in exemplars:
+            parts.append(f"\n### [{doc.get('guard_id')}] {doc.get('title') or ''}\n{doc['text']}")
     parts.append("\n## Retrieved examples (Leptos 0.9.0-rc2, gate-verified goldens + book)")
     parts.append(f"\n(detected features: {', '.join(sorted(features)) or 'none'})")
     for chunk in chunks:
