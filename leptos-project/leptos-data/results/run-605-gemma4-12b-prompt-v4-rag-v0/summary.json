@@ -1,0 +1,89 @@
+{
+  "run_id": "run-605-gemma4-12b-prompt-v4-rag-v0",
+  "overall": "9/20",
+  "compile_pct": 45.0,
+  "per_tier": {
+    "T1": {
+      "pass": 4,
+      "total": 4,
+      "pct": 100.0
+    },
+    "T2": {
+      "pass": 1,
+      "total": 5,
+      "pct": 20.0
+    },
+    "T3": {
+      "pass": 3,
+      "total": 4,
+      "pct": 75.0
+    },
+    "T4": {
+      "pass": 1,
+      "total": 4,
+      "pct": 25.0
+    },
+    "T5": {
+      "pass": 0,
+      "total": 3,
+      "pct": 0.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error[E0525]: expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`"
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "error": "error[E0382]: use of moved value: `l_str`"
+    },
+    {
+      "pair_id": "C040",
+      "tier": "T2",
+      "error": "error: expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `when`"
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error: comparison operators cannot be chained"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error: expected `;`, found `}`"
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error[E0061]: this method takes 1 argument but 0 arguments were supplied"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error[E0433]: cannot find module or crate `js_sys` in this scope"
+    },
+    {
+      "pair_id": "C093",
+      "tier": "T5",
+      "error": "error[E0061]: this method takes 1 argument but 0 arguments were supplied"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error[E0277]: the trait bound `Todo: Copy` is not satisfied"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "run_id": "run-602-gemma4-12b-prompt-v2",
+  "overall": "5/20",
+  "compile_pct": 25.0,
+  "per_tier": {
+    "T1": {
+      "pass": 2,
+      "total": 4,
+      "pct": 50.0
+    },
+    "T2": {
+      "pass": 1,
+      "total": 5,
+      "pct": 20.0
+    },
+    "T3": {
+      "pass": 1,
+      "total": 4,
+      "pct": 25.0
+    },
+    "T4": {
+      "pass": 1,
+      "total": 4,
+      "pct": 25.0
+    },
+    "T5": {
+      "pass": 0,
+      "total": 3,
+      "pct": 0.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C013",
+      "tier": "T1",
+      "error": "error[E0106]: missing lifetime specifier"
+    },
+    {
+      "pair_id": "C016",
+      "tier": "T1",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error: wrong close tag found"
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "error": "error: missing type for `const` item"
+    },
+    {
+      "pair_id": "C040",
+      "tier": "T2",
+      "error": "error[E0425]: cannot find type `HtmlTextAreaElement` in module `leptos::html`"
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error: missing type for `const` item"
+    },
+    {
+      "pair_id": "C047",
+      "tier": "T3",
+      "error": "error[E0277]: the trait bound `Input: JsCast` is not satisfied"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error: open tag has no corresponding close tag"
+    },
+    {
+      "pair_id": "C059",
+      "tier": "T3",
+      "error": "error[E0599]: no method named `parse` found for struct `leptos::prelude::ReadSignal<std::string::String>` in the current scope"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error[E0432]: unresolved import `wasm_bindgen`"
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error[E0562]: `impl Trait` is not allowed in field types"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error[E0277]: the trait bound `Input: JsCast` is not satisfied"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error[E0433]: cannot find module or crate `reqwest` in this scope"
+    },
+    {
+      "pair_id": "C093",
+      "tier": "T5",
+      "error": "error[E0432]: unresolved import `wasm_bindgen`"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error[E0599]: no method named `key` found for struct `leptos::html::HtmlElement<E, At, Ch>` in the current scope"
+    }
+  ]
+}

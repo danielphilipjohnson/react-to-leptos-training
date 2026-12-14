@@ -1,0 +1,21 @@
+pair_id,title,tier,tags,compile_status,behaviour_status,failure_category,first_error,latency_seconds,input_tokens,output_tokens,output_chars,output_file
+C012,DoubleCount,T1,signal;memo;derived,pass,,,,20.183,2389,172,546,C012.rs
+C013,Parent,T1,props;callback;event,pass,,,,19.358,2128,202,626,C013.rs
+C016,ProfileForm,T1,signal;form;input,pass,,,,36.823,2962,466,1572,C016.rs
+C020,Card,T1,props,pass,,,,20.531,2670,110,328,C020.rs
+C035,TitleGreeting,T2,props;conditional,fail,,ownership/clone/closure,"error[E0525]: expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`",21.442,2587,136,436,C035.rs
+C037,NavBar,T2,signal;list;class,fail,,ownership/clone/closure,error[E0382]: use of moved value: `l_str`,28.849,2848,270,1089,C037.rs
+C040,NoteSaver,T2,signal;input;conditional,fail,,signal read/write,"error: expected one of `!`, `(`, `+`, `::`, `<`, `>`, or `as`, found `when`",29.344,2886,273,933,C040.rs
+C041,ChipToggle,T2,signal;list;class,fail,,signal read/write,error[E0308]: mismatched types,32.268,2931,350,1389,C041.rs
+C042,SortToggle,T2,signal;memo,pass,,,,30.315,2877,288,885,C042.rs
+C047,StepForm,T3,signal;conditional;input;disabled,pass,,,,33.147,2975,343,1336,C047.rs
+C049,EditableList,T3,signal;list;conditional;input,fail,,ownership/clone/closure,error: comparison operators cannot be chained,48.025,3329,619,3119,C049.rs
+C054,EffectDeps,T3,signal;effect,pass,,,,21.859,2422,210,634,C054.rs
+C059,StatsBar,T3,signal;memo;input,pass,,,,37.793,2995,427,1313,C059.rs
+C069,ResourceFetch,T4,async;resource;input;conditional,fail,,async/resource,"error: expected `;`, found `}`",38.31,3098,410,1542,C069.rs
+C072,ThemeProvider,T4,context;props;signal,fail,,context,error[E0061]: this method takes 1 argument but 0 arguments were supplied,28.954,2734,310,973,C072.rs
+C078,IntervalTimer,T4,signal;effect;timer,pass,,,,30.308,2739,341,1105,C078.rs
+C085,FilterSortCount,T4,signal;memo;list;input,fail,,signal read/write,error[E0308]: mismatched types,50.016,2967,729,2520,C085.rs
+C089,SearchResults,T5,async;resource;memo;conditional;list,fail,,effect/timer/lifecycle,error[E0433]: cannot find module or crate `js_sys` in this scope,77.568,3063,1304,4599,C089.rs
+C093,Wizard,T5,signal;memo;conditional;input;disabled,fail,,signal read/write,error[E0061]: this method takes 1 argument but 0 arguments were supplied,46.016,3164,637,2593,C093.rs
+C096,MiniTodo,T5,signal;memo;list;event;input;checkbox,fail,,ownership/clone/closure,error[E0277]: the trait bound `Todo: Copy` is not satisfied,68.241,3504,1059,4744,C096.rs
