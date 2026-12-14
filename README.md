@@ -53,6 +53,10 @@ python3 leptos-project/grade_run.py run-001-baseline-gptoss20b
 #    goldens sanity check: python3 leptos-project/behaviour_harness.py --goldens)
 python3 leptos-project/behaviour_harness.py run-701-gptoss20b-prompt-v5-rag-v2-think-low
 #    optional LLM judge of the NL behaviour spec: add --judge --model gpt-oss:20b
+
+# 6. Local prompt-iteration UI (Gradio): paste TSX, pick prompt/RAG, generate + grade inline
+#    see leptos-project/docs/GRADIO_APP.md
+python3 leptos-project/gradio_app.py
 ```
 
 ## Scoreboard
