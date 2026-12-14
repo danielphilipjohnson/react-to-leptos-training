@@ -55,7 +55,10 @@ def main() -> int:
     parser.add_argument("--prompt", default="translate-v1.txt", help="Prompt filename under leptos-data/prompts/")
     parser.add_argument("--think", action="store_true",
                         help="Enable thinking mode (default off, for comparability with non-thinking models)")
+    parser.add_argument("--think-level", choices=["low", "medium", "high"],
+                        help="Thinking level for models like gpt-oss that ignore think=false")
     args = parser.parse_args()
+    think_value = args.think_level if args.think_level else args.think
 
     prompt_path = os.path.join(DATA, "prompts", args.prompt)
     prompt = open(prompt_path).read()
@@ -107,7 +110,7 @@ def main() -> int:
         "seed": args.seed,
         "num_ctx": args.num_ctx,
         "num_predict": args.num_predict,
-        "think": args.think,
+        "think": think_value,
         "split": "train-smoke" if args.smoke else "heldout",
         "pair_ids": [m["id"] for m in pairs],
         "grader": "leptos-grade cargo check, leptos 0.9.0-rc2",
@@ -142,7 +145,7 @@ def main() -> int:
                     {"role": "user", "content": react},
                 ],
                 "stream": False,
-                "think": args.think,
+                "think": think_value,
                 "options": {
                     "temperature": args.temperature,
                     "seed": args.seed,
