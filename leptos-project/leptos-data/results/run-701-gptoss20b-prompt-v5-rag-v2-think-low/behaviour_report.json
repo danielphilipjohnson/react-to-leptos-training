@@ -1,0 +1,228 @@
+{
+  "run_id": "run-701-gptoss20b-prompt-v5-rag-v2-think-low",
+  "behaviour_pass": "11/20",
+  "components": [
+    {
+      "pair_id": "C012",
+      "tier": "T1",
+      "title": "DoubleCount",
+      "compile": "pass",
+      "static_checks": "2/2",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "click +1 once -> '4 x 2 = 8' (was '3 x 2 = 6')",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C013",
+      "tier": "T1",
+      "title": "Parent",
+      "compile": "fail",
+      "static_checks": "3/3",
+      "behaviour_status": "fail",
+      "failed_checks": [],
+      "behaviour_spec": "click Increment -> 'Count: 0' becomes 'Count: 1'",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C016",
+      "tier": "T1",
+      "title": "ProfileForm",
+      "compile": "fail",
+      "static_checks": "2/2",
+      "behaviour_status": "fail",
+      "failed_checks": [],
+      "behaviour_spec": "type 'Ada'/'Lovelace' -> 'Full name: Ada Lovelace'; empty -> em dash",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C020",
+      "tier": "T1",
+      "title": "Card",
+      "compile": "pass",
+      "static_checks": "1/1",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "renders title and body props verbatim",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "title": "TitleGreeting",
+      "compile": "fail",
+      "static_checks": "2/2",
+      "behaviour_status": "fail",
+      "failed_checks": [],
+      "behaviour_spec": "formal=true -> h1 'Good day, X.'; formal=false -> 'Hey X!'",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "title": "NavBar",
+      "compile": "pass",
+      "static_checks": "4/4",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "click 'About' -> About button gets active underline class",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C040",
+      "tier": "T2",
+      "title": "NoteSaver",
+      "compile": "pass",
+      "static_checks": "5/5",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "type draft, click Save -> 'Saved: <draft>' appears",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "title": "ChipToggle",
+      "compile": "pass",
+      "static_checks": "4/4",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "click 'wasm' -> chip gets dark class; click again -> reverts",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C042",
+      "tier": "T2",
+      "title": "SortToggle",
+      "compile": "pass",
+      "static_checks": "3/3",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "click sort -> '1, 3, 4, 7' becomes '7, 4, 3, 1'",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C047",
+      "tier": "T3",
+      "title": "StepForm",
+      "compile": "pass",
+      "static_checks": "5/5",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "Next disabled when empty; type name -> Next -> 'Hello, <name>!'",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "title": "EditableList",
+      "compile": "fail",
+      "static_checks": "6/6",
+      "behaviour_status": "fail",
+      "failed_checks": [],
+      "behaviour_spec": "click Edit on 'Alpha' -> input appears; change + Save -> text updated",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C054",
+      "tier": "T3",
+      "title": "EffectDeps",
+      "compile": "pass",
+      "static_checks": "2/2",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "click count -> 'Last doubled' tracks count*2",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C059",
+      "tier": "T3",
+      "title": "StatsBar",
+      "compile": "pass",
+      "static_checks": "5/5",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "add 6 -> 'n=3 sum=12 avg=4.0'",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "title": "ResourceFetch",
+      "compile": "fail",
+      "static_checks": "4/5",
+      "behaviour_status": "fail",
+      "failed_checks": [
+        "conditional rendering present"
+      ],
+      "behaviour_spec": "type in search -> Loading... then 3 results for query",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "title": "ThemeProvider",
+      "compile": "fail",
+      "static_checks": "4/4",
+      "behaviour_status": "fail",
+      "failed_checks": [],
+      "behaviour_spec": "click toggle -> container flips dark/light classes, label swaps",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C078",
+      "tier": "T4",
+      "title": "IntervalTimer",
+      "compile": "pass",
+      "static_checks": "5/5",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "Start -> seconds increment each second; Stop halts; Reset -> 0s",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "title": "FilterSortCount",
+      "compile": "fail",
+      "static_checks": "5/5",
+      "behaviour_status": "fail",
+      "failed_checks": [],
+      "behaviour_spec": "filter 'a' -> 2 of 4 shown; A-Z/Z-A toggles order",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "title": "SearchResults",
+      "compile": "fail",
+      "static_checks": "5/5",
+      "behaviour_status": "fail",
+      "failed_checks": [],
+      "behaviour_spec": "type 'rust' -> Searching... then 2 results; clear -> no list",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C093",
+      "tier": "T5",
+      "title": "Wizard",
+      "compile": "pass",
+      "static_checks": "5/5",
+      "behaviour_status": "pass",
+      "failed_checks": [],
+      "behaviour_spec": "Next disabled until valid email, then until name>=2 chars, then Done panel",
+      "llm_judge": ""
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "title": "MiniTodo",
+      "compile": "fail",
+      "static_checks": "7/7",
+      "behaviour_status": "fail",
+      "failed_checks": [],
+      "behaviour_spec": "add two todos -> filter active/done switches list; check one -> done filter shows it",
+      "llm_judge": ""
+    }
+  ]
+}

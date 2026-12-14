@@ -48,6 +48,11 @@ python3 leptos-project/grade_run.py run-001-baseline-gptoss20b
 
 # 4. Tuned run-003: QLoRA on the 80 train pairs (Colab)
 #    colab/train_qlora_colab.py  (set HF_TOKEN secret + HF repo placeholders)
+
+# 5. Behaviour check a graded run (static structural checks vs App.tsx;
+#    goldens sanity check: python3 leptos-project/behaviour_harness.py --goldens)
+python3 leptos-project/behaviour_harness.py run-701-gptoss20b-prompt-v5-rag-v2-think-low
+#    optional LLM judge of the NL behaviour spec: add --judge --model gpt-oss:20b
 ```
 
 ## Scoreboard
