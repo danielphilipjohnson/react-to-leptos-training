@@ -133,3 +133,20 @@ cat leptos-project/leptos-data/results/run-223-qwen25-coder7b-prompt-v4/componen
 # 3) gpt-oss reasoning track (needs patched runner with --think-level; label, don't punish thinking)
 python3 leptos-project/run_ollama_baseline.py --model gpt-oss:20b --prompt translate-v1.txt --run-id run-205-gptoss20b-prompt-v1-think-low --think-level low --num-predict 3000 --smoke
 ```
+## Current scoreboard (14 Dec 2026)
+
+Source: `leptos-data/scoreboard.csv`, frozen held-out 20, compile@1.
+
+| Run | Score |
+| --- | ---: |
+| Qwen2.5-Coder v1 / v2 / v4 | 0/20, 3/20, 4/20 |
+| Qwen3.5 v1 / v2 / v3 / v4 | 0/20, 1/20, 4/20, 5/20 |
+| gpt-oss v1 / v2 / v3 / v4 / v5 | 0/20, 3/20, 9/20, 9/20, 9/20 |
+| Gemma 4 v1 / v2 / v3 / v4 | 0/20, 5/20, 9/20, 9/20 |
+| gpt-oss v4 + RAG v0 (run-501) | 9/20 |
+| gpt-oss v4 + RAG v1 (run-502) | 9/20 |
+| Gemma v4 + RAG v0 (run-605) | 9/20 |
+| gpt-oss v5 + RAG v1 (run-503) | **11/20** |
+| Repair of run-503 failures (run-602) | 4/11 fixed, system track |
+
+Attribution: prompt v5 alone (run-504) 9/20, v5 + RAG v1 (run-503) 11/20. Retrieval gained C042, C069, C078, lost C059.
