@@ -100,6 +100,39 @@ python3 leptos-project/rag/audit_rag.py --run run-502-gptoss20b-prompt-v4-rag-v1
 Held-out pairs are never indexed (asserted at build time; verified 0/20 in
 `index-v1.json`).
 
+## run-503: prompt v5 hard rules + user-message reminder
+
+run-502 (v1) scored 9/20 - level with run-225/run-501 - and the same failure
+families (E0382, E0308, FnOnce, gloo) appear in prompt-only run-225, so the
+prompt is the binding constraint. v5 (`translate-v5-hard-rules.txt`) prepends a
+5-line HARD RULES block (no external imports, clone multi-use captures, same-type
+if/else branches, no shadowing, Fn-safe handlers), and the runner appends a
+reminder to the user message:
+
+```bash
+python3 leptos-project/run_ollama_baseline.py --model gpt-oss:20b \
+  --run-id run-503-gptoss20b-prompt-v5-rag-v1-think-low \
+  --prompt translate-v5-hard-rules.txt --think-level low \
+  --num-ctx 8192 --rag-k 4 --rag-index leptos-project/leptos-data/rag/index-v1.json \
+  --user-reminder "Constraints: only \`use leptos::prelude::*;\` (+ \`std::time::Duration\` for timers). Clone any value used in more than one move closure. if/else branches must return the same type. Do not shadow outer variables. Output raw Rust only."
+python3 leptos-project/grade_run.py run-503-gptoss20b-prompt-v5-rag-v1-think-low
+python3 leptos-project/rag/audit_rag.py --run run-503-gptoss20b-prompt-v5-rag-v1-think-low \
+  --baselines run-225-gptoss20b-prompt-v4-think-low,run-501-gptoss20b-prompt-v4-rag-v0-think-low,run-502-gptoss20b-prompt-v4-rag-v1-think-low
+```
+
+## Repair pass: compiler-error-to-fix as a generation step
+
+`repair_run.py` re-prompts the model for each pair that failed `cargo check`,
+feeding it the App.tsx, the previous output, and the full cargo error:
+
+```bash
+python3 leptos-project/repair_run.py run-502-gptoss20b-prompt-v4-rag-v1-think-low \
+  --run-id run-602-gptoss20b-prompt-v5-rag-v1-repair --prompt translate-v5-hard-rules.txt \
+  --model gpt-oss:20b --think-level low --rag-k 4 \
+  --rag-index leptos-project/leptos-data/rag/index-v1.json
+python3 leptos-project/grade_run.py run-602-gptoss20b-prompt-v5-rag-v1-repair
+```
+
 ## Refreshing book chunks
 
 `leptos-data/rag/book/` is vendored raw markdown from

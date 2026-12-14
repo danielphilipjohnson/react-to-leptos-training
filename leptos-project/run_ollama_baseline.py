@@ -62,7 +62,9 @@ def main() -> int:
     parser.add_argument("--rag-k", type=int, default=0,
                         help="Retrieve top-k RAG chunks per component (0 disables RAG)")
     parser.add_argument("--rag-index", default=os.path.join(DATA, "rag", "index-v0.json"),
-                        help="Path to RAG index JSON")    
+                        help="Path to RAG index JSON")
+    parser.add_argument("--user-reminder", default="",
+                        help="Text appended to the user message after App.tsx (e.g. hard-rule reminders for prompt v5)")
     args = parser.parse_args()
     think_value = args.think_level if args.think_level else args.think
 
@@ -123,6 +125,7 @@ def main() -> int:
         "num_ctx": args.num_ctx,
         "num_predict": args.num_predict,
         "think": think_value,
+        "user_reminder": args.user_reminder or None,
         "rag": {
             "enabled": args.rag_k > 0,
             "k": args.rag_k,
@@ -174,7 +177,7 @@ def main() -> int:
                 "model": args.model,
                 "messages": [
                     {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": react},
+                    {"role": "user", "content": react + ("\n\n" + args.user_reminder if args.user_reminder else "")},
                 ],
                 "stream": False,
                 "think": think_value,
