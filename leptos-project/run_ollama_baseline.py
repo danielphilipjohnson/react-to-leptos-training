@@ -64,6 +64,7 @@ def main() -> int:
     parser.add_argument("--rag-index", default=os.path.join(DATA, "rag", "index-v0.json"),
                         help="Path to RAG index JSON")
     args = parser.parse_args()
+    think_value = args.think_level if args.think_level else args.think
 
     prompt_path = os.path.join(DATA, "prompts", args.prompt)
     prompt = open(prompt_path).read()
@@ -121,7 +122,7 @@ def main() -> int:
         "seed": args.seed,
         "num_ctx": args.num_ctx,
         "num_predict": args.num_predict,
-        "think": args.think_level or args.think,
+        "think": think_value,
         "rag": {
             "enabled": args.rag_k > 0,
             "k": args.rag_k,
@@ -176,14 +177,7 @@ def main() -> int:
                     {"role": "user", "content": react},
                 ],
                 "stream": False,
-                "think": args.think_level or args.think,
-        "rag": {
-            "enabled": args.rag_k > 0,
-            "k": args.rag_k,
-            "index_path": rag_index["_path"] if rag_index else None,
-            "index_sha256": rag_index["_sha256"] if rag_index else None,
-            "index_version": rag_index.get("index_version") if rag_index else None,
-        },
+                "think": think_value,
                 "options": {
                     "temperature": args.temperature,
                     "seed": args.seed,
