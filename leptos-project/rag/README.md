@@ -51,6 +51,88 @@ Filters: `--source book|train-pair`, `--kind golden|react|meta`.
 goldens) + held-out `App.tsx`, same grader (cargo check vs 0.9.0-rc2),
 temperature 0. New run IDs: `run-5xx-*-rag-v0`.
 
+## RAG v1 — feature-aware retrieval (issue #21)
+
+v1 (`index-v1.json`, built by `build_rag_index_v1.py`) improves on v0 after
+run-501 (9/20, same as prompt-only run-225, gained C040/C078, lost C016/C059;
+retrieval was dominated by C064/C100 — see
+`leptos-data/results/run-501-*/rag_audit.md`):
+
+- **External-crate chunks annotated**: book chunks teaching `gloo`,
+  `wasm_bindgen`, `reqwest`, ... carry an `[EXTERNAL CRATE EXAMPLE]` warning,
+  are tagged `external-crate`, and retrieval applies a penalty so they leave
+  the top-k (the grading crate has no such crates; run-501's C069/C089 failed
+  with `cannot find module or crate gloo`).
+- **Error-guard chunks**: five new `error-guard` chunks, one per observed
+  compiler failure — E0525 FnOnce, E0382 moved value, E0308 if/else types,
+  variable shadowing, external-crate async. Every embedded example is
+  cargo-check verified against leptos 0.9.0-rc2. Guards matching the detected
+  features are always attached to the context.
+- **Feature-aware reranking** (`retrieve_v1.py`): detects features in the
+  React source (ownership, list-closures, async/resource, context, timer,
+  input/form, conditional, memo, event, checkbox) and boosts docs with
+  overlapping tags; discriminative features (async/resource, context, timer,
+  checkbox) get a larger boost. `retrieve.py` dispatches on the index's
+  `index_version`, so the runner needs no changes.
+
+Build / query / audit:
+
+```bash
+python3 leptos-project/rag/build_rag_index_v1.py        # -> index-v1.json + manifest-v1.json
+python3 leptos-project/rag/audit_rag.py --run run-501-gptoss20b-prompt-v4-rag-v0-think-low \
+    --baselines run-225-gptoss20b-prompt-v4-think-low       # -> results/<run>/rag_audit.md
+```
+
+Rerun on the frozen held-out 20 as a new labelled RAG version (run-502):
+
+```bash
+python3 leptos-project/run_ollama_baseline.py --model gpt-oss:20b \
+  --run-id run-502-gptoss20b-prompt-v4-rag-v1-think-low \
+  --prompt translate-v4-cheatsheet-fixed.txt --think-level low \
+  --num-ctx 8192 --rag-k 4 \
+  --rag-index leptos-project/leptos-data/rag/index-v1.json
+python3 leptos-project/grade_run.py run-502-gptoss20b-prompt-v4-rag-v1-think-low
+python3 leptos-project/report_run.py run-502-gptoss20b-prompt-v4-rag-v1-think-low
+python3 leptos-project/rag/audit_rag.py --run run-502-gptoss20b-prompt-v4-rag-v1-think-low \
+  --baselines run-225-gptoss20b-prompt-v4-think-low,run-501-gptoss20b-prompt-v4-rag-v0-think-low
+```
+
+Held-out pairs are never indexed (asserted at build time; verified 0/20 in
+`index-v1.json`).
+
+## run-503: prompt v5 hard rules + user-message reminder
+
+run-502 (v1) scored 9/20 - level with run-225/run-501 - and the same failure
+families (E0382, E0308, FnOnce, gloo) appear in prompt-only run-225, so the
+prompt is the binding constraint. v5 (`translate-v5-hard-rules.txt`) prepends a
+5-line HARD RULES block (no external imports, clone multi-use captures, same-type
+if/else branches, no shadowing, Fn-safe handlers), and the runner appends a
+reminder to the user message:
+
+```bash
+python3 leptos-project/run_ollama_baseline.py --model gpt-oss:20b \
+  --run-id run-503-gptoss20b-prompt-v5-rag-v1-think-low \
+  --prompt translate-v5-hard-rules.txt --think-level low \
+  --num-ctx 8192 --rag-k 4 --rag-index leptos-project/leptos-data/rag/index-v1.json \
+  --user-reminder "Constraints: only \`use leptos::prelude::*;\` (+ \`std::time::Duration\` for timers). Clone any value used in more than one move closure. if/else branches must return the same type. Do not shadow outer variables. Output raw Rust only."
+python3 leptos-project/grade_run.py run-503-gptoss20b-prompt-v5-rag-v1-think-low
+python3 leptos-project/rag/audit_rag.py --run run-503-gptoss20b-prompt-v5-rag-v1-think-low \
+  --baselines run-225-gptoss20b-prompt-v4-think-low,run-501-gptoss20b-prompt-v4-rag-v0-think-low,run-502-gptoss20b-prompt-v4-rag-v1-think-low
+```
+
+## Repair pass: compiler-error-to-fix as a generation step
+
+`repair_run.py` re-prompts the model for each pair that failed `cargo check`,
+feeding it the App.tsx, the previous output, and the full cargo error:
+
+```bash
+python3 leptos-project/repair_run.py run-502-gptoss20b-prompt-v4-rag-v1-think-low \
+  --run-id run-602-gptoss20b-prompt-v5-rag-v1-repair --prompt translate-v5-hard-rules.txt \
+  --model gpt-oss:20b --think-level low --rag-k 4 \
+  --rag-index leptos-project/leptos-data/rag/index-v1.json
+python3 leptos-project/grade_run.py run-602-gptoss20b-prompt-v5-rag-v1-repair
+```
+
 ## Refreshing book chunks
 
 `leptos-data/rag/book/` is vendored raw markdown from

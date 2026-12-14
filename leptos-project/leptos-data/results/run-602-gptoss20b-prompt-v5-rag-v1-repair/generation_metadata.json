@@ -1,0 +1,68 @@
+{
+  "C013": {
+    "latency_seconds": 25.224,
+    "output_tokens": 238,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C035": {
+    "latency_seconds": 17.373,
+    "output_tokens": 328,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C037": {
+    "latency_seconds": 34.573,
+    "output_tokens": 288,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C041": {
+    "latency_seconds": 44.968,
+    "output_tokens": 540,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C049": {
+    "latency_seconds": 47.022,
+    "output_tokens": 540,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C059": {
+    "latency_seconds": 50.583,
+    "output_tokens": 697,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C069": {
+    "latency_seconds": 88.623,
+    "output_tokens": 1609,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C072": {
+    "latency_seconds": 33.715,
+    "output_tokens": 319,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C085": {
+    "latency_seconds": 46.561,
+    "output_tokens": 559,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C089": {
+    "latency_seconds": 46.46,
+    "output_tokens": 510,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  },
+  "C096": {
+    "latency_seconds": 39.081,
+    "output_tokens": 809,
+    "done_reason": "stop",
+    "repair_of": "run-502-gptoss20b-prompt-v4-rag-v1-think-low"
+  }
+}
