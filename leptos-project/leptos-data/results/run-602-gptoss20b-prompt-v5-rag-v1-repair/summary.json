@@ -1,0 +1,69 @@
+{
+  "run_id": "run-602-gptoss20b-prompt-v5-rag-v1-repair",
+  "overall": "4/11",
+  "compile_pct": 36.4,
+  "per_tier": {
+    "T1": {
+      "pass": 1,
+      "total": 1,
+      "pct": 100.0
+    },
+    "T2": {
+      "pass": 0,
+      "total": 3,
+      "pct": 0.0
+    },
+    "T3": {
+      "pass": 1,
+      "total": 2,
+      "pct": 50.0
+    },
+    "T4": {
+      "pass": 1,
+      "total": 3,
+      "pct": 33.3
+    },
+    "T5": {
+      "pass": 1,
+      "total": 2,
+      "pct": 50.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error[E0525]: expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`"
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "error": "error[E0382]: use of moved value: `l`"
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error[E0382]: use of moved value: `t`"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error[E0382]: use of moved value: `text_fallback`"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error[E0599]: no method named `json` found for struct `JsValue` in the current scope"
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error[E0282]: type annotations needed"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error[E0382]: use of moved value: `f_owned`"
+    }
+  ]
+}

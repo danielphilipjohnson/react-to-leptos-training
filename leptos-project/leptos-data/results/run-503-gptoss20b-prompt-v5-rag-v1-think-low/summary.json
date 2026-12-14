@@ -1,0 +1,79 @@
+{
+  "run_id": "run-503-gptoss20b-prompt-v5-rag-v1-think-low",
+  "overall": "11/20",
+  "compile_pct": 55.0,
+  "per_tier": {
+    "T1": {
+      "pass": 4,
+      "total": 4,
+      "pct": 100.0
+    },
+    "T2": {
+      "pass": 2,
+      "total": 5,
+      "pct": 40.0
+    },
+    "T3": {
+      "pass": 2,
+      "total": 4,
+      "pct": 50.0
+    },
+    "T4": {
+      "pass": 2,
+      "total": 4,
+      "pct": 50.0
+    },
+    "T5": {
+      "pass": 1,
+      "total": 3,
+      "pct": 33.3
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error[E0308]: `if` and `else` have incompatible types"
+    },
+    {
+      "pair_id": "C037",
+      "tier": "T2",
+      "error": "error[E0382]: use of moved value: `label`"
+    },
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error[E0382]: use of moved value: `t_clone`"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error[E0525]: expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`"
+    },
+    {
+      "pair_id": "C059",
+      "tier": "T3",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C072",
+      "tier": "T4",
+      "error": "error[E0282]: type annotations needed"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error[E0382]: use of moved value: `items`"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error: this file contains an unclosed delimiter"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error[E0277]: can't compare `Todo` with `Todo`"
+    }
+  ]
+}
