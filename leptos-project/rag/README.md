@@ -120,6 +120,25 @@ python3 leptos-project/rag/audit_rag.py --run run-503-gptoss20b-prompt-v5-rag-v1
   --baselines run-225-gptoss20b-prompt-v4-think-low,run-501-gptoss20b-prompt-v4-rag-v0-think-low,run-502-gptoss20b-prompt-v4-rag-v1-think-low
 ```
 
+## Ablations (issue #35)
+
+run-503 changed two variables at once (prompt v5 + RAG v1). To attribute the
+11/20, run prompt v5 with RAG off (rag-k 0), same reminder as run-503:
+
+```bash
+python3 leptos-project/run_ollama_baseline.py --model gpt-oss:20b \
+  --run-id run-504-gptoss20b-prompt-v5-think-low \
+  --prompt translate-v5-hard-rules.txt --think-level low \
+  --num-ctx 8192 --rag-k 0 \
+  --user-reminder "Constraints: only \`use leptos::prelude::*;\` (+ \`std::time::Duration\` for timers). Clone any value used in more than one move closure. if/else branches must return the same type. Do not shadow outer variables. Output raw Rust only."
+python3 leptos-project/grade_run.py run-504-gptoss20b-prompt-v5-think-low
+python3 leptos-project/rag/audit_rag.py --run run-504-gptoss20b-prompt-v5-think-low \
+  --baselines run-225-gptoss20b-prompt-v4-think-low,run-503-gptoss20b-prompt-v5-rag-v1-think-low
+```
+
+Read: v5-noRAG vs run-503 (11/20) isolates RAG; v5-noRAG vs run-225 (v4, 9/20)
+isolates the prompt. Also grep the run-504 outputs for gloo/wasm_bindgen/reqwest.
+
 ## Repair pass: compiler-error-to-fix as a generation step
 
 `repair_run.py` re-prompts the model for each pair that failed `cargo check`,
