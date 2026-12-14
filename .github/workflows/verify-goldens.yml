@@ -1,0 +1,29 @@
+name: Verify Goldens
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-goldens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run verify_goldens.py
+        run: python3 leptos-project/verify_goldens.py
+
+      - name: Upload summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-v1-verify-summary
+          path: leptos-project/leptos-data/results/golden-v1-verify/summary.json
