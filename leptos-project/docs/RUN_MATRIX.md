@@ -14,6 +14,21 @@ Clean model × prompt matrix, updated 11 Dec 2026.
 - Old runs stay as legacy evidence; do not delete them.
 - Do not benchmark-collect forever: local references stop after Qwen3.8 unless one surprises us.
 
+## Run ID naming convention
+
+`run-<block><seq>-<model>-<prompt>-<rag>-<extra>`, blocks reserved:
+
+| Block | Meaning | Examples |
+| --- | --- | --- |
+| 2xx | early prompt versions | run-225-gptoss20b-prompt-v4-think-low |
+| 5xx | RAG versions (prompt+RAG runs) | run-503-gptoss20b-prompt-v5-rag-v1-think-low, run-504-...-prompt-v5-think-low (ablation, rag-k 0) |
+| 6xx | gemma4 matrix (legacy; do not reuse — 602 is taken twice) | run-605-gemma4-12b-prompt-v4-rag-v0 |
+| 7xx | RAG + prompt combos (index versions) | run-701-gptoss20b-prompt-v5-rag-v2-think-low |
+| 8xx | prompt-only ablations (rag-k 0) | run-801-gptoss20b-prompt-v6a-think-low |
+| 9xx | compiler repair loops | run-901-gptoss20b-prompt-v6-repair |
+
+Rules: one variable per run vs a named baseline; repair-loop runs carry `-repair` and are labelled separately from raw one-shot; never reuse a block/ID.
+
 ## Legacy mapping
 
 | Legacy run | Clean label | Result |

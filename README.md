@@ -57,7 +57,7 @@ python3 leptos-project/behaviour_harness.py run-701-gptoss20b-prompt-v5-rag-v2-t
 
 ## Scoreboard
 
-`leptos-data/scoreboard.csv` is append-only: one row per `(pair_id, run_id)` with compile status; each run also gets `results/<run_id>/summary.json` with overall and per-tier compile rates plus the failure list. Run manifests in `leptos-data/runs/` record model, prompt version, temperature, and golden-set version at run start.
+`leptos-data/scoreboard.csv` is append-only: one row per `(pair_id, run_id)` with compile status; each run also gets `results/<run_id>/summary.json` with overall and per-tier compile rates plus the failure list. Run manifests in `leptos-data/runs/` record model, prompt version, temperature, and golden-set version at run start. Run ID naming convention (reserved blocks 2xx/5xx/6xx/7xx/8xx/9xx): see [leptos-project/docs/RUN_MATRIX.md](leptos-project/docs/RUN_MATRIX.md).
 
 ## Status
 
