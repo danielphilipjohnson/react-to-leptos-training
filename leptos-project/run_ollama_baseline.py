@@ -49,6 +49,7 @@ def main() -> int:
     parser.add_argument("--model", default="qwen2.5-coder:7b")
     parser.add_argument("--run-id", default="run-002b-baseline-qwen7b-ollama-q4km")
     parser.add_argument("--smoke", action="store_true", help="Run C001 only into a smoke folder")
+    parser.add_argument("--only", default="", help="Comma-separated pair IDs to run (e.g. C035); default: all held-out")
     parser.add_argument("--dry-run", action="store_true", help="List what would run; no network calls")
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=42)
@@ -77,6 +78,9 @@ def main() -> int:
         run_id = f"{args.run_id}-smoke-c001"
     else:
         pairs = load_pairs("heldout")
+        if args.only:
+            only = {c.strip() for c in args.only.split(",") if c.strip()}
+            pairs = [m for m in pairs if m["id"] in only]
         run_id = args.run_id
 
     print(f"run_id: {run_id}")
