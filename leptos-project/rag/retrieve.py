@@ -86,7 +86,7 @@ def format_context(index, chunks):
 
 
 def retrieve_context(index, query_text, k=3, exclude_pair_id=None):
-    if index.get("index_version") in ("v1", "v2"):
+    if index.get("index_version") in ("v1", "v2", "v3"):
         from retrieve_v1 import retrieve_context_v1
         return retrieve_context_v1(index, query_text, k=k, exclude_pair_id=exclude_pair_id)
     chunks = retrieve(index, query_text, k=k, exclude_pair_id=exclude_pair_id)
