@@ -184,7 +184,7 @@ def main() -> int:
                     {"role": "user", "content": react + ("\n\n" + args.user_reminder if args.user_reminder else "")},
                 ],
                 "stream": False,
-                "think": think_value,
+                "think": bool(think_value),
                 "options": {
                     "temperature": args.temperature,
                     "seed": args.seed,

@@ -1,0 +1,19 @@
+{
+  "run_id": "run-904-gptoss20b-prompt-v6full-rag-v3-repair-c049",
+  "overall": "0/1",
+  "compile_pct": 0.0,
+  "per_tier": {
+    "T3": {
+      "pass": 0,
+      "total": 1,
+      "pct": 0.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error: this file contains an unclosed delimiter"
+    }
+  ]
+}
