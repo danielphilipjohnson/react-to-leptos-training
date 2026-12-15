@@ -1,7 +1,7 @@
 # %% [markdown]
 # QLoRA fine-tune notebook (Colab) — React -> Leptos translator, Qwen2.5-Coder-7B.
 # Generic config only: set HF_TOKEN in Colab secrets (or env) and replace the
-# YOUR-HF-USERNAME placeholders before pushing. Run cells top to bottom.
+# danielphilj placeholders before pushing. Run cells top to bottom.
 # Durable artifacts live on the Drive mount; checkpoints resume after a crash.
 
 # %% [markdown]
@@ -15,9 +15,12 @@ for pkg in ["unsloth", "trl", "datasets", "accelerate", "bitsandbytes"]:
 
 from huggingface_hub import login
 
-_hf_token = os.environ.get("HF_TOKEN")
+# Colab secrets are NOT env vars by default: load via userdata, then export.
+from google.colab import userdata
+_hf_token = os.environ.get("HF_TOKEN") or userdata.get("HF_TOKEN")
 if not _hf_token:
     raise RuntimeError("Set HF_TOKEN in Colab secrets (or env) before running this notebook")
+os.environ["HF_TOKEN"] = _hf_token
 login(token=_hf_token)
 
 # %% [markdown]
@@ -38,8 +41,8 @@ os.makedirs(DRIVE_OUT, exist_ok=True)
 # %%
 RUN_ID = "run-410-qwen7b-qlora-r16-e3"
 BASE_MODEL = "unsloth/Qwen2.5-Coder-7B-Instruct"
-HF_ADAPTER_REPO = "YOUR-HF-USERNAME/leptos-translator-lora"
-HF_GGUF_REPO = "YOUR-HF-USERNAME/leptos-translator-gguf"
+HF_ADAPTER_REPO = "danielphilj/leptos-translator-lora"
+HF_GGUF_REPO = "danielphilj/leptos-translator-gguf"
 
 LORA_R = 16
 LORA_ALPHA = 32
@@ -181,7 +184,8 @@ adapter_dir = os.path.join(DRIVE_OUT, "adapter")
 model.save_pretrained(adapter_dir)
 tokenizer.save_pretrained(adapter_dir)
 
-model.push_to_hub(HF_ADAPTER_REPO, tokenizer=tokenizer)
+model.push_to_hub(HF_ADAPTER_REPO)
+tokenizer.push_to_hub(HF_ADAPTER_REPO)
 model.push_to_hub_gguf(HF_GGUF_REPO, tokenizer, quantization_method="q4_k_m")
 
 manifest["status"] = "trained"

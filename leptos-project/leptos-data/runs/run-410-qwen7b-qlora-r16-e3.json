@@ -1,0 +1,18 @@
+{
+  "run_id": "run-410-qwen7b-qlora-r16-e3",
+  "timestamp": "2026-12-15T16:23:49.497739+00:00",
+  "base_model": "unsloth/Qwen2.5-Coder-7B-Instruct",
+  "golden_set_version": "v1",
+  "prompt_file": "leptos-data/prompts/translate-v6-full.txt",
+  "config": {
+    "r": 16,
+    "alpha": 32,
+    "epochs": 3,
+    "lr": 0.0002,
+    "lora_dropout": 0.05,
+    "max_seq_length": 8192,
+    "n_train_pairs": 80
+  },
+  "split": "train",
+  "status": "done"
+}
