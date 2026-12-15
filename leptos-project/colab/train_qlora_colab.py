@@ -15,9 +15,12 @@ for pkg in ["unsloth", "trl", "datasets", "accelerate", "bitsandbytes"]:
 
 from huggingface_hub import login
 
-_hf_token = os.environ.get("HF_TOKEN")
+# Colab secrets are NOT env vars by default: load via userdata, then export.
+from google.colab import userdata
+_hf_token = os.environ.get("HF_TOKEN") or userdata.get("HF_TOKEN")
 if not _hf_token:
     raise RuntimeError("Set HF_TOKEN in Colab secrets (or env) before running this notebook")
+os.environ["HF_TOKEN"] = _hf_token
 login(token=_hf_token)
 
 # %% [markdown]
