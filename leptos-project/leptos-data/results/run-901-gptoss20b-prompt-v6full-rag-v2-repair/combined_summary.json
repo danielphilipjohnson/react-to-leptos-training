@@ -1,0 +1,12 @@
+{
+  "run_id": "run-901-gptoss20b-prompt-v6full-rag-v2-repair",
+  "source_run_id": "run-806-gptoss20b-prompt-v6full-rag-v2-think-low",
+  "protocol": "compile@1 + up to 3 repair round(s); not comparable to compile@1",
+  "source_pass": 15,
+  "repaired_pass": 4,
+  "total": 20,
+  "combined": "19/20",
+  "still_failing": [
+    "C049"
+  ]
+}
