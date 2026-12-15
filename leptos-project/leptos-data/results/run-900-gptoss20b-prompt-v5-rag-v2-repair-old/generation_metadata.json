@@ -1,0 +1,32 @@
+{
+  "C041": {
+    "latency_seconds": 44.525,
+    "output_tokens": 322,
+    "done_reason": "stop",
+    "repair_of": "run-806-gptoss20b-prompt-v6full-rag-v2-think-low"
+  },
+  "C049": {
+    "latency_seconds": 63.061,
+    "output_tokens": 990,
+    "done_reason": "stop",
+    "repair_of": "run-806-gptoss20b-prompt-v6full-rag-v2-think-low"
+  },
+  "C059": {
+    "latency_seconds": 39.217,
+    "output_tokens": 397,
+    "done_reason": "stop",
+    "repair_of": "run-806-gptoss20b-prompt-v6full-rag-v2-think-low"
+  },
+  "C085": {
+    "latency_seconds": 43.36,
+    "output_tokens": 505,
+    "done_reason": "stop",
+    "repair_of": "run-806-gptoss20b-prompt-v6full-rag-v2-think-low"
+  },
+  "C089": {
+    "latency_seconds": 45.848,
+    "output_tokens": 533,
+    "done_reason": "stop",
+    "repair_of": "run-806-gptoss20b-prompt-v6full-rag-v2-think-low"
+  }
+}

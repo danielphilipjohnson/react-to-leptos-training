@@ -1,0 +1,44 @@
+{
+  "run_id": "run-900-gptoss20b-prompt-v5-rag-v2-repair-old",
+  "overall": "2/5",
+  "compile_pct": 40.0,
+  "per_tier": {
+    "T2": {
+      "pass": 0,
+      "total": 1,
+      "pct": 0.0
+    },
+    "T3": {
+      "pass": 1,
+      "total": 2,
+      "pct": 50.0
+    },
+    "T4": {
+      "pass": 0,
+      "total": 1,
+      "pct": 0.0
+    },
+    "T5": {
+      "pass": 1,
+      "total": 1,
+      "pct": 100.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C041",
+      "tier": "T2",
+      "error": "error[E0382]: use of moved value: `t_clone`"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error[E0525]: expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`"
+    },
+    {
+      "pair_id": "C085",
+      "tier": "T4",
+      "error": "error[E0382]: borrow of moved value: `items`"
+    }
+  ]
+}
