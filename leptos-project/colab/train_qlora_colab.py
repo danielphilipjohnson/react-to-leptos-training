@@ -1,7 +1,7 @@
 # %% [markdown]
 # QLoRA fine-tune notebook (Colab) — React -> Leptos translator, Qwen2.5-Coder-7B.
 # Generic config only: set HF_TOKEN in Colab secrets (or env) and replace the
-# YOUR-HF-USERNAME placeholders before pushing. Run cells top to bottom.
+# danielphilj placeholders before pushing. Run cells top to bottom.
 # Durable artifacts live on the Drive mount; checkpoints resume after a crash.
 
 # %% [markdown]
@@ -41,8 +41,8 @@ os.makedirs(DRIVE_OUT, exist_ok=True)
 # %%
 RUN_ID = "run-410-qwen7b-qlora-r16-e3"
 BASE_MODEL = "unsloth/Qwen2.5-Coder-7B-Instruct"
-HF_ADAPTER_REPO = "YOUR-HF-USERNAME/leptos-translator-lora"
-HF_GGUF_REPO = "YOUR-HF-USERNAME/leptos-translator-gguf"
+HF_ADAPTER_REPO = "danielphilj/leptos-translator-lora"
+HF_GGUF_REPO = "danielphilj/leptos-translator-gguf"
 
 LORA_R = 16
 LORA_ALPHA = 32
