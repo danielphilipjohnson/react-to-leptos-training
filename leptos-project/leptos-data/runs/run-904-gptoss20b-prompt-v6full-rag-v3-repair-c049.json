@@ -1,0 +1,33 @@
+{
+  "run_id": "run-904-gptoss20b-prompt-v6full-rag-v3-repair-c049",
+  "status": "generated",
+  "kind": "repair",
+  "source_run_id": "run-806-gptoss20b-prompt-v6full-rag-v2-think-low",
+  "model": "gpt-oss:20b",
+  "provider": "ollama-local",
+  "prompt_file": "leptos-data/prompts/translate-v6-full.txt",
+  "prompt_sha256": "7a25efc7c24143c29a178b3b35477d9b051ad0fbd9ab2380f8e0ae86c6da9028",
+  "temperature": 0.0,
+  "temp_step": 0.2,
+  "seed": 42,
+  "seed_step": 1,
+  "rounds": 4,
+  "hints": true,
+  "max_error_chars": 4000,
+  "num_ctx": 8192,
+  "num_predict": 4000,
+  "think": "low",
+  "user_reminder": null,
+  "rag": {
+    "enabled": true,
+    "k": 4,
+    "index_version": "v3"
+  },
+  "pair_ids": [
+    "C049"
+  ],
+  "grader": "leptos-grade cargo check, leptos 0.9.0-rc2",
+  "golden_set_version": "v1",
+  "started_at": "2026-12-15T14:44:07.178036+00:00",
+  "finished_at": "2026-12-15T14:44:07.178521+00:00"
+}
