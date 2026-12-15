@@ -80,6 +80,8 @@ Observed from Daniel's `ollama list` on 11 Dec 2026:
 | 18 | `run-306-frontier-google-prompt-v2` | TBD exact model | `translate-v2-no-fence.txt` | Frontier + prompt | Not run |
 | 19 | `run-401-qwen25-tuned-r16-e3-prompt-v1` | Tuned Qwen2.5 adapter | `translate-v1.txt` | Fine-tuning effect vs run-201 | Not run |
 | 20 | `run-402-qwen25-tuned-r16-e3-prompt-v2` | Tuned Qwen2.5 adapter | `translate-v2-no-fence.txt` | Fine-tuning + prompt vs run-202 | Not run |
+| 21 | `run-410-qwen7b-qlora-r16-e3` | Tuned Qwen2.5-Coder-7B QLoRA adapter (r16, 3 epochs, 80 train pairs) | `translate-v6-full.txt` (prompt-only eval) | Fine-tuning effect vs run-810 | **Done: 9/20 (45%)**, prompt-only; run-810 was 8/20 with rag-v2 |
+| 22 | `run-411-leptostuned-prompt-v6full-rag-v3-think-low` | Same adapter via Ollama GGUF (`leptos-tuned`) | `translate-v6-full.txt` + RAG v3, rag-k 4 | Tuned + RAG: apples-to-apples vs run-810 (8/20, rag-v2) | Planned |
 
 ## Prompt-cheat-sheet track (separate from v1/v2 matrix)
 
