@@ -36,7 +36,7 @@ os.makedirs(DRIVE_OUT, exist_ok=True)
 # ## 3 — Config. RUN_ID encodes the recipe; HF repos are placeholders.
 
 # %%
-RUN_ID = "run-003-tuned-r16-e3"
+RUN_ID = "run-410-qwen7b-qlora-r16-e3"
 BASE_MODEL = "unsloth/Qwen2.5-Coder-7B-Instruct"
 HF_ADAPTER_REPO = "YOUR-HF-USERNAME/leptos-translator-lora"
 HF_GGUF_REPO = "YOUR-HF-USERNAME/leptos-translator-gguf"
@@ -46,9 +46,9 @@ LORA_ALPHA = 32
 LORA_DROPOUT = 0.05
 EPOCHS = 3
 LR = 2e-4
-MAX_SEQ_LENGTH = 4096
+MAX_SEQ_LENGTH = 8192
 
-PROMPT = open(os.path.join(DATA, "prompts", "translate-v1.txt")).read()
+PROMPT = open(os.path.join(DATA, "prompts", "translate-v6-full.txt")).read()
 GOLDEN_VERSION = open(os.path.join(DATA, "golden_version.txt")).read().strip()
 
 # %% [markdown]
@@ -84,7 +84,7 @@ manifest = {
     "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     "base_model": BASE_MODEL,
     "golden_set_version": GOLDEN_VERSION,
-    "prompt_file": "leptos-data/prompts/translate-v1.txt",
+    "prompt_file": "leptos-data/prompts/translate-v6-full.txt",
     "config": {"r": LORA_R, "alpha": LORA_ALPHA, "epochs": EPOCHS, "lr": LR,
                "lora_dropout": LORA_DROPOUT, "max_seq_length": MAX_SEQ_LENGTH,
                "n_train_pairs": len(train)},
@@ -132,6 +132,7 @@ from trl import SFTTrainer, SFTConfig
 
 dataset = load_dataset("json", data_files=jsonl_path, split="train")
 
+trainer_kwargs = {"model": model, "train_dataset": dataset}
 if "processing_class" in inspect.signature(SFTTrainer.__init__).parameters:
     trainer_kwargs["processing_class"] = tokenizer
 else:
@@ -215,7 +216,7 @@ def generate(react_src: str) -> str:
                                            add_generation_prompt=True,
                                            return_tensors="pt").to(model.device)
     with torch.no_grad():
-        out = model.generate(inputs, max_new_tokens=1024, do_sample=False,
+        out = model.generate(inputs, max_new_tokens=4000, do_sample=False,
                              pad_token_id=tokenizer.eos_token_id)
     return tokenizer.decode(out[0][inputs.shape[1]:], skip_special_tokens=True)
 

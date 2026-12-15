@@ -26,6 +26,7 @@ Clean model × prompt matrix, updated 11 Dec 2026.
 | 7xx | RAG + prompt combos (index versions) | run-701-gptoss20b-prompt-v5-rag-v2-think-low |
 | 8xx | prompt-only ablations (rag-k 0) | run-801-gptoss20b-prompt-v6a-think-low |
 | 9xx | compiler repair loops | run-901-gptoss20b-prompt-v6-repair |
+| 4xx | fine-tuned (QLoRA) adapter runs | run-410-qwen7b-qlora-r16-e3 |
 
 Rules: one variable per run vs a named baseline; repair-loop runs carry `-repair` and are labelled separately from raw one-shot; never reuse a block/ID.
 
