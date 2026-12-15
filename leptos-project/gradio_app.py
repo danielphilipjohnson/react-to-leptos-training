@@ -55,6 +55,15 @@ def list_models():
         return ["gpt-oss:20b"]
 
 
+def thinking_models():
+    try:
+        tags = requests.get(TAGS_ENDPOINT, timeout=10).json()
+        return {m.get("name") for m in tags.get("models", [])
+                if "thinking" in (m.get("capabilities") or [])}
+    except Exception:
+        return set()
+
+
 def list_pairs():
     pairs = []
     for p in sorted(glob.glob(os.path.join(DATA, "pairs", "*", "pair.json"))):
@@ -84,21 +93,21 @@ def generate(tsx, pair_id, prompt_file, rag_choice, rag_k, model, think_level, n
         idx = get_index(rag_choice)
         context, _ = retrieve_context(idx, tsx, k=rag_k, exclude_pair_id=pair_id or None)
         system = f"{prompt}\n\n{context}"
-    resp = requests.post(
-        ENDPOINT,
-        json={
-            "model": model,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": tsx + "\n\n" + REMINDER},
-            ],
-            "stream": False,
-            "think": think_level,
-            "options": {"temperature": 0.0, "seed": 42, "num_ctx": num_ctx, "num_predict": 3000},
-        },
-        timeout=600,
-    )
-    resp.raise_for_status()
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": tsx + "\n\n" + REMINDER},
+        ],
+        "stream": False,
+        "options": {"temperature": 0.0, "seed": 42, "num_ctx": num_ctx, "num_predict": 3000},
+    }
+    # Ollama 400s if `think` is sent to a model without the "thinking" capability
+    if think_level and model in thinking_models():
+        payload["think"] = think_level
+    resp = requests.post(ENDPOINT, json=payload, timeout=600)
+    if resp.status_code != 200:
+        raise RuntimeError(f"Ollama {resp.status_code}: {resp.text[:300]}")
     answer = resp.json()["message"].get("content") or ""
     return answer, ""
 
@@ -153,7 +162,11 @@ def main():
 
         tsx = gr.TextArea(label="React TSX", lines=14,
                           placeholder="paste App.tsx here (or pick a pair above)")
-        out = gr.Code(label="Leptos output", language="rust", lines=18)
+        try:
+            out = gr.Code(label="Leptos output", language="rust", lines=18)
+        except ValueError:
+            # gradio >= 6 dropped "rust" from gr.Code's language list
+            out = gr.Code(label="Leptos output", lines=18)
         gen_btn = gr.Button("Generate")
         grade_btn = gr.Button("Grade (cargo check)")
         verdict = gr.Textbox(label="Grader verdict", interactive=False)
