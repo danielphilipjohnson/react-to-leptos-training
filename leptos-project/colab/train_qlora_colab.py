@@ -186,7 +186,7 @@ tokenizer.save_pretrained(adapter_dir)
 
 model.push_to_hub(HF_ADAPTER_REPO)
 tokenizer.push_to_hub(HF_ADAPTER_REPO)
-model.push_to_hub_gguf(HF_GGUF_REPO, quantization_method="q4_k_m")
+model.push_to_hub_gguf(HF_GGUF_REPO, tokenizer, quantization_method="q4_k_m")
 
 manifest["status"] = "trained"
 with open(manifest_path, "w") as f:
