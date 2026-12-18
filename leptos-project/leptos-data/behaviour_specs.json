@@ -1,0 +1,1055 @@
+{
+  "C012": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::DoubleCount />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "3 x 2 = 6",
+            "note": "initial render shows count=3 and double=6"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "+1",
+            "note": "+1 button rendered"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('+1')",
+            "note": "click +1 once"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "4 x 2 = 8",
+            "note": "count=4 double=8 after click"
+          }
+        ]
+      }
+    ]
+  },
+  "C013": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::Parent />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Count: 0",
+            "note": "initial count is 0"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Increment",
+            "note": "Increment button rendered"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Increment')",
+            "note": "click Increment"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Count: 1",
+            "note": "count becomes 1 after click"
+          }
+        ]
+      }
+    ]
+  },
+  "C016": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::ProfileForm />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Full name:",
+            "note": "full-name label rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "—",
+            "note": "empty name shows em dash placeholder"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "placeholder=\"First name\"",
+            "note": "first-name input rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "placeholder=\"Last name\"",
+            "note": "last-name input rendered"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input[placeholder='First name'] => Ada",
+            "note": "type first name"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input[placeholder='Last name'] => Lovelace",
+            "note": "type last name"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Full name: Ada Lovelace",
+            "note": "full name composes both fields"
+          }
+        ]
+      }
+    ]
+  },
+  "C020": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::Card title=String::from(\"Hello title\") body=String::from(\"World body\") />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Hello title",
+            "note": "title prop rendered verbatim"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "World body",
+            "note": "body prop rendered verbatim"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "<h2",
+            "note": "title uses h2 element"
+          }
+        ]
+      }
+    ]
+  },
+  "C035": {
+    "renders": [
+      {
+        "name": "formal",
+        "view": "<pair::TitleGreeting name=String::from(\"X\") formal=true />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Good day, X.",
+            "note": "formal=true shows formal greeting"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "<h1",
+            "note": "formal greeting is an h1"
+          }
+        ]
+      },
+      {
+        "name": "casual",
+        "view": "<pair::TitleGreeting name=String::from(\"X\") formal=false />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Hey X!",
+            "note": "formal=false shows casual greeting"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_not_contains",
+            "value": "Good day",
+            "note": "casual variant has no formal greeting"
+          }
+        ]
+      }
+    ]
+  },
+  "C037": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::NavBar />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Home",
+            "note": "Home link rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "About",
+            "note": "About link rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Contact",
+            "note": "Contact link rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "underline",
+            "note": "initially-active Home link has underline class"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('About')",
+            "note": "click About"
+          },
+          {
+            "exec": "browser",
+            "action": "raw_contains",
+            "value": "underline",
+            "note": "About button gets active underline class"
+          }
+        ]
+      }
+    ]
+  },
+  "C040": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::NoteSaver />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "placeholder=\"Draft note\"",
+            "note": "draft textarea rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Save",
+            "note": "Save button rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_not_contains",
+            "value": "Saved:",
+            "note": "no saved confirmation before saving"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "textarea => my draft text",
+            "note": "type a draft"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Save')",
+            "note": "click Save"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Saved: my draft text",
+            "note": "saved confirmation shows draft"
+          }
+        ]
+      }
+    ]
+  },
+  "C041": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::ChipToggle />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "react",
+            "note": "react chip rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "rust",
+            "note": "rust chip rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "wasm",
+            "note": "wasm chip rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "signals",
+            "note": "signals chip rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "bg-slate-900",
+            "note": "initially-selected rust chip has dark class"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('wasm')",
+            "note": "click wasm chip"
+          },
+          {
+            "exec": "browser",
+            "action": "raw_contains",
+            "value": "bg-slate-900",
+            "note": "wasm chip gets dark class when selected"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('wasm')",
+            "note": "click wasm again"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "wasm",
+            "note": "chip still rendered after deselect"
+          }
+        ]
+      }
+    ]
+  },
+  "C042": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::SortToggle />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "1, 3, 4, 7",
+            "note": "initial ascending sort shown"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Sort descending",
+            "note": "button offers descending action initially"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button",
+            "note": "click sort toggle"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "7, 4, 3, 1",
+            "note": "order reverses to descending"
+          }
+        ]
+      }
+    ]
+  },
+  "C047": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::StepForm />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Next",
+            "note": "Next button rendered on step 0"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "disabled",
+            "note": "Next disabled while name empty"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "placeholder=\"Name\"",
+            "note": "name input rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_not_contains",
+            "value": "Hello,",
+            "note": "greeting not shown before advancing"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => Ada",
+            "note": "type name"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Next')",
+            "note": "Next enabled after typing; click"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Hello, Ada!",
+            "note": "step 1 greets by name"
+          }
+        ]
+      }
+    ]
+  },
+  "C049": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::EditableList />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Alpha",
+            "note": "Alpha item rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Beta",
+            "note": "Beta item rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Edit",
+            "note": "Edit buttons rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_not_contains",
+            "value": "Save",
+            "note": "no Save button until editing starts"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "li:has-text('Alpha') button:has-text('Edit')",
+            "note": "click Edit on Alpha"
+          },
+          {
+            "exec": "browser",
+            "action": "raw_contains",
+            "value": "<input",
+            "note": "input appears for edited row"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "li input => Alpha2",
+            "note": "change text"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Save')",
+            "note": "click Save"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Alpha2",
+            "note": "item text updated after save"
+          }
+        ]
+      }
+    ]
+  },
+  "C054": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::EffectDeps />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Count: 1",
+            "note": "initial count is 1"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Last doubled: 2",
+            "note": "initial last-doubled is 2"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Count')",
+            "note": "click count button"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Count: 2",
+            "note": "count increments"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Last doubled: 4",
+            "note": "effect recomputes doubled value"
+          }
+        ]
+      }
+    ]
+  },
+  "C059": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::StatsBar />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "n=2 sum=6 avg=3.0",
+            "note": "initial stats for [2,4]"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "placeholder=\"number\"",
+            "note": "number input rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Add",
+            "note": "Add button rendered"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => 6",
+            "note": "type 6"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Add')",
+            "note": "click Add"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "n=3 sum=12 avg=4.0",
+            "note": "stats update after adding 6"
+          }
+        ]
+      }
+    ]
+  },
+  "C069": {
+    "skip_render": true,
+    "skip_reason": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2).",
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::ResourceFetch />",
+        "steps": [
+          {
+            "exec": "browser",
+            "action": "raw_contains",
+            "value": "placeholder=\"Search\"",
+            "note": "search input rendered"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Loading...",
+            "note": "loading state while fetch pending"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => rust",
+            "note": "type query"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "rust docs",
+            "note": "results reflect latest query"
+          }
+        ]
+      }
+    ]
+  },
+  "C072": {
+    "skip_render": true,
+    "skip_reason": "provide_context/use_context does not propagate to child components under native SSR to_html in 0.9.0-rc2 (verified with minimal repro); requires browser runtime (v2).",
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::ThemeProvider />",
+        "steps": [
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Dark mode",
+            "note": "initial light theme offers Dark mode button"
+          },
+          {
+            "exec": "browser",
+            "action": "raw_contains",
+            "value": "bg-white",
+            "note": "initial container has light classes"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button",
+            "note": "click theme toggle"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Light mode",
+            "note": "label swaps after toggle"
+          },
+          {
+            "exec": "browser",
+            "action": "raw_contains",
+            "value": "bg-slate-900",
+            "note": "container flips to dark classes"
+          }
+        ]
+      }
+    ]
+  },
+  "C078": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::IntervalTimer />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "0s",
+            "note": "initial seconds display is 0s"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Start",
+            "note": "Start button rendered initially"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Reset",
+            "note": "Reset button rendered"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Start')",
+            "note": "click Start"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "1s",
+            "note": "seconds increment after ~1s"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Stop')",
+            "note": "click Stop"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Reset')",
+            "note": "click Reset"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "0s",
+            "note": "reset returns to 0s"
+          }
+        ]
+      }
+    ]
+  },
+  "C085": {
+    "notes": "Corpus discrepancies found during harness authoring: (1) NL spec says filter 'a' -> 2 of 4, but React source yields 3 of 4 (Banana, apple, date all contain 'a'); (2) golden lib.rs sorts with Rust byte-order (Banana, Cherry, apple, date) while React uses localeCompare (apple, Banana, Cherry, date) — initial ORDER differs, count does not. SSR steps assert order-independent facts only.",
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::FilterSortCount />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "4 of 4",
+            "note": "initial count shows all 4 items"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Banana",
+            "note": "Banana rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "apple",
+            "note": "apple rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Cherry",
+            "note": "Cherry rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "date",
+            "note": "date rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "A-Z",
+            "note": "sort button shows A-Z initially"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "placeholder=\"Filter\"",
+            "note": "filter input rendered"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => a",
+            "note": "type filter 'a'"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "3 of 4",
+            "note": "3 items match 'a' (NL spec says 2 — discrepancy)"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('A-Z')",
+            "note": "toggle sort direction"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Z-A",
+            "note": "button label flips to Z-A"
+          }
+        ]
+      }
+    ]
+  },
+  "C089": {
+    "skip_render": true,
+    "skip_reason": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2).",
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::SearchResults />",
+        "steps": [
+          {
+            "exec": "browser",
+            "action": "raw_contains",
+            "value": "placeholder=\"Search...\"",
+            "note": "search input rendered"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => rust",
+            "note": "type query 'rust'"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Searching...",
+            "note": "searching indicator while pending"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "rust result A",
+            "note": "results arrive for query"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => ",
+            "note": "clear query"
+          },
+          {
+            "exec": "browser",
+            "action": "text_not_contains",
+            "value": "rust result A",
+            "note": "clearing query removes results"
+          }
+        ]
+      }
+    ]
+  },
+  "C093": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::Wizard />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "placeholder=\"Email\"",
+            "note": "email input rendered on step 0"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Next",
+            "note": "Next button rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "disabled",
+            "note": "Next disabled until email valid"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_not_contains",
+            "value": "Done:",
+            "note": "done panel not shown initially"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => not-an-email",
+            "note": "type invalid email"
+          },
+          {
+            "exec": "browser",
+            "action": "raw_contains",
+            "value": "disabled",
+            "note": "Next still disabled for invalid email"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => a@b.co",
+            "note": "type valid email"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Next')",
+            "note": "advance to name step"
+          },
+          {
+            "exec": "browser",
+            "action": "raw_contains",
+            "value": "placeholder=\"Name\"",
+            "note": "name input on step 1"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => Ada",
+            "note": "type name (>=2 chars)"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Next')",
+            "note": "advance to done step"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "Done: Ada (a@b.co)",
+            "note": "done panel summarizes inputs"
+          }
+        ]
+      }
+    ]
+  },
+  "C096": {
+    "renders": [
+      {
+        "name": "default",
+        "view": "<pair::MiniTodo />",
+        "steps": [
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "placeholder=\"New todo\"",
+            "note": "todo input rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "Add",
+            "note": "Add button rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "all",
+            "note": "all filter rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "active",
+            "note": "active filter rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_contains",
+            "value": "done",
+            "note": "done filter rendered"
+          },
+          {
+            "exec": "ssr",
+            "action": "raw_contains",
+            "value": "underline",
+            "note": "initially-active 'all' filter underlined"
+          },
+          {
+            "exec": "ssr",
+            "action": "text_not_contains",
+            "value": "line-through",
+            "note": "no completed todos initially"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => task one",
+            "note": "type first todo"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Add')",
+            "note": "add first todo"
+          },
+          {
+            "exec": "browser",
+            "action": "type",
+            "value": "input => task two",
+            "note": "type second todo"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('Add')",
+            "note": "add second todo"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "task one",
+            "note": "first todo listed"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "task two",
+            "note": "second todo listed"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('done')",
+            "note": "switch to done filter"
+          },
+          {
+            "exec": "browser",
+            "action": "text_not_contains",
+            "value": "task one",
+            "note": "done filter hides active todos"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('active')",
+            "note": "switch to active filter"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "task one",
+            "note": "active filter shows todos"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "input[type=checkbox]",
+            "note": "check first todo"
+          },
+          {
+            "exec": "browser",
+            "action": "click",
+            "value": "button:has-text('done')",
+            "note": "switch to done filter"
+          },
+          {
+            "exec": "browser",
+            "action": "text_contains",
+            "value": "task one",
+            "note": "done filter shows checked todo"
+          }
+        ]
+      }
+    ]
+  }
+}
