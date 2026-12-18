@@ -10,7 +10,9 @@
 import os, shutil, subprocess, sys, glob, json
 
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "unsloth"], check=True)
-subprocess.run(["git", "clone", "-q", "https://github.com/danielphilipjohnson/react-to-leptos-training.git",
+subprocess.run(["rm", "-rf", "/content/repo"])
+subprocess.run(["git", "clone", "-q", "-b", "vibe/qlora-round1-ragtrain-e237a8",
+                  "https://github.com/danielphilipjohnson/react-to-leptos-training.git",
                   "/content/repo"], check=True)
 ROOT = "/content/repo/leptos-project"
 DATA = os.path.join(ROOT, "leptos-data")
