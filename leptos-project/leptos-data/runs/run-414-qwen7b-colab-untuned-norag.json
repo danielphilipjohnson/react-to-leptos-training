@@ -1,0 +1,11 @@
+{
+  "run_id": "run-414-qwen7b-colab-untuned-norag",
+  "status": "done",
+  "model": "unsloth/Qwen2.5-Coder-7B-Instruct",
+  "provider": "huggingface-colab-unsloth",
+  "prompt_file": "leptos-data/prompts/translate-v6-full.txt",
+  "rag_k": 0,
+  "temperature": 0.0,
+  "split": "heldout",
+  "grader": "leptos-grade cargo check, leptos 0.9.0-rc2"
+}
