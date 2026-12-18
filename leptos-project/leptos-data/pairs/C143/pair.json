@@ -1,0 +1,19 @@
+{
+  "id": "C143",
+  "tier": "T3",
+  "title": "ReducerCounter",
+  "tags": [
+    "signal",
+    "event",
+    "reducer"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C143/App.tsx",
+  "leptos_golden": "pairs/C143/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 38,
+  "notes": "useReducer -> pure reducer fn + Action enum + signal. reducer(state, action) matches on action to compute next state; event handlers call set_count.update(|c| *c = reducer(*c, Action::X)). Dispatch inlined per handler (a shared dispatch closure would be moved multiple times — Callbacks would be needed for a shared dispatcher)."
+}

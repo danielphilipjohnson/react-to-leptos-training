@@ -1,0 +1,21 @@
+{
+  "id": "C142",
+  "tier": "T5",
+  "title": "ChatUI",
+  "tags": [
+    "signal",
+    "list",
+    "input",
+    "event",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C142/App.tsx",
+  "leptos_golden": "pairs/C142/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 48,
+  "notes": "Chat panel: scrollable fixed-height message area + input + Send/Clear. Messages keyed by incrementing id; display text prefixed with sequence number. Send on Enter or click; empty trimmed input rejected. Empty state via Show/fallback with For inside fallback. Auto-scroll omitted (would need noderef + web-sys)."
+}

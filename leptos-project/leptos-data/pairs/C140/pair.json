@@ -1,0 +1,20 @@
+{
+  "id": "C140",
+  "tier": "T4",
+  "title": "CustomHook",
+  "tags": [
+    "signal",
+    "callback",
+    "props",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C140/App.tsx",
+  "leptos_golden": "pairs/C140/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 37,
+  "notes": "Hooks-as-functions pattern: use_counter(initial) is a plain fn returning (ReadSignal, Callback, Callback). Each CounterWidget calls it independently — logic shared, state NOT shared (each call creates fresh signals in the component's reactive owner). Callbacks invoked via .run(()). Foundation for the pre-converted hooks library concept."
+}
