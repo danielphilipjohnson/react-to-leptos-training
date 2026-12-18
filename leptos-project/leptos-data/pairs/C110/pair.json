@@ -1,0 +1,23 @@
+{
+  "id": "C110",
+  "tier": "T4",
+  "title": "AsyncTodoFetch",
+  "tags": [
+    "async",
+    "resource",
+    "signal",
+    "list",
+    "checkbox",
+    "input",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C110/App.tsx",
+  "leptos_golden": "pairs/C110/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 89,
+  "notes": "Fetch todos on mount with loading state. AsyncDerived simulates fetch; Effect syncs result into todos signal for local mutations (toggle/add). Loading shown via Show when AsyncDerived pending. Error/retry pattern simplified: retry_count signal would re-trigger AsyncDerived."
+}

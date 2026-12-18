@@ -1,0 +1,23 @@
+{
+  "id": "C111",
+  "tier": "T3",
+  "title": "FilterableSearch",
+  "tags": [
+    "async",
+    "resource",
+    "memo",
+    "list",
+    "input",
+    "select",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C111/App.tsx",
+  "leptos_golden": "pairs/C111/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 63,
+  "notes": "Fetch list once, then filter by text input + category dropdown. AsyncDerived loads items; Memos for categories (dedup), filtered (text+category match), and total count. 'N of M' display. Empty state Show when filtered is empty but total > 0."
+}

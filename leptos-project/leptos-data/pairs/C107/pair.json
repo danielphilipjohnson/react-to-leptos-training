@@ -1,0 +1,22 @@
+{
+  "id": "C107",
+  "tier": "T2",
+  "title": "TodoCheckboxList",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "input",
+    "checkbox",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C107/App.tsx",
+  "leptos_golden": "pairs/C107/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 62,
+  "notes": "Todo list with checkbox toggle (strikethrough via dynamic class), add on Enter keydown, delete per item, footer count of remaining. Tuple vec (id, text, done); For loop with keyed items; on:keydown checks ev.key() == \"Enter\"."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "C102",
+  "tier": "T3",
+  "title": "PaginatedResults",
+  "tags": [
+    "async",
+    "resource",
+    "memo",
+    "list",
+    "disabled"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C102/App.tsx",
+  "leptos_golden": "pairs/C102/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 47,
+  "notes": "Fetch-once-then-paginate. AsyncDerived loads full list once; Memo slices visible page; Prev/Next disabled at bounds via page signal. 'Page X of Y' uses page+1 and pages Memo."
+}

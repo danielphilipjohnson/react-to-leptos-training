@@ -1,0 +1,20 @@
+{
+  "id": "C112",
+  "tier": "T3",
+  "title": "OnboardingWizard",
+  "tags": [
+    "signal",
+    "memo",
+    "conditional",
+    "style"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C112/App.tsx",
+  "leptos_golden": "pairs/C112/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 92,
+  "notes": "3-step onboarding with progress bar (width % via Memo on step), 'Step X of Y' text, Back button (conditional on step > 0), Next/Finish swap at last step, Skip link jumps to done. Done flag swaps entire view via Show fallback."
+}

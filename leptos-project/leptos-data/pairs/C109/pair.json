@@ -1,0 +1,23 @@
+{
+  "id": "C109",
+  "tier": "T4",
+  "title": "DraftNotes",
+  "tags": [
+    "signal",
+    "memo",
+    "effect",
+    "storage",
+    "list",
+    "conditional",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C109/App.tsx",
+  "leptos_golden": "pairs/C109/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 110,
+  "notes": "Notes app with sidebar list + editor. localStorage persistence via Effect writing serialized notes on change (simple colon-delimited format, no serde). Note struct with id/title/body; selected_id Option signal; Show for empty state vs editor."
+}
