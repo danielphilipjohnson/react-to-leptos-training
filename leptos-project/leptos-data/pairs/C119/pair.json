@@ -1,0 +1,20 @@
+{
+  "id": "C119",
+  "tier": "T3",
+  "title": "CallbackChain",
+  "tags": [
+    "signal",
+    "props",
+    "callback",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C119/App.tsx",
+  "leptos_golden": "pairs/C119/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 48,
+  "notes": "Typed Callback props parent->child. Callback::new(move |color: String| ...) with exactly one arg; invoked via .run(value). Two child components each receive a different callback. Callback<()> for no-arg reset uses unit type."
+}

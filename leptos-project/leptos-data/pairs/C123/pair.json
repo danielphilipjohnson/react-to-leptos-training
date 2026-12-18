@@ -1,0 +1,21 @@
+{
+  "id": "C123",
+  "tier": "T3",
+  "title": "QuantitySelector",
+  "tags": [
+    "signal",
+    "memo",
+    "event",
+    "disabled",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C123/App.tsx",
+  "leptos_golden": "pairs/C123/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 48,
+  "notes": "Quantity stepper with bounds clamping (1..10), preset buttons, and derived line total. at_min/at_max Memos drive both disabled states and the Max reached hint. Preset buttons set value directly. Total Memo: qty * fixed unit price, formatted {:.2}."
+}

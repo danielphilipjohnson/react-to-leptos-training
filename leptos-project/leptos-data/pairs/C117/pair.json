@@ -1,0 +1,22 @@
+{
+  "id": "C117",
+  "tier": "T3",
+  "title": "ShowFallbackEdit",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "conditional",
+    "input",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C117/App.tsx",
+  "leptos_golden": "pairs/C117/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 57,
+  "notes": "Inline edit via Show/fallback per row. Key ownership pattern: text_for_edit cloned BEFORE the fallback closure so the Rename on:click can capture it (avoids E0525 FnOnce). editing_id Option signal tracks which row is editing; each row independent."
+}

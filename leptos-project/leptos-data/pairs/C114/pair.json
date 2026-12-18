@@ -1,0 +1,21 @@
+{
+  "id": "C114",
+  "tier": "T3",
+  "title": "CountdownTimer",
+  "tags": [
+    "signal",
+    "effect",
+    "timer",
+    "disabled",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C114/App.tsx",
+  "leptos_golden": "pairs/C114/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 38,
+  "notes": "Countdown variant of interval timer (C078/C080 are count-up). set_interval with saturating_sub, auto-stops at zero via effect guard. Done! text replaces number at zero. Pause/Resume disabled at zero. Reset restores initial state."
+}
