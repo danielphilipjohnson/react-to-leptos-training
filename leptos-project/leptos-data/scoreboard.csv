@@ -541,3 +541,23 @@ C085,run-410-qwen7b-qlora-r16-e3,fail,,0,"tuned qwen7b qlora r16 e3, prompt-only
 C089,run-410-qwen7b-qlora-r16-e3,fail,,0,"tuned qwen7b qlora r16 e3, prompt-only eval (no RAG); baseline run-810=8/20 with rag-v2"
 C093,run-410-qwen7b-qlora-r16-e3,pass,,1,"tuned qwen7b qlora r16 e3, prompt-only eval (no RAG); baseline run-810=8/20 with rag-v2"
 C096,run-410-qwen7b-qlora-r16-e3,fail,,0,"tuned qwen7b qlora r16 e3, prompt-only eval (no RAG); baseline run-810=8/20 with rag-v2"
+C012,run-811-qwen7b-prompt-v6full-think-low,pass,,1,
+C013,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C016,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C020,run-811-qwen7b-prompt-v6full-think-low,pass,,1,
+C035,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C037,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C040,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C041,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C042,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C047,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C049,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C054,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C059,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C069,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C072,run-811-qwen7b-prompt-v6full-think-low,pass,,1,
+C078,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C085,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C089,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
+C093,run-811-qwen7b-prompt-v6full-think-low,pass,,1,
+C096,run-811-qwen7b-prompt-v6full-think-low,fail,,0,
