@@ -7,10 +7,18 @@
     "form",
     "input"
   ],
+  "concepts": [
+    "forms",
+    "input-handling",
+    "state-management"
+  ],
+  "difficulty": "foundational",
   "golden_set_version": "v1",
   "react_source": "pairs/C016/App.tsx",
   "leptos_golden": "pairs/C016/lib.rs",
   "compile_status": "pass",
+  "verified": true,
+  "compiler_version": "leptos-0.9.0-rc2",
   "behaviour_test": "type 'Ada'/'Lovelace' -> 'Full name: Ada Lovelace'; empty -> em dash",
   "split": "heldout",
   "source": "handwritten",

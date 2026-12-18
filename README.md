@@ -21,6 +21,7 @@ leptos-project/
 ├── run_baseline.py          # local baseline generation (Ollama)
 ├── grade_run.py             # cargo-check grading -> scoreboard + summary
 ├── verify_goldens.py        # cargo-check all 146 golden lib.rs files
+├── dataset_metadata.py      # migrate, validate, and analyse pair metadata
 ├── behaviour_harness.py     # v0 behaviour checks (static regex) for held-out 20
 ├── behaviour_v1.py          # v1 behaviour harness: native SSR execution + structured specs
 ├── leptos-behaviour/        # v1 execution crate (leptos ssr feature; see docs/BEHAVIOUR_V1.md)
@@ -33,7 +34,7 @@ leptos-project/
 
 ## Corpus
 
-146 handwritten pairs (`pairs/C001`–`C146`), each with a React source, a gate-verified Leptos golden, and a manifest (`pair.json`: tier, tags, split, behaviour-test spec, translation notes). The 20 held-out pairs (frozen 2026-12-08, tiers T1–T5) are the referee; the 126 train pairs are never evaluated on. All 146 goldens pass `cargo check` against leptos `0.9.0-rc2`.
+146 handwritten pairs (`pairs/C001`–`C146`), each with a React source, a gate-verified Leptos golden, and a manifest (`pair.json`: tier, tags, normalized concepts, difficulty, split, verification, compiler pin, behaviour-test spec, translation notes). The 20 held-out pairs (frozen 2026-12-08, tiers T1–T5) are the referee; the 126 train pairs are never evaluated on. All 146 goldens pass `cargo check` against leptos `0.9.0-rc2`.
 
 ## Quickstart
 
@@ -67,6 +68,18 @@ python3 leptos-project/behaviour_v1.py run-701-gptoss20b-prompt-v5-rag-v2-think-
 #    see leptos-project/docs/GRADIO_APP.md
 python3 leptos-project/gradio_app.py
 ```
+
+## Dataset metadata
+
+Pair manifests include normalized `concepts`, `difficulty`, `verified`, and `compiler_version` alongside the original tags. Migrate new pairs, validate the corpus, or generate split-aware concept/difficulty coverage reports:
+
+```bash
+python3 leptos-project/dataset_metadata.py migrate
+python3 leptos-project/dataset_metadata.py check
+python3 leptos-project/dataset_metadata.py report
+```
+
+See [the metadata schema](leptos-project/docs/DATASET_SCHEMA.md) for the taxonomy, mapping rules, and current train/held-out coverage gaps.
 
 ## Scoreboard
 

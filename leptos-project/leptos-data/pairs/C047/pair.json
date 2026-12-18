@@ -8,10 +8,19 @@
     "input",
     "disabled"
   ],
+  "concepts": [
+    "conditional-rendering",
+    "input-handling",
+    "interaction-state",
+    "state-management"
+  ],
+  "difficulty": "intermediate",
   "golden_set_version": "v1",
   "react_source": "pairs/C047/App.tsx",
   "leptos_golden": "pairs/C047/lib.rs",
   "compile_status": "pass",
+  "verified": true,
+  "compiler_version": "leptos-0.9.0-rc2",
   "behaviour_test": "Next disabled when empty; type name -> Next -> 'Hello, <name>!'",
   "split": "heldout",
   "source": "handwritten",

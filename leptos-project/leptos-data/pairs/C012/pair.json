@@ -7,10 +7,17 @@
     "memo",
     "derived"
   ],
+  "concepts": [
+    "derived-state",
+    "state-management"
+  ],
+  "difficulty": "foundational",
   "golden_set_version": "v1",
   "react_source": "pairs/C012/App.tsx",
   "leptos_golden": "pairs/C012/lib.rs",
   "compile_status": "pass",
+  "verified": true,
+  "compiler_version": "leptos-0.9.0-rc2",
   "behaviour_test": "click +1 once -> '4 x 2 = 8' (was '3 x 2 = 6')",
   "split": "heldout",
   "source": "handwritten",

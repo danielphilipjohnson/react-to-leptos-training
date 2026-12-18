@@ -10,10 +10,21 @@
     "input",
     "conditional"
   ],
+  "concepts": [
+    "async",
+    "conditional-rendering",
+    "input-handling",
+    "resource",
+    "side-effects",
+    "timers"
+  ],
+  "difficulty": "advanced",
   "golden_set_version": "v1",
   "react_source": "pairs/C103/App.tsx",
   "leptos_golden": "pairs/C103/lib.rs",
   "compile_status": "pass",
+  "verified": true,
+  "compiler_version": "leptos-0.9.0-rc2",
   "behaviour_test": null,
   "split": "train",
   "source": "handwritten",

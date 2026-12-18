@@ -11,10 +11,21 @@
     "select",
     "conditional"
   ],
+  "concepts": [
+    "async",
+    "conditional-rendering",
+    "derived-state",
+    "input-handling",
+    "list-rendering",
+    "resource"
+  ],
+  "difficulty": "intermediate",
   "golden_set_version": "v1",
   "react_source": "pairs/C111/App.tsx",
   "leptos_golden": "pairs/C111/lib.rs",
   "compile_status": "pass",
+  "verified": true,
+  "compiler_version": "leptos-0.9.0-rc2",
   "behaviour_test": null,
   "split": "train",
   "source": "handwritten",
