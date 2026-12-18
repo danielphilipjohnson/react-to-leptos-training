@@ -1,0 +1,22 @@
+{
+  "id": "C141",
+  "tier": "T5",
+  "title": "KanbanBoard",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "event",
+    "disabled",
+    "props"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C141/App.tsx",
+  "leptos_golden": "pairs/C141/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 71,
+  "notes": "Multi-column board: single signal of Vec<Vec<(id, text)>> (3 columns). Column child component receives board signal pair as props (signals are Copy — shared across all three columns). Move = remove from source vec + push to target vec inside set_board.update. Bounds disabled via col == 0 / col == 2. Count Memo per column."
+}

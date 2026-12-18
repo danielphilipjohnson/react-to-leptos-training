@@ -1,0 +1,21 @@
+{
+  "id": "C139",
+  "tier": "T4",
+  "title": "RenderPropList",
+  "tags": [
+    "props",
+    "callback",
+    "list",
+    "class",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C139/App.tsx",
+  "leptos_golden": "pairs/C139/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 40,
+  "notes": "Render-prop pattern: child RenderList owns list structure; parent owns presentation via render_item Callback<(String, usize), AnyView>. Callback invoked with .run((item, idx)); result is AnyView via .into_any(). Parent's bold signal captured by the render callback, so styling stays reactive while list logic stays in child."
+}

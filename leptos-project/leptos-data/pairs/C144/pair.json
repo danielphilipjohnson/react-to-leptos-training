@@ -1,0 +1,19 @@
+{
+  "id": "C144",
+  "tier": "T3",
+  "title": "PreviousValue",
+  "tags": [
+    "signal",
+    "effect",
+    "derived"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C144/App.tsx",
+  "leptos_golden": "pairs/C144/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 25,
+  "notes": "usePrevious pattern. React uses useRef + useEffect; Leptos uses Effect return-value threading: Effect::new(move |prev: Option<i32>| { ...; v }) — the returned value is passed back as prev on the next run, so the effect stores the prior value into the previous signal before returning the current one."
+}

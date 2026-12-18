@@ -1,0 +1,21 @@
+{
+  "id": "C137",
+  "tier": "T4",
+  "title": "RecursiveTree",
+  "tags": [
+    "recursion",
+    "signal",
+    "conditional",
+    "event",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C137/App.tsx",
+  "leptos_golden": "pairs/C137/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 46,
+  "notes": "Recursive component: Node renders child Node instances. KEY PATTERN: recursive components must return AnyView (not impl IntoView) — impl Trait creates an unresolvable recursive opaque type (E0720); .into_any() erases the type so recursion compiles. Each instance owns its open signal. Indentation via style:margin-left scaled by depth prop."
+}

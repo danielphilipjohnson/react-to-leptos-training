@@ -15,12 +15,12 @@ leptos-project/
 │   ├── golden_version.txt   # pinned golden-set version
 │   ├── scoreboard.csv       # append-only, one row per (pair, run)
 │   ├── prompts/translate-v1.txt   # pinned prompt — identical for all runs
-│   ├── pairs/C001..C136/    # 136 pairs: App.tsx + lib.rs + pair.json (116 train / 20 held-out, frozen)
+│   ├── pairs/C001..C146/    # 146 pairs: App.tsx + lib.rs + pair.json (126 train / 20 held-out, frozen)
 │   ├── runs/                # one manifest per run (written before generation)
 │   └── results/             # model outputs + per-run summary.json
 ├── run_baseline.py          # local baseline generation (Ollama)
 ├── grade_run.py             # cargo-check grading -> scoreboard + summary
-├── verify_goldens.py        # cargo-check all 136 golden lib.rs files
+├── verify_goldens.py        # cargo-check all 146 golden lib.rs files
 ├── rag/                     # RAG v0: build_rag_index.py + rag_query.py over book chunks + 80 train pairs
 │   └── leptos-data/rag/     # index-v0.json, manifest.json, book/ (vendored Leptos book chapters)
 └── colab/
@@ -30,12 +30,12 @@ leptos-project/
 
 ## Corpus
 
-136 handwritten pairs (`pairs/C001`–`C136`), each with a React source, a gate-verified Leptos golden, and a manifest (`pair.json`: tier, tags, split, behaviour-test spec, translation notes). The 20 held-out pairs (frozen 2026-12-08, tiers T1–T5) are the referee; the 116 train pairs are never evaluated on. All 136 goldens pass `cargo check` against leptos `0.9.0-rc2`.
+146 handwritten pairs (`pairs/C001`–`C146`), each with a React source, a gate-verified Leptos golden, and a manifest (`pair.json`: tier, tags, split, behaviour-test spec, translation notes). The 20 held-out pairs (frozen 2026-12-08, tiers T1–T5) are the referee; the 126 train pairs are never evaluated on. All 146 goldens pass `cargo check` against leptos `0.9.0-rc2`.
 
 ## Quickstart
 
 ```bash
-# 1. Verify the goldens pass the gate (expected 136/136)
+# 1. Verify the goldens pass the gate (expected 146/146)
 python3 leptos-project/verify_goldens.py
 cat leptos-project/leptos-data/results/golden-v1-verify/summary.json
 
