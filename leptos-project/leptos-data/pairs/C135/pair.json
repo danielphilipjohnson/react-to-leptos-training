@@ -1,0 +1,23 @@
+{
+  "id": "C135",
+  "tier": "T4",
+  "title": "ComplexValidator",
+  "tags": [
+    "signal",
+    "memo",
+    "form",
+    "input",
+    "conditional",
+    "disabled",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C135/App.tsx",
+  "leptos_golden": "pairs/C135/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 105,
+  "notes": "Multi-field validation with touched state. Each field has its own error Memo + touched signal. Errors shown only after on:blur sets touched. Input border turns red when touched AND has error (dynamic class). all_valid Memo combines all four error Memos + non-empty checks for submit disabled."
+}

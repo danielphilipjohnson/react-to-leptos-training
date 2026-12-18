@@ -1,0 +1,22 @@
+{
+  "id": "C131",
+  "tier": "T2",
+  "title": "DerivedState",
+  "tags": [
+    "signal",
+    "memo",
+    "derived",
+    "list",
+    "input",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C131/App.tsx",
+  "leptos_golden": "pairs/C131/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 65,
+  "notes": "Multiple derived Memos from one source: sum, avg, min, max all computed from numbers signal. Empty state via Show/fallback. Add on Enter or button click. Remove last via Vec::pop. Chips rendered with For loop."
+}

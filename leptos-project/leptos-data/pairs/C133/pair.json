@@ -1,0 +1,21 @@
+{
+  "id": "C133",
+  "tier": "T3",
+  "title": "ContextMenu",
+  "tags": [
+    "signal",
+    "conditional",
+    "event",
+    "timer",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C133/App.tsx",
+  "leptos_golden": "pairs/C133/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 55,
+  "notes": "Dropdown menu with toggle open state. Menu items via collect_view over array. Click action sets toast + closes menu + auto-hides toast after 2s via set_timeout. Absolute positioning below trigger. Outside-click close simplified (Leptos version uses toggle only; React uses document listener)."
+}

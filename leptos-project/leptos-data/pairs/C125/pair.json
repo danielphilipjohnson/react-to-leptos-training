@@ -1,0 +1,22 @@
+{
+  "id": "C125",
+  "tier": "T4",
+  "title": "PollingStatus",
+  "tags": [
+    "signal",
+    "effect",
+    "timer",
+    "async",
+    "resource",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C125/App.tsx",
+  "leptos_golden": "pairs/C125/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 40,
+  "notes": "Polling pattern: set_interval + AsyncDerived combined. tick signal drives AsyncDerived re-fetch; Effect syncs result into status signal. Polling pause via effect guard on polling signal. Last-updated shown via Show when non-empty."
+}

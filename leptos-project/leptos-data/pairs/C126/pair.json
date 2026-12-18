@@ -1,0 +1,22 @@
+{
+  "id": "C126",
+  "tier": "T4",
+  "title": "SearchWithAbort",
+  "tags": [
+    "async",
+    "resource",
+    "memo",
+    "input",
+    "conditional",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C126/App.tsx",
+  "leptos_golden": "pairs/C126/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 45,
+  "notes": "Stale-query cancellation. React uses AbortController; Leptos AsyncDerived cancels stale work by construction — when query changes, the previous async block is dropped and a new one starts. searching Memo: query non-empty AND results pending. show_empty Memo: query non-empty AND results resolved empty."
+}

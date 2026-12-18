@@ -1,0 +1,20 @@
+{
+  "id": "C134",
+  "tier": "T4",
+  "title": "MultiResource",
+  "tags": [
+    "async",
+    "resource",
+    "conditional",
+    "signal"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C134/App.tsx",
+  "leptos_golden": "pairs/C134/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 63,
+  "notes": "Two independent AsyncDerived sources sharing a refresh_key signal. Each has its own loading state via Show when .get().is_none(). Refresh button increments key, re-triggering both. Independent loading skeletons — one resolving doesn't block the other."
+}
