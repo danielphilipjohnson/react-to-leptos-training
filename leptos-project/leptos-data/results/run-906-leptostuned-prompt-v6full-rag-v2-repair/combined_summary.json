@@ -1,0 +1,20 @@
+{
+  "run_id": "run-906-leptostuned-prompt-v6full-rag-v2-repair",
+  "source_run_id": "run-411-leptostuned-prompt-v6full-rag-v2-think-low",
+  "protocol": "compile@1 + up to 4 repair round(s); not comparable to compile@1",
+  "source_pass": 6,
+  "repaired_pass": 5,
+  "total": 20,
+  "combined": "11/20",
+  "still_failing": [
+    "C035",
+    "C042",
+    "C047",
+    "C049",
+    "C059",
+    "C069",
+    "C089",
+    "C093",
+    "C096"
+  ]
+}

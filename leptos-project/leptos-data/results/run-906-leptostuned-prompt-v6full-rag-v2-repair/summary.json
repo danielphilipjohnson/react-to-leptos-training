@@ -1,0 +1,79 @@
+{
+  "run_id": "run-906-leptostuned-prompt-v6full-rag-v2-repair",
+  "overall": "5/14",
+  "compile_pct": 35.7,
+  "per_tier": {
+    "T1": {
+      "pass": 1,
+      "total": 1,
+      "pct": 100.0
+    },
+    "T2": {
+      "pass": 2,
+      "total": 4,
+      "pct": 50.0
+    },
+    "T3": {
+      "pass": 0,
+      "total": 3,
+      "pct": 0.0
+    },
+    "T4": {
+      "pass": 2,
+      "total": 3,
+      "pct": 66.7
+    },
+    "T5": {
+      "pass": 0,
+      "total": 3,
+      "pct": 0.0
+    }
+  },
+  "failures": [
+    {
+      "pair_id": "C035",
+      "tier": "T2",
+      "error": "error[E0525]: expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`"
+    },
+    {
+      "pair_id": "C042",
+      "tier": "T2",
+      "error": "error: unknown start of token: `"
+    },
+    {
+      "pair_id": "C047",
+      "tier": "T3",
+      "error": "error: prefix `white` is unknown"
+    },
+    {
+      "pair_id": "C049",
+      "tier": "T3",
+      "error": "error[E0425]: cannot find value `set_items` in this scope"
+    },
+    {
+      "pair_id": "C059",
+      "tier": "T3",
+      "error": "error: unexpected closing delimiter: `}`"
+    },
+    {
+      "pair_id": "C069",
+      "tier": "T4",
+      "error": "error[E0308]: mismatched types"
+    },
+    {
+      "pair_id": "C089",
+      "tier": "T5",
+      "error": "error[E0507]: cannot move out of `q_value`, a captured variable in an `Fn` closure"
+    },
+    {
+      "pair_id": "C093",
+      "tier": "T5",
+      "error": "error[E0308]: `if` and `else` have incompatible types"
+    },
+    {
+      "pair_id": "C096",
+      "tier": "T5",
+      "error": "error[E0308]: mismatched types"
+    }
+  ]
+}
