@@ -242,7 +242,7 @@ def chat(args, system_prompt, user, temperature, seed):
                 {"role": "user", "content": user},
             ],
             "stream": False,
-            "think": args.think_level,
+            "think": (args.think_level if args.think_level != "off" else False),
             "options": {
                 "temperature": temperature,
                 "seed": seed,
@@ -310,7 +310,7 @@ def main() -> int:
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--model", default="gpt-oss:20b")
     ap.add_argument("--prompt", default="translate-v6-ownership.txt")
-    ap.add_argument("--think-level", choices=["low", "medium", "high"], default="low")
+    ap.add_argument("--think-level", choices=["low", "medium", "high", "off"], default="low", help="'off' sends think=false (for GGUF models whose template lacks thinking support)")
     ap.add_argument("--temperature", type=float, default=0.0, help="temperature of round 1")
     ap.add_argument("--temp-step", type=float, default=0.2, help="added per retry round (capped at 1.0)")
     ap.add_argument("--seed", type=int, default=42)
@@ -408,7 +408,7 @@ def main() -> int:
         "max_error_chars": args.max_error_chars,
         "num_ctx": args.num_ctx,
         "num_predict": args.num_predict,
-        "think": args.think_level,
+        "think": (args.think_level if args.think_level != "off" else False),
         "user_reminder": args.user_reminder or None,
         "rag": {
             "enabled": args.rag_k > 0,
