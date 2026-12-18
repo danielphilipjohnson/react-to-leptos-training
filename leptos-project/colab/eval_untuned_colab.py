@@ -32,6 +32,7 @@ manifest = {
     "temperature": 0.0, "split": "heldout",
     "grader": "leptos-grade cargo check, leptos 0.9.0-rc2",
 }
+os.makedirs(os.path.join(DATA, "runs"), exist_ok=True)
 manifest_path = os.path.join(DATA, "runs", f"{RUN_ID}.json")
 with open(manifest_path, "w") as f:
     json.dump(manifest, f, indent=2)
