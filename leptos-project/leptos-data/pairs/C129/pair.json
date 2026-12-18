@@ -1,0 +1,19 @@
+{
+  "id": "C129",
+  "tier": "T1",
+  "title": "AttrBinding",
+  "tags": [
+    "signal",
+    "attr",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C129/App.tsx",
+  "leptos_golden": "pairs/C129/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 47,
+  "notes": "Dynamic attribute binding: src=, alt=, title= each accept a closure returning the signal value. Three independent signals each bound to a different attribute. Reset button restores all three. Demonstrates reactive attribute binding beyond class/value."
+}

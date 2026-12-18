@@ -1,0 +1,22 @@
+{
+  "id": "C128",
+  "tier": "T2",
+  "title": "ControlledInput",
+  "tags": [
+    "signal",
+    "memo",
+    "input",
+    "controlled",
+    "event",
+    "class"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C128/App.tsx",
+  "leptos_golden": "pairs/C128/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 44,
+  "notes": "Fully controlled input: prop:value + on:input. Parent displays transformed value via Memo (uppercase toggle affects display only, not raw input). maxlength attribute enforced. Clear button resets signal. Toggle button dynamic class."
+}

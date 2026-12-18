@@ -1,0 +1,22 @@
+{
+  "id": "C132",
+  "tier": "T3",
+  "title": "StorageDraft",
+  "tags": [
+    "signal",
+    "effect",
+    "storage",
+    "input",
+    "timer",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C132/App.tsx",
+  "leptos_golden": "pairs/C132/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 55,
+  "notes": "Auto-save draft to localStorage on every keystroke via Effect. Lazy init reads from storage on mount. Saved indicator with set_timeout auto-hide (1.5s) + on_cleanup. Clear button removes both signal values and storage keys. Separate storage keys per field (no serde needed)."
+}
