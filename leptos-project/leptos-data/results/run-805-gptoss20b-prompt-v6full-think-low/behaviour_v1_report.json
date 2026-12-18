@@ -1,0 +1,1036 @@
+{
+  "harness": "behaviour-v1-ssr",
+  "run_id": "run-805-gptoss20b-prompt-v6full-think-low",
+  "summary": {
+    "pairs": 20,
+    "by_status": {
+      "fail": 3,
+      "pass": 7,
+      "error": 7,
+      "deferred": 3
+    },
+    "steps": {
+      "executed": 33,
+      "failed": 4,
+      "deferred": 54
+    }
+  },
+  "components": [
+    {
+      "pair_id": "C012",
+      "title": "DoubleCount",
+      "tier": "T1",
+      "status": "fail",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "3 x 2 = 6",
+              "note": "initial render shows count=3 and double=6",
+              "detail": ""
+            },
+            {
+              "step": 1,
+              "result": "fail",
+              "action": "text_contains",
+              "value": "+1",
+              "note": "+1 button rendered",
+              "detail": "visible_text=\"3 x 2 = 6+ 1\""
+            },
+            {
+              "step": 2,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('+1')",
+              "note": "click +1 once",
+              "detail": ""
+            },
+            {
+              "step": 3,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "4 x 2 = 8",
+              "note": "count=4 double=8 after click",
+              "detail": ""
+            }
+          ],
+          "html": "<div><p class=\"text-slate-700\">3 x 2 = 6</p><button class=\"rounded bg-slate-900 px-3 py-1.5 text-white\">+ 1</button></div>"
+        }
+      ],
+      "steps": {
+        "executed": 2,
+        "failed": 1,
+        "deferred": 2
+      }
+    },
+    {
+      "pair_id": "C013",
+      "title": "Parent",
+      "tier": "T1",
+      "status": "pass",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "Count: 0",
+              "note": "initial count is 0",
+              "detail": ""
+            },
+            {
+              "step": 1,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "Increment",
+              "note": "Increment button rendered",
+              "detail": ""
+            },
+            {
+              "step": 2,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('Increment')",
+              "note": "click Increment",
+              "detail": ""
+            },
+            {
+              "step": 3,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Count: 1",
+              "note": "count becomes 1 after click",
+              "detail": ""
+            }
+          ],
+          "html": "<div><p class=\"text-slate-700\">Count: <!>0</p><button class=\"rounded bg-slate-900 px-3 py-1.5 text-white\">Increment</button></div>"
+        }
+      ],
+      "steps": {
+        "executed": 2,
+        "failed": 0,
+        "deferred": 2
+      }
+    },
+    {
+      "pair_id": "C016",
+      "title": "ProfileForm",
+      "tier": "T1",
+      "status": "fail",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "fail",
+              "action": "text_contains",
+              "value": "Full name:",
+              "note": "full-name label rendered",
+              "detail": "visible_text=\"Full name :\u2014\""
+            },
+            {
+              "step": 1,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "\u2014",
+              "note": "empty name shows em dash placeholder",
+              "detail": ""
+            },
+            {
+              "step": 2,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "placeholder=\"First name\"",
+              "note": "first-name input rendered",
+              "detail": ""
+            },
+            {
+              "step": 3,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "placeholder=\"Last name\"",
+              "note": "last-name input rendered",
+              "detail": ""
+            },
+            {
+              "step": 4,
+              "result": "deferred",
+              "action": "type",
+              "value": "input[placeholder='First name'] => Ada",
+              "note": "type first name",
+              "detail": ""
+            },
+            {
+              "step": 5,
+              "result": "deferred",
+              "action": "type",
+              "value": "input[placeholder='Last name'] => Lovelace",
+              "note": "type last name",
+              "detail": ""
+            },
+            {
+              "step": 6,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Full name: Ada Lovelace",
+              "note": "full name composes both fields",
+              "detail": ""
+            }
+          ],
+          "html": "<form class=\"flex flex-col gap-2\"><input placeholder=\"First name\" value=\"\" class=\"rounded border border-slate-300 px-3 py-1.5\"><input placeholder=\"Last name\" value=\"\" class=\"rounded border border-slate-300 px-3 py-1.5\"><p class=\"text-slate-700\">Full name :<!>\u2014</p></form>"
+        }
+      ],
+      "steps": {
+        "executed": 4,
+        "failed": 1,
+        "deferred": 3
+      }
+    },
+    {
+      "pair_id": "C020",
+      "title": "Card",
+      "tier": "T1",
+      "status": "pass",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "Hello title",
+              "note": "title prop rendered verbatim",
+              "detail": ""
+            },
+            {
+              "step": 1,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "World body",
+              "note": "body prop rendered verbatim",
+              "detail": ""
+            },
+            {
+              "step": 2,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "<h2",
+              "note": "title uses h2 element",
+              "detail": ""
+            }
+          ],
+          "html": "<div class=\"rounded border border-slate-200 p-4 shadow-sm\"><h2 class=\"text-lg font-semibold text-slate-900\">Hello title</h2><p class=\"mt-1 text-slate-600\">World body</p></div>"
+        }
+      ],
+      "steps": {
+        "executed": 3,
+        "failed": 0,
+        "deferred": 0
+      }
+    },
+    {
+      "pair_id": "C035",
+      "title": "TitleGreeting",
+      "tier": "T2",
+      "status": "error",
+      "error": "error[E0525]: expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`",
+      "renders": []
+    },
+    {
+      "pair_id": "C037",
+      "title": "NavBar",
+      "tier": "T2",
+      "status": "error",
+      "error": "error[E0308]: mismatched types",
+      "renders": []
+    },
+    {
+      "pair_id": "C040",
+      "title": "NoteSaver",
+      "tier": "T2",
+      "status": "pass",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "placeholder=\"Draft note\"",
+              "note": "draft textarea rendered",
+              "detail": ""
+            },
+            {
+              "step": 1,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "Save",
+              "note": "Save button rendered",
+              "detail": ""
+            },
+            {
+              "step": 2,
+              "result": "pass",
+              "action": "text_not_contains",
+              "value": "Saved:",
+              "note": "no saved confirmation before saving",
+              "detail": ""
+            },
+            {
+              "step": 3,
+              "result": "deferred",
+              "action": "type",
+              "value": "textarea => my draft text",
+              "note": "type a draft",
+              "detail": ""
+            },
+            {
+              "step": 4,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('Save')",
+              "note": "click Save",
+              "detail": ""
+            },
+            {
+              "step": 5,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Saved: my draft text",
+              "note": "saved confirmation shows draft",
+              "detail": ""
+            }
+          ],
+          "html": "<div><textarea placeholder=\"Draft note\" class=\"w-full rounded border border-slate-300 p-2\"></textarea><button class=\"mt-2 rounded bg-slate-900 px-3 py-1.5 text-white\">Save</button><!><!--<() />--></div>"
+        }
+      ],
+      "steps": {
+        "executed": 3,
+        "failed": 0,
+        "deferred": 3
+      }
+    },
+    {
+      "pair_id": "C041",
+      "title": "ChipToggle",
+      "tier": "T2",
+      "status": "error",
+      "error": "error[E0308]: mismatched types",
+      "renders": []
+    },
+    {
+      "pair_id": "C042",
+      "title": "SortToggle",
+      "tier": "T2",
+      "status": "pass",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "1, 3, 4, 7",
+              "note": "initial ascending sort shown",
+              "detail": ""
+            },
+            {
+              "step": 1,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "Sort descending",
+              "note": "button offers descending action initially",
+              "detail": ""
+            },
+            {
+              "step": 2,
+              "result": "deferred",
+              "action": "click",
+              "value": "button",
+              "note": "click sort toggle",
+              "detail": ""
+            },
+            {
+              "step": 3,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "7, 4, 3, 1",
+              "note": "order reverses to descending",
+              "detail": ""
+            }
+          ],
+          "html": "<div><button class=\"rounded bg-slate-900 px-3 py-1.5 text-white\">Sort descending</button><p class=\"mt-2 text-slate-700\">1, 3, 4, 7</p></div>"
+        }
+      ],
+      "steps": {
+        "executed": 2,
+        "failed": 0,
+        "deferred": 2
+      }
+    },
+    {
+      "pair_id": "C047",
+      "title": "StepForm",
+      "tier": "T3",
+      "status": "pass",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "Next",
+              "note": "Next button rendered on step 0",
+              "detail": ""
+            },
+            {
+              "step": 1,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "disabled",
+              "note": "Next disabled while name empty",
+              "detail": ""
+            },
+            {
+              "step": 2,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "placeholder=\"Name\"",
+              "note": "name input rendered",
+              "detail": ""
+            },
+            {
+              "step": 3,
+              "result": "pass",
+              "action": "text_not_contains",
+              "value": "Hello,",
+              "note": "greeting not shown before advancing",
+              "detail": ""
+            },
+            {
+              "step": 4,
+              "result": "deferred",
+              "action": "type",
+              "value": "input => Ada",
+              "note": "type name",
+              "detail": ""
+            },
+            {
+              "step": 5,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('Next')",
+              "note": "Next enabled after typing; click",
+              "detail": ""
+            },
+            {
+              "step": 6,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Hello, Ada!",
+              "note": "step 1 greets by name",
+              "detail": ""
+            }
+          ],
+          "html": "<div><div><input placeholder=\"Name\" value=\"\" class=\"rounded border border-slate-300 px-3 py-1.5\"><button disabled class=\"ml-2 rounded bg-slate-900 px-3 py-1.5 text-white\">Next</button></div><!><!--<() />--></div>"
+        }
+      ],
+      "steps": {
+        "executed": 4,
+        "failed": 0,
+        "deferred": 3
+      }
+    },
+    {
+      "pair_id": "C049",
+      "title": "EditableList",
+      "tier": "T3",
+      "status": "error",
+      "error": "error[E0308]: mismatched types",
+      "renders": []
+    },
+    {
+      "pair_id": "C054",
+      "title": "EffectDeps",
+      "tier": "T3",
+      "status": "fail",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "fail",
+              "action": "text_contains",
+              "value": "Count: 1",
+              "note": "initial count is 1",
+              "detail": "visible_text=\"Count :1Last doubled :2\""
+            },
+            {
+              "step": 1,
+              "result": "fail",
+              "action": "text_contains",
+              "value": "Last doubled: 2",
+              "note": "initial last-doubled is 2",
+              "detail": "visible_text=\"Count :1Last doubled :2\""
+            },
+            {
+              "step": 2,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('Count')",
+              "note": "click count button",
+              "detail": ""
+            },
+            {
+              "step": 3,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Count: 2",
+              "note": "count increments",
+              "detail": ""
+            },
+            {
+              "step": 4,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Last doubled: 4",
+              "note": "effect recomputes doubled value",
+              "detail": ""
+            }
+          ],
+          "html": "<div><button class=\"rounded bg-slate-900 px-3 py-1.5 text-white\">Count :<!>1</button><p class=\"mt-2 text-slate-700\">Last doubled :<!>2</p></div>"
+        }
+      ],
+      "steps": {
+        "executed": 2,
+        "failed": 2,
+        "deferred": 3
+      }
+    },
+    {
+      "pair_id": "C059",
+      "title": "StatsBar",
+      "tier": "T3",
+      "status": "error",
+      "error": "error[E0308]: mismatched types",
+      "renders": []
+    },
+    {
+      "pair_id": "C069",
+      "title": "ResourceFetch",
+      "tier": "T4",
+      "status": "deferred",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "deferred",
+              "action": "raw_contains",
+              "value": "placeholder=\"Search\"",
+              "note": "search input rendered",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            },
+            {
+              "step": 1,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Loading...",
+              "note": "loading state while fetch pending",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            },
+            {
+              "step": 2,
+              "result": "deferred",
+              "action": "type",
+              "value": "input => rust",
+              "note": "type query",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            },
+            {
+              "step": 3,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "rust docs",
+              "note": "results reflect latest query",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            }
+          ],
+          "html": ""
+        }
+      ],
+      "skip_reason": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2).",
+      "steps": {
+        "executed": 0,
+        "failed": 0,
+        "deferred": 4
+      }
+    },
+    {
+      "pair_id": "C072",
+      "title": "ThemeProvider",
+      "tier": "T4",
+      "status": "deferred",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Dark mode",
+              "note": "initial light theme offers Dark mode button",
+              "detail": "provide_context/use_context does not propagate to child components under native SSR to_html in 0.9.0-rc2 (verified with minimal repro); requires browser runtime (v2)."
+            },
+            {
+              "step": 1,
+              "result": "deferred",
+              "action": "raw_contains",
+              "value": "bg-white",
+              "note": "initial container has light classes",
+              "detail": "provide_context/use_context does not propagate to child components under native SSR to_html in 0.9.0-rc2 (verified with minimal repro); requires browser runtime (v2)."
+            },
+            {
+              "step": 2,
+              "result": "deferred",
+              "action": "click",
+              "value": "button",
+              "note": "click theme toggle",
+              "detail": "provide_context/use_context does not propagate to child components under native SSR to_html in 0.9.0-rc2 (verified with minimal repro); requires browser runtime (v2)."
+            },
+            {
+              "step": 3,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Light mode",
+              "note": "label swaps after toggle",
+              "detail": "provide_context/use_context does not propagate to child components under native SSR to_html in 0.9.0-rc2 (verified with minimal repro); requires browser runtime (v2)."
+            },
+            {
+              "step": 4,
+              "result": "deferred",
+              "action": "raw_contains",
+              "value": "bg-slate-900",
+              "note": "container flips to dark classes",
+              "detail": "provide_context/use_context does not propagate to child components under native SSR to_html in 0.9.0-rc2 (verified with minimal repro); requires browser runtime (v2)."
+            }
+          ],
+          "html": ""
+        }
+      ],
+      "skip_reason": "provide_context/use_context does not propagate to child components under native SSR to_html in 0.9.0-rc2 (verified with minimal repro); requires browser runtime (v2).",
+      "steps": {
+        "executed": 0,
+        "failed": 0,
+        "deferred": 5
+      }
+    },
+    {
+      "pair_id": "C078",
+      "title": "IntervalTimer",
+      "tier": "T4",
+      "status": "error",
+      "error": "error[E0599]: no method named `clear` found for enum `Result<T, E>` in the current scope",
+      "renders": []
+    },
+    {
+      "pair_id": "C085",
+      "title": "FilterSortCount",
+      "tier": "T4",
+      "status": "error",
+      "error": "error[E0382]: use of moved value: `items`",
+      "renders": [],
+      "notes": "Corpus discrepancies found during harness authoring: (1) NL spec says filter 'a' -> 2 of 4, but React source yields 3 of 4 (Banana, apple, date all contain 'a'); (2) golden lib.rs sorts with Rust byte-order (Banana, Cherry, apple, date) while React uses localeCompare (apple, Banana, Cherry, date) \u2014 initial ORDER differs, count does not. SSR steps assert order-independent facts only."
+    },
+    {
+      "pair_id": "C089",
+      "title": "SearchResults",
+      "tier": "T5",
+      "status": "deferred",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "deferred",
+              "action": "raw_contains",
+              "value": "placeholder=\"Search...\"",
+              "note": "search input rendered",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            },
+            {
+              "step": 1,
+              "result": "deferred",
+              "action": "type",
+              "value": "input => rust",
+              "note": "type query 'rust'",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            },
+            {
+              "step": 2,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Searching...",
+              "note": "searching indicator while pending",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            },
+            {
+              "step": 3,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "rust result A",
+              "note": "results arrive for query",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            },
+            {
+              "step": 4,
+              "result": "deferred",
+              "action": "type",
+              "value": "input => ",
+              "note": "clear query",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            },
+            {
+              "step": 5,
+              "result": "deferred",
+              "action": "text_not_contains",
+              "value": "rust result A",
+              "note": "clearing query removes results",
+              "detail": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2)."
+            }
+          ],
+          "html": ""
+        }
+      ],
+      "skip_reason": "AsyncDerived::new_unsync panics on native SSR (no async executor); requires browser runtime (v2).",
+      "steps": {
+        "executed": 0,
+        "failed": 0,
+        "deferred": 6
+      }
+    },
+    {
+      "pair_id": "C093",
+      "title": "Wizard",
+      "tier": "T5",
+      "status": "pass",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "placeholder=\"Email\"",
+              "note": "email input rendered on step 0",
+              "detail": ""
+            },
+            {
+              "step": 1,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "Next",
+              "note": "Next button rendered",
+              "detail": ""
+            },
+            {
+              "step": 2,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "disabled",
+              "note": "Next disabled until email valid",
+              "detail": ""
+            },
+            {
+              "step": 3,
+              "result": "pass",
+              "action": "text_not_contains",
+              "value": "Done:",
+              "note": "done panel not shown initially",
+              "detail": ""
+            },
+            {
+              "step": 4,
+              "result": "deferred",
+              "action": "type",
+              "value": "input => not-an-email",
+              "note": "type invalid email",
+              "detail": ""
+            },
+            {
+              "step": 5,
+              "result": "deferred",
+              "action": "raw_contains",
+              "value": "disabled",
+              "note": "Next still disabled for invalid email",
+              "detail": ""
+            },
+            {
+              "step": 6,
+              "result": "deferred",
+              "action": "type",
+              "value": "input => a@b.co",
+              "note": "type valid email",
+              "detail": ""
+            },
+            {
+              "step": 7,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('Next')",
+              "note": "advance to name step",
+              "detail": ""
+            },
+            {
+              "step": 8,
+              "result": "deferred",
+              "action": "raw_contains",
+              "value": "placeholder=\"Name\"",
+              "note": "name input on step 1",
+              "detail": ""
+            },
+            {
+              "step": 9,
+              "result": "deferred",
+              "action": "type",
+              "value": "input => Ada",
+              "note": "type name (>=2 chars)",
+              "detail": ""
+            },
+            {
+              "step": 10,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('Next')",
+              "note": "advance to done step",
+              "detail": ""
+            },
+            {
+              "step": 11,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "Done: Ada (a@b.co)",
+              "note": "done panel summarizes inputs",
+              "detail": ""
+            }
+          ],
+          "html": "<div><div><input type=\"email\" placeholder=\"Email\" value=\"\" class=\"rounded border border-slate-300 px-3 py-1.5\"><button disabled class=\"ml-2 rounded bg-slate-900 px-3 py-1.5 text-white\">Next</button></div><!><!--<() />--><!><!--<() />--></div>"
+        }
+      ],
+      "steps": {
+        "executed": 4,
+        "failed": 0,
+        "deferred": 8
+      }
+    },
+    {
+      "pair_id": "C096",
+      "title": "MiniTodo",
+      "tier": "T5",
+      "status": "pass",
+      "error": null,
+      "renders": [
+        {
+          "name": "default",
+          "steps": [
+            {
+              "step": 0,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "placeholder=\"New todo\"",
+              "note": "todo input rendered",
+              "detail": ""
+            },
+            {
+              "step": 1,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "Add",
+              "note": "Add button rendered",
+              "detail": ""
+            },
+            {
+              "step": 2,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "all",
+              "note": "all filter rendered",
+              "detail": ""
+            },
+            {
+              "step": 3,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "active",
+              "note": "active filter rendered",
+              "detail": ""
+            },
+            {
+              "step": 4,
+              "result": "pass",
+              "action": "text_contains",
+              "value": "done",
+              "note": "done filter rendered",
+              "detail": ""
+            },
+            {
+              "step": 5,
+              "result": "pass",
+              "action": "raw_contains",
+              "value": "underline",
+              "note": "initially-active 'all' filter underlined",
+              "detail": ""
+            },
+            {
+              "step": 6,
+              "result": "pass",
+              "action": "text_not_contains",
+              "value": "line-through",
+              "note": "no completed todos initially",
+              "detail": ""
+            },
+            {
+              "step": 7,
+              "result": "deferred",
+              "action": "type",
+              "value": "input => task one",
+              "note": "type first todo",
+              "detail": ""
+            },
+            {
+              "step": 8,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('Add')",
+              "note": "add first todo",
+              "detail": ""
+            },
+            {
+              "step": 9,
+              "result": "deferred",
+              "action": "type",
+              "value": "input => task two",
+              "note": "type second todo",
+              "detail": ""
+            },
+            {
+              "step": 10,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('Add')",
+              "note": "add second todo",
+              "detail": ""
+            },
+            {
+              "step": 11,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "task one",
+              "note": "first todo listed",
+              "detail": ""
+            },
+            {
+              "step": 12,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "task two",
+              "note": "second todo listed",
+              "detail": ""
+            },
+            {
+              "step": 13,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('done')",
+              "note": "switch to done filter",
+              "detail": ""
+            },
+            {
+              "step": 14,
+              "result": "deferred",
+              "action": "text_not_contains",
+              "value": "task one",
+              "note": "done filter hides active todos",
+              "detail": ""
+            },
+            {
+              "step": 15,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('active')",
+              "note": "switch to active filter",
+              "detail": ""
+            },
+            {
+              "step": 16,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "task one",
+              "note": "active filter shows todos",
+              "detail": ""
+            },
+            {
+              "step": 17,
+              "result": "deferred",
+              "action": "click",
+              "value": "input[type=checkbox]",
+              "note": "check first todo",
+              "detail": ""
+            },
+            {
+              "step": 18,
+              "result": "deferred",
+              "action": "click",
+              "value": "button:has-text('done')",
+              "note": "switch to done filter",
+              "detail": ""
+            },
+            {
+              "step": 19,
+              "result": "deferred",
+              "action": "text_contains",
+              "value": "task one",
+              "note": "done filter shows checked todo",
+              "detail": ""
+            }
+          ],
+          "html": "<div><div class=\"flex gap-2\"><input placeholder=\"New todo\" class=\"rounded border border-slate-300 px-3 py-1.5\"><button class=\"rounded bg-slate-900 px-3 py-1.5 text-white\">Add</button></div><div class=\"mt-2 flex gap-2\"><button class=\"font-semibold text-slate-900 underline\">all</button><button class=\"text-slate-500\">active</button><button class=\"text-slate-500\">done</button><!></div><ul class=\"mt-2 list-disc pl-5\"><!></ul></div>"
+        }
+      ],
+      "steps": {
+        "executed": 7,
+        "failed": 0,
+        "deferred": 13
+      }
+    }
+  ]
+}

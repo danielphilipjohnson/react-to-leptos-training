@@ -21,6 +21,9 @@ leptos-project/
 ├── run_baseline.py          # local baseline generation (Ollama)
 ├── grade_run.py             # cargo-check grading -> scoreboard + summary
 ├── verify_goldens.py        # cargo-check all 146 golden lib.rs files
+├── behaviour_harness.py     # v0 behaviour checks (static regex) for held-out 20
+├── behaviour_v1.py          # v1 behaviour harness: native SSR execution + structured specs
+├── leptos-behaviour/        # v1 execution crate (leptos ssr feature; see docs/BEHAVIOUR_V1.md)
 ├── rag/                     # RAG v0: build_rag_index.py + rag_query.py over book chunks + 80 train pairs
 │   └── leptos-data/rag/     # index-v0.json, manifest.json, book/ (vendored Leptos book chapters)
 └── colab/
@@ -53,6 +56,12 @@ python3 leptos-project/grade_run.py run-001-baseline-gptoss20b
 #    goldens sanity check: python3 leptos-project/behaviour_harness.py --goldens)
 python3 leptos-project/behaviour_harness.py run-701-gptoss20b-prompt-v5-rag-v2-think-low
 #    optional LLM judge of the NL behaviour spec: add --judge --model gpt-oss:20b
+
+# 5b. Behaviour v1: execute the real component code (native SSR render) and
+#     assert structured specs. Goldens sanity: 17 pass / 3 deferred (async+context).
+#     See leptos-project/docs/BEHAVIOUR_V1.md for scope and the v2 browser plan.
+python3 leptos-project/behaviour_v1.py --goldens
+python3 leptos-project/behaviour_v1.py run-701-gptoss20b-prompt-v5-rag-v2-think-low
 
 # 6. Local prompt-iteration UI (Gradio): paste TSX, pick prompt/RAG, generate + grade inline
 #    see leptos-project/docs/GRADIO_APP.md
