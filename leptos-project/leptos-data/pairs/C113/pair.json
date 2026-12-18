@@ -1,0 +1,21 @@
+{
+  "id": "C113",
+  "tier": "T3",
+  "title": "DelayedMessage",
+  "tags": [
+    "signal",
+    "memo",
+    "effect",
+    "timer",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C113/App.tsx",
+  "leptos_golden": "pairs/C113/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 30,
+  "notes": "One-shot setTimeout on mount with cleanup. Leptos: set_timeout in Effect with on_cleanup(handle.clear()). Skip button sets skipped flag which also cancels the effect via early return. Show/fallback for loading vs message."
+}

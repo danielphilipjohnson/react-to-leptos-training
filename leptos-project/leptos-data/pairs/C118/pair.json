@@ -1,0 +1,24 @@
+{
+  "id": "C118",
+  "tier": "T3",
+  "title": "FormWithSelect",
+  "tags": [
+    "signal",
+    "memo",
+    "form",
+    "input",
+    "select",
+    "radio",
+    "disabled",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C118/App.tsx",
+  "leptos_golden": "pairs/C118/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 75,
+  "notes": "Form combining text input + select dropdown + radio group. Submit disabled until all three valid (Memo). Radio group: each input prop:checked compares plan signal to its own value; on:change sets plan. Collect_view for country options and plan radios."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "C116",
+  "tier": "T3",
+  "title": "SplitPanel",
+  "tags": [
+    "signal",
+    "memo",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C116/App.tsx",
+  "leptos_golden": "pairs/C116/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 25,
+  "notes": "Single signal consumed by two panes (preview + editor). Signals are Copy in Leptos so no explicit clone needed — both the read-only {text} render and the textarea prop:value/on:input reference the same signal pair. char_count Memo derives from same source."
+}

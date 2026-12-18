@@ -1,0 +1,21 @@
+{
+  "id": "C115",
+  "tier": "T3",
+  "title": "ReorderList",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "event",
+    "disabled"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C115/App.tsx",
+  "leptos_golden": "pairs/C115/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 44,
+  "notes": "List reordering with up/down buttons. Items keyed by stable id (not index). Index derived via Memo position lookup so buttons know bounds after reorder. Vec::swap for mutation. First/last buttons disabled via Memo on derived index."
+}

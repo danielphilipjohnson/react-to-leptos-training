@@ -1,0 +1,20 @@
+{
+  "id": "C121",
+  "tier": "T3",
+  "title": "PriceCalculator",
+  "tags": [
+    "signal",
+    "memo",
+    "input",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C121/App.tsx",
+  "leptos_golden": "pairs/C121/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 62,
+  "notes": "Derived memo math chain: subtotal -> discount_amount -> total, each Memo feeding the next. Quantity clamps 1..99 via saturating_sub/max and min. Discount clamps 0..100. f64 formatting with {:.2}. Number input parsing with unwrap_or fallback."
+}

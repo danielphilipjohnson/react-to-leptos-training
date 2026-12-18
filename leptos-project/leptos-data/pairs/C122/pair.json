@@ -1,0 +1,22 @@
+{
+  "id": "C122",
+  "tier": "T3",
+  "title": "TagFilterBar",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "event",
+    "class",
+    "conditional"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C122/App.tsx",
+  "leptos_golden": "pairs/C122/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 63,
+  "notes": "Multi-tag AND filtering. active Vec<String> signal toggled per tag button. filtered Memo: item matches when ALL active tags are in item.tags. Dynamic class per tag button via is_active Memo. Clear button Show when active non-empty. N of M count display."
+}

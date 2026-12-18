@@ -1,0 +1,22 @@
+{
+  "id": "C124",
+  "tier": "T3",
+  "title": "TabsWithBadge",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "conditional",
+    "class",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C124/App.tsx",
+  "leptos_golden": "pairs/C124/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 83,
+  "notes": "Tabbed panel with live count badges. Three separate list signals (inbox/archive/trash); tab enum signal selects which is displayed via current_items Memo. Count Memos derived per list. Archive button moves item between signals. Active tab class via dynamic class closure. Empty state Show/fallback."
+}
