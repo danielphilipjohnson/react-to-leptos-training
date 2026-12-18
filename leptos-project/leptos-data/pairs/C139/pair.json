@@ -9,10 +9,20 @@
     "class",
     "event"
   ],
+  "concepts": [
+    "callbacks",
+    "component-api",
+    "dynamic-attributes",
+    "event-handling",
+    "list-rendering"
+  ],
+  "difficulty": "advanced",
   "golden_set_version": "v1",
   "react_source": "pairs/C139/App.tsx",
   "leptos_golden": "pairs/C139/lib.rs",
   "compile_status": "pass",
+  "verified": true,
+  "compiler_version": "leptos-0.9.0-rc2",
   "behaviour_test": null,
   "split": "train",
   "source": "handwritten",

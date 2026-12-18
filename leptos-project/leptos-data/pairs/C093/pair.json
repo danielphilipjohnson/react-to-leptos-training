@@ -9,10 +9,20 @@
     "input",
     "disabled"
   ],
+  "concepts": [
+    "conditional-rendering",
+    "derived-state",
+    "input-handling",
+    "interaction-state",
+    "state-management"
+  ],
+  "difficulty": "expert",
   "golden_set_version": "v1",
   "react_source": "pairs/C093/App.tsx",
   "leptos_golden": "pairs/C093/lib.rs",
   "compile_status": "pass",
+  "verified": true,
+  "compiler_version": "leptos-0.9.0-rc2",
   "behaviour_test": "Next disabled until valid email, then until name>=2 chars, then Done panel",
   "split": "heldout",
   "source": "handwritten",

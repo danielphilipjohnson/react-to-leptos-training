@@ -7,10 +7,18 @@
     "props",
     "signal"
   ],
+  "concepts": [
+    "component-api",
+    "context",
+    "state-management"
+  ],
+  "difficulty": "advanced",
   "golden_set_version": "v1",
   "react_source": "pairs/C072/App.tsx",
   "leptos_golden": "pairs/C072/lib.rs",
   "compile_status": "pass",
+  "verified": true,
+  "compiler_version": "leptos-0.9.0-rc2",
   "behaviour_test": "click toggle -> container flips dark/light classes, label swaps",
   "split": "heldout",
   "source": "handwritten",

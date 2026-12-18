@@ -7,10 +7,18 @@
     "input",
     "conditional"
   ],
+  "concepts": [
+    "conditional-rendering",
+    "input-handling",
+    "state-management"
+  ],
+  "difficulty": "basic",
   "golden_set_version": "v1",
   "react_source": "pairs/C040/App.tsx",
   "leptos_golden": "pairs/C040/lib.rs",
   "compile_status": "pass",
+  "verified": true,
+  "compiler_version": "leptos-0.9.0-rc2",
   "behaviour_test": "type draft, click Save -> 'Saved: <draft>' appears",
   "split": "heldout",
   "source": "handwritten",
