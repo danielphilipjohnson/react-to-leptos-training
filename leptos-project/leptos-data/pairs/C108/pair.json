@@ -1,0 +1,22 @@
+{
+  "id": "C108",
+  "tier": "T2",
+  "title": "ShoppingList",
+  "tags": [
+    "signal",
+    "memo",
+    "list",
+    "input",
+    "checkbox",
+    "event"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C108/App.tsx",
+  "leptos_golden": "pairs/C108/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 73,
+  "notes": "Shopping list with header counts (bought/total via Memos), add via button or Enter, checkbox toggle with strikethrough, remove per item. Same tuple vec pattern as C107 but with header summary instead of footer."
+}

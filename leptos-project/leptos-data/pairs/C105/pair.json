@@ -1,0 +1,22 @@
+{
+  "id": "C105",
+  "tier": "T3",
+  "title": "MultiStepForm",
+  "tags": [
+    "signal",
+    "memo",
+    "conditional",
+    "input",
+    "disabled",
+    "form"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C105/App.tsx",
+  "leptos_golden": "pairs/C105/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 103,
+  "notes": "3-step form (details/address/confirmation). Continue disabled until required fields non-empty (Memo on trim().is_empty()). Back always enabled. Submitted flag swaps to success message via Show fallback."
+}

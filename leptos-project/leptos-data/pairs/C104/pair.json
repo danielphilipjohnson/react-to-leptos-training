@@ -1,0 +1,22 @@
+{
+  "id": "C104",
+  "tier": "T4",
+  "title": "WizardStepper",
+  "tags": [
+    "signal",
+    "memo",
+    "conditional",
+    "input",
+    "disabled",
+    "list"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C104/App.tsx",
+  "leptos_golden": "pairs/C104/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 105,
+  "notes": "3-step wizard (Account/Profile/Review) with per-step validation gating Next. Step indicator pills via collect_view over array; submitted flag swaps entire view via Show fallback. Email validation Memo (contains @ and .), name validation Memo (trim len >= 2)."
+}

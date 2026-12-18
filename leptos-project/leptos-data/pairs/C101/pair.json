@@ -1,0 +1,21 @@
+{
+  "id": "C101",
+  "tier": "T4",
+  "title": "AsyncSearch",
+  "tags": [
+    "async",
+    "resource",
+    "conditional",
+    "list",
+    "input"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C101/App.tsx",
+  "leptos_golden": "pairs/C101/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 50,
+  "notes": "Simulated async search with loading + empty states. AsyncDerived tracks query signal; Show for loading (results.get().is_none()) and empty (Memo combining query non-empty + results empty). Debounce via setTimeout in React; Leptos side uses AsyncDerived directly without explicit debounce."
+}

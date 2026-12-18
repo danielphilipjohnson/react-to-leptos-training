@@ -1,0 +1,22 @@
+{
+  "id": "C106",
+  "tier": "T3",
+  "title": "SignupFlow",
+  "tags": [
+    "signal",
+    "memo",
+    "conditional",
+    "input",
+    "disabled",
+    "form"
+  ],
+  "golden_set_version": "v1",
+  "react_source": "pairs/C106/App.tsx",
+  "leptos_golden": "pairs/C106/lib.rs",
+  "compile_status": "pass",
+  "behaviour_test": null,
+  "split": "train",
+  "source": "handwritten",
+  "react_loc": 58,
+  "notes": "Signup with email/password/confirm. Three validation Memos: email_ok (contains @ and .), passwords_match (equal and non-empty), show_mismatch (confirm non-empty and differs). can_submit combines email_ok && passwords_match. Submitted flag swaps to success via Show fallback."
+}
